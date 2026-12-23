@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-23T19:34:06Z",
+  "generated_at_utc": "2026-12-23T22:18:35Z",
   "as_of_date": "2026-12-23",
   "base": "USD",
   "sources": [
@@ -9,12 +9,6 @@
       "name": "European Central Bank",
       "homepage": "https://data.ecb.europa.eu",
       "terms": "Free reuse with attribution to the ECB."
-    },
-    {
-      "id": "bis",
-      "name": "Bank for International Settlements",
-      "homepage": "https://data.bis.org",
-      "terms": "Free; cite the BIS (and the national source where shown)."
     },
     {
       "id": "datosgovco",
@@ -119,7 +113,8 @@
         "as_of": "2026-09",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.US.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2,
@@ -133,13 +128,15 @@
         "value": 1.74,
         "as_of": "2026-09",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 0.385,
         "as_of": "2026-12-23",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-09)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": 0,
@@ -175,7 +172,7 @@
       },
       "yield_10y": {
         "value": 5.02,
-        "as_of": "2026-12-21",
+        "as_of": "2026-12-22",
         "source": "FRED: 10-year Treasury constant maturity (DGS10)",
         "source_url": "https://fred.stlouisfed.org/series/DGS10",
         "stale": false
@@ -515,7 +512,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.XM.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2,
@@ -529,13 +527,15 @@
         "value": 2.03,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": -1.28,
         "as_of": "2026-12-23",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": -1.375,
@@ -879,7 +879,7 @@
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.JP",
         "stale": true,
-        "stale_reason": "decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
         "rate_name": "Policy rate",
         "last_change": {
           "date": "2026-09-24",
@@ -895,7 +895,8 @@
         "as_of": "2026-09",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.JP.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2,
@@ -909,21 +910,22 @@
         "value": 0.1,
         "as_of": "2026-09",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": -0.85,
         "as_of": "2026-12-15",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-09)",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15); today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": -2.875,
         "as_of": "2026-12-15",
         "source": "calc: policy_rate − US policy_rate",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)"
       },
       "forwards": {
         "basis": "theoretical",
@@ -932,7 +934,7 @@
         "as_of": "2026-12-23",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
         "3m": {
           "days": 90,
           "outright": 160.612,
@@ -1280,7 +1282,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.GB.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2,
@@ -1294,13 +1297,15 @@
         "value": 1.65,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 0.35,
         "as_of": "2026-12-22",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": -0.125,
@@ -1662,7 +1667,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.CH.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 1,
@@ -1676,13 +1682,15 @@
         "value": 0.46,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": -1.46,
         "as_of": "2026-12-18",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": -4.125,
@@ -2044,7 +2052,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.CA.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2,
@@ -2058,13 +2067,15 @@
         "value": 1.09,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": -0.34,
         "as_of": "2026-12-22",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": -1.375,
@@ -2404,7 +2415,7 @@
       ],
       "policy_rate": {
         "value": 4.85,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "Reserve Bank of Australia, table F1 (cash rate target)",
         "source_url": "https://www.rba.gov.au/statistics/cash-rate/",
         "stale": false,
@@ -2426,7 +2437,8 @@
         "as_of": "2026-09",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.AU.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2.5,
@@ -2440,17 +2452,19 @@
         "value": 1.42,
         "as_of": "2026-09",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 0.93,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-09)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": 0.725,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "calc: policy_rate − US policy_rate",
         "stale": false
       },
@@ -2789,7 +2803,8 @@
         "as_of": "2026-12-11",
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.NZ",
-        "stale": false,
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value",
         "rate_name": "Official Cash Rate",
         "last_change": {
           "date": "2026-12-09",
@@ -2808,7 +2823,8 @@
         "as_of": "2026-09",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.NZ.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2,
@@ -2822,19 +2838,22 @@
         "value": 1.71,
         "as_of": "2026-09",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": -0.71,
         "as_of": "2026-12-11",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-09)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": -1.125,
         "as_of": "2026-12-11",
         "source": "calc: policy_rate − US policy_rate",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "forwards": {
         "basis": "theoretical",
@@ -2842,7 +2861,8 @@
         "pip": 0.0001,
         "as_of": "2026-12-23",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
-        "stale": false,
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value",
         "3m": {
           "days": 90,
           "outright": 0.538892,
@@ -3190,7 +3210,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.SE.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2,
@@ -3204,13 +3225,15 @@
         "value": -1.09,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 1.09,
         "as_of": "2026-12-23",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": -2.125,
@@ -3561,7 +3584,10 @@
           "bp": 25,
           "direction": "hike"
         },
-        "last_decision": null,
+        "last_decision": {
+          "date": "2026-12-17",
+          "direction": "hold"
+        },
         "next_meeting": "2027-01-21"
       },
       "cpi_yoy": {
@@ -3569,7 +3595,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.NO.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2,
@@ -3583,13 +3610,15 @@
         "value": 1.57,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 0.93,
         "as_of": "2026-12-22",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": 0.375,
@@ -3951,7 +3980,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.BR.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 3,
@@ -3965,13 +3995,15 @@
         "value": 1.63,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 9.12,
         "as_of": "2026-12-23",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": 9.625,
@@ -4315,7 +4347,7 @@
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.MX",
         "stale": true,
-        "stale_reason": "decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
         "rate_name": "Target for the overnight interbank rate",
         "last_change": {
           "date": "2026-11-06",
@@ -4331,7 +4363,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.MX.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 3,
@@ -4345,21 +4378,22 @@
         "value": 0.75,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 2.5,
         "as_of": "2026-12-15",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15); today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": 2.125,
         "as_of": "2026-12-15",
         "source": "calc: policy_rate − US policy_rate",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)"
       },
       "forwards": {
         "basis": "theoretical",
@@ -4368,7 +4402,7 @@
         "as_of": "2026-12-23",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
         "3m": {
           "days": 90,
           "outright": 20.1507,
@@ -4422,7 +4456,8 @@
         "as_of": "2026-12-15",
         "source": "BIS US dollar exchange rates (daily)",
         "source_url": "https://data.bis.org/topics/XRU/BIS%2CWS_XRU%2C1.0/D.CL.CLP.A",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BCCh API credentials (BCCH_USER/BCCH_PASS) not set | BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "moves_pct": {
         "1d": 0.049,
@@ -4693,7 +4728,7 @@
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.CL",
         "stale": true,
-        "stale_reason": "decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
         "rate_name": "Monetary policy rate (TPM)",
         "last_change": {
           "date": "2025-12-17",
@@ -4712,7 +4747,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.CL.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 3,
@@ -4726,21 +4762,22 @@
         "value": 1.52,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": -0.02,
         "as_of": "2026-12-15",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15); today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": 0.375,
         "as_of": "2026-12-15",
         "source": "calc: policy_rate − US policy_rate",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)"
       },
       "forwards": {
         "basis": "theoretical",
@@ -4749,7 +4786,7 @@
         "as_of": "2026-12-15",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
+        "stale_reason": "uses a stale input: today's fetch failed (BCCh API credentials (BCCH_USER/BCCH_PASS) not set | BIS: HTTP 503 from stats.bis.org); showing last good value; today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
         "3m": {
           "days": 90,
           "outright": 1031.66,
@@ -5058,7 +5095,7 @@
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.CO",
         "stale": true,
-        "stale_reason": "decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14)",
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14)",
         "rate_name": "Policy rate",
         "last_change": {
           "date": "2026-10-01",
@@ -5074,7 +5111,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.CO.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 3,
@@ -5088,21 +5126,22 @@
         "value": 3.3,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 5.95,
         "as_of": "2026-12-14",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14); today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": 8.125,
         "as_of": "2026-12-14",
         "source": "calc: policy_rate − US policy_rate",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14)"
       },
       "forwards": {
         "basis": "theoretical",
@@ -5111,7 +5150,7 @@
         "as_of": "2026-12-23",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14)",
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-18 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14)",
         "3m": {
           "days": 90,
           "outright": 3542.52,
@@ -5430,7 +5469,8 @@
         "as_of": "2026-12-15",
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.PE",
-        "stale": false,
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value",
         "rate_name": "Reference rate",
         "last_change": {
           "date": "2026-11-13",
@@ -5449,7 +5489,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.PE.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2,
@@ -5463,19 +5504,22 @@
         "value": 3.25,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": -0.75,
         "as_of": "2026-12-15",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": 0.375,
         "as_of": "2026-12-15",
         "source": "calc: policy_rate − US policy_rate",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "forwards": {
         "basis": "theoretical",
@@ -5483,7 +5527,8 @@
         "pip": 0.0001,
         "as_of": "2026-12-22",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
-        "stale": false,
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value",
         "3m": {
           "days": 90,
           "outright": 3.49334,
@@ -5812,7 +5857,8 @@
         "as_of": "2026-12-11",
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.ZA",
-        "stale": false,
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value",
         "rate_name": "Repo rate",
         "last_change": {
           "date": "2026-09-25",
@@ -5831,7 +5877,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.ZA.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 3,
@@ -5845,19 +5892,22 @@
         "value": 2.22,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 2.03,
         "as_of": "2026-12-11",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": 3.125,
         "as_of": "2026-12-11",
         "source": "calc: policy_rate − US policy_rate",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "forwards": {
         "basis": "theoretical",
@@ -5865,7 +5915,8 @@
         "pip": 0.0001,
         "as_of": "2026-12-23",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
-        "stale": false,
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value",
         "3m": {
           "days": 90,
           "outright": 17.9239,
@@ -6195,7 +6246,7 @@
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.TR",
         "stale": true,
-        "stale_reason": "decision on 2026-12-10 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-04)",
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-10 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-04)",
         "rate_name": "One-week repo rate",
         "last_change": {
           "date": "2026-10-23",
@@ -6211,7 +6262,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.TR.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 5,
@@ -6225,21 +6277,22 @@
         "value": 24.77,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 6.23,
         "as_of": "2026-12-04",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-10 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-04)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-10 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-04); today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": 31.875,
         "as_of": "2026-12-04",
         "source": "calc: policy_rate − US policy_rate",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-10 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-04)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-10 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-04)"
       },
       "forwards": {
         "basis": "theoretical",
@@ -6248,7 +6301,7 @@
         "as_of": "2026-12-23",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-10 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-04)",
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-10 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-04)",
         "3m": {
           "days": 90,
           "outright": 55.5223,
@@ -6579,12 +6632,8 @@
         "source_url": "https://nbp.pl/en/monetary-policy/mpc-decisions/basic-interest-rates/",
         "stale": false,
         "rate_name": "Reference rate",
-        "last_change": {
-          "date": "2026-03-05",
-          "effective": "2026-03-05",
-          "bp": -25,
-          "direction": "cut"
-        },
+        "last_change": null,
+        "no_change_since": "2026-03-05",
         "last_decision": {
           "date": "2026-12-02",
           "direction": "hold"
@@ -6596,7 +6645,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.PL.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2.5,
@@ -6610,13 +6660,15 @@
         "value": 0.94,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 0.31,
         "as_of": "2026-12-23",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": -0.375,
@@ -6960,7 +7012,7 @@
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.HU",
         "stale": true,
-        "stale_reason": "decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09)",
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09)",
         "rate_name": "Base rate",
         "last_change": {
           "date": "2026-08-26",
@@ -6976,7 +7028,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.HU.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 3,
@@ -6990,21 +7043,22 @@
         "value": -1.04,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 3.54,
         "as_of": "2026-12-09",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09); today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": 1.375,
         "as_of": "2026-12-09",
         "source": "calc: policy_rate − US policy_rate",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09)"
       },
       "forwards": {
         "basis": "theoretical",
@@ -7013,7 +7067,7 @@
         "as_of": "2026-12-23",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09)",
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-15 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09)",
         "3m": {
           "days": 90,
           "outright": 344.707,
@@ -7343,7 +7397,7 @@
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.CZ",
         "stale": true,
-        "stale_reason": "decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14)",
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14)",
         "rate_name": "2-week repo rate",
         "last_change": {
           "date": "2026-11-06",
@@ -7359,7 +7413,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.CZ.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2,
@@ -7373,21 +7428,22 @@
         "value": 0.39,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 1.61,
         "as_of": "2026-12-14",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14); today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": -0.125,
         "as_of": "2026-12-14",
         "source": "calc: policy_rate − US policy_rate",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14)"
       },
       "forwards": {
         "basis": "theoretical",
@@ -7396,7 +7452,7 @@
         "as_of": "2026-12-23",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14)",
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-14)",
         "3m": {
           "days": 90,
           "outright": 22.9092,
@@ -7725,7 +7781,8 @@
         "as_of": "2026-11-30",
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.IL",
-        "stale": false,
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value",
         "rate_name": "Policy rate",
         "last_change": {
           "date": "2026-09-03",
@@ -7744,7 +7801,8 @@
         "as_of": "2026-09",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.IL.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2,
@@ -7758,19 +7816,22 @@
         "value": -0.36,
         "as_of": "2026-09",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 1.61,
         "as_of": "2026-11-30",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-09)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": -0.875,
         "as_of": "2026-11-30",
         "source": "calc: policy_rate − US policy_rate",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "forwards": {
         "basis": "theoretical",
@@ -7778,7 +7839,8 @@
         "pip": 0.0001,
         "as_of": "2026-12-23",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
-        "stale": false,
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value",
         "3m": {
           "days": 90,
           "outright": 3.30142,
@@ -8108,7 +8170,8 @@
         "as_of": "2026-12-15",
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.CN",
-        "stale": false,
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value",
         "rate_name": "1-year Loan Prime Rate (as reported by the BIS)",
         "last_change": {
           "date": "2025-05-20",
@@ -8124,7 +8187,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.CN.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2,
@@ -8138,19 +8202,22 @@
         "value": -1.3,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 2.3,
         "as_of": "2026-12-15",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": -1.125,
         "as_of": "2026-12-15",
         "source": "calc: policy_rate − US policy_rate",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "forwards": {
         "basis": "theoretical",
@@ -8158,7 +8225,8 @@
         "pip": 0.0001,
         "as_of": "2026-12-23",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
-        "stale": false,
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value",
         "3m": {
           "days": 90,
           "outright": 6.68437,
@@ -8488,7 +8556,7 @@
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.IN",
         "stale": true,
-        "stale_reason": "decision on 2026-12-04 may not be reflected yet in BIS central bank policy rates (data as of 2026-10-19)",
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-04 may not be reflected yet in BIS central bank policy rates (data as of 2026-10-19)",
         "rate_name": "Policy repo rate",
         "last_change": {
           "date": "2026-10-07",
@@ -8504,7 +8572,8 @@
         "as_of": "2026-09",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.IN.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 4,
@@ -8518,21 +8587,22 @@
         "value": 1.54,
         "as_of": "2026-09",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": -0.04,
         "as_of": "2026-10-19",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-09)",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-04 may not be reflected yet in BIS central bank policy rates (data as of 2026-10-19)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-04 may not be reflected yet in BIS central bank policy rates (data as of 2026-10-19); today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": 1.375,
         "as_of": "2026-10-19",
         "source": "calc: policy_rate − US policy_rate",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-04 may not be reflected yet in BIS central bank policy rates (data as of 2026-10-19)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-04 may not be reflected yet in BIS central bank policy rates (data as of 2026-10-19)"
       },
       "forwards": {
         "basis": "theoretical",
@@ -8541,7 +8611,7 @@
         "as_of": "2026-12-23",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-04 may not be reflected yet in BIS central bank policy rates (data as of 2026-10-19)",
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-04 may not be reflected yet in BIS central bank policy rates (data as of 2026-10-19)",
         "3m": {
           "days": 90,
           "outright": 93.1657,
@@ -8871,7 +8941,7 @@
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.ID",
         "stale": true,
-        "stale_reason": "decision on 2026-12-16 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-16 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
         "rate_name": "BI-Rate",
         "last_change": {
           "date": "2026-11-18",
@@ -8880,14 +8950,15 @@
           "direction": "hike"
         },
         "last_decision": null,
-        "next_meeting": null
+        "next_meeting": "2027-01-20"
       },
       "cpi_yoy": {
         "value": 3.23,
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.ID.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2.5,
@@ -8901,21 +8972,22 @@
         "value": 0.73,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 2.77,
         "as_of": "2026-12-15",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-16 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-16 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15); today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": 1.875,
         "as_of": "2026-12-15",
         "source": "calc: policy_rate − US policy_rate",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-16 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-16 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)"
       },
       "forwards": {
         "basis": "theoretical",
@@ -8924,7 +8996,7 @@
         "as_of": "2026-12-23",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-16 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-16 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-15)",
         "3m": {
           "days": 90,
           "outright": 18511.2,
@@ -9253,7 +9325,8 @@
         "as_of": "2026-12-07",
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.KR",
-        "stale": false,
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value",
         "rate_name": "Base rate",
         "last_change": {
           "date": "2026-11-26",
@@ -9272,7 +9345,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.KR.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2,
@@ -9286,19 +9360,22 @@
         "value": 0.82,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": 0.43,
         "as_of": "2026-12-07",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": -0.875,
         "as_of": "2026-12-07",
         "source": "calc: policy_rate − US policy_rate",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "forwards": {
         "basis": "theoretical",
@@ -9306,7 +9383,8 @@
         "pip": 1,
         "as_of": "2026-12-23",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
-        "stale": false,
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value",
         "3m": {
           "days": 90,
           "outright": 1335.8,
@@ -10015,7 +10093,7 @@
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.PH",
         "stale": true,
-        "stale_reason": "decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-11)",
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-11)",
         "rate_name": "Target reverse repurchase rate",
         "last_change": {
           "date": "2026-10-23",
@@ -10031,7 +10109,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.PH.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 3,
@@ -10045,21 +10124,22 @@
         "value": 4.78,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": -2.28,
         "as_of": "2026-12-11",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-11)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-11); today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": 1.375,
         "as_of": "2026-12-11",
         "source": "calc: policy_rate − US policy_rate",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-11)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-11)"
       },
       "forwards": {
         "basis": "theoretical",
@@ -10068,7 +10148,7 @@
         "as_of": "2026-12-23",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-11)",
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-17 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-11)",
         "3m": {
           "days": 90,
           "outright": 64.4544,
@@ -10398,7 +10478,7 @@
         "source": "BIS central bank policy rates",
         "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.TH",
         "stale": true,
-        "stale_reason": "decision on 2026-12-23 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09)",
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-23 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09)",
         "rate_name": "Policy rate",
         "last_change": {
           "date": "2026-02-25",
@@ -10414,7 +10494,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.TH.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": 2,
@@ -10428,21 +10509,22 @@
         "value": 1.9,
         "as_of": "2026-10",
         "source": "calc: cpi_yoy − inflation target midpoint",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "real_rate": {
         "value": -2.9,
         "as_of": "2026-12-09",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-23 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-23 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09); today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": -3.125,
         "as_of": "2026-12-09",
         "source": "calc: policy_rate − US policy_rate",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-23 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09)"
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-23 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09)"
       },
       "forwards": {
         "basis": "theoretical",
@@ -10451,7 +10533,7 @@
         "as_of": "2026-12-23",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": true,
-        "stale_reason": "uses a stale input: decision on 2026-12-23 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09)",
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value; decision on 2026-12-23 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-09)",
         "3m": {
           "days": 90,
           "outright": 33.7769,
@@ -10782,12 +10864,8 @@
         "source_url": "https://www.bnm.gov.my/monetary-stability/opr-decisions",
         "stale": false,
         "rate_name": "Overnight Policy Rate",
-        "last_change": {
-          "date": "2025-07-09",
-          "effective": "2025-07-09",
-          "bp": -25,
-          "direction": "cut"
-        },
+        "last_change": null,
+        "no_change_since": "2026-11-05",
         "last_decision": {
           "date": "2026-11-05",
           "direction": "hold"
@@ -10799,7 +10877,8 @@
         "as_of": "2026-10",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.MY.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": null,
@@ -10821,7 +10900,8 @@
         "value": 0.83,
         "as_of": "2026-12-23",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-10)",
-        "stale": false
+        "stale": true,
+        "stale_reason": "uses a stale input: today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "carry_vs_usd": {
         "value": -1.375,
@@ -11176,7 +11256,8 @@
         "as_of": "2026-09",
         "source": "BIS consumer prices, year-on-year %",
         "source_url": "https://data.bis.org/topics/CPI/BIS%2CWS_LONG_CPI%2C1.0/M.SG.771",
-        "stale": false
+        "stale": true,
+        "stale_reason": "today's fetch failed (BIS: HTTP 503 from stats.bis.org); showing last good value"
       },
       "inflation_target": {
         "value": null,
