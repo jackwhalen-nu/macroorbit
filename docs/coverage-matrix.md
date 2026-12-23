@@ -69,4 +69,12 @@ Tested live on **2026-12-22** against every source in SPEC.md §6. Dates show th
 6. **GDP growth.** (a) IMF WEO annual for all 30 (latest full year). (b) Quarterly year-on-year from the OECD once its API works (about 25 countries).
 7. **Staleness limits vs slow sources.** BIS and FRED H.10 update weekly and BIS CPI runs 1–2 months behind, so counting the SPEC.md §6 limits from the data's own date would blank good data before each update. Proposal: count each limit from when the source normally publishes (e.g. a weekly source gets a week plus 5 business days).
 
-**Picks:** _pending_
+**Picks (confirmed 2026-12-22): the recommended option for all seven.**
+
+1. CLP spot: BCCh SIETE API once you have a free account (credentials in `.env.local`). Until then, the BIS daily series is used and labelled.
+2. TWD: spot from FRED H.10; policy rate from a hand-maintained `data/static/policy-rates-manual.json` entry (CBC press release); CPI from a Taiwan DGBAS adapter.
+3. SGD: no policy rate. Policy rate, carry and forwards are n/a with the reason "MAS steers the exchange rate, not an interest rate".
+4. Policy rates: BIS base, plus direct official APIs (Fed via FRED, ECB, BoE, BoC, RBA, Riksbank, Norges Bank, SNB, BCB, NBP, BNM), plus the scheduled-decision stale check using `meetings.json`.
+5. 10Y yields: "No data" for the 12 EMs without a free source.
+6. GDP growth and current account: IMF WEO annual, latest full year.
+7. Staleness limits count from each source's normal publication lag (needs the SPEC.md §6 wording updated in the spec doc).
