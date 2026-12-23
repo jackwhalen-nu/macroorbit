@@ -1,10 +1,12 @@
 "use client";
 /**
  * Slim left sidebar (SPEC.md §10): logo, lowercase wordmark, tagline, and the two freshness bars.
- * Includes the ⌘K search. The Overlays / Countries / Sources / About pages arrive later.
- * On phones it collapses to a top bar.
+ * Includes the ⌘K search and the links between pages (Overlays / Countries / Sources arrive later).
+ * On phones it collapses to a top bar, with search and the freshness bars behind a search button.
  */
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import Logo from "../Logo";
 
 const DAY = 86_400_000;
 
@@ -28,16 +30,6 @@ function Freshness({ label, iso, note }: { label: string; iso: string | null; no
   );
 }
 
-export function Logo({ size = 18 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
-      <circle cx="12" cy="12" r="6.2" stroke="#c9ced6" strokeWidth="1.4" />
-      <ellipse cx="12" cy="12" rx="10.6" ry="4.2" transform="rotate(-24 12 12)" stroke="#8A9099" strokeWidth="1" />
-      <circle cx="21" cy="8" r="1.4" fill="#c9ced6" />
-    </svg>
-  );
-}
-
 export interface SearchItem {
   key: string;
   label: string;
@@ -47,8 +39,13 @@ export interface SearchItem {
   place: string;
 }
 
-/** ⌘K / Ctrl+K search: jump to any covered currency or country. */
-function Search({ items, onPick }: { items: SearchItem[]; onPick: (it: SearchItem) => void }) {
+const isSearchKey = (e: KeyboardEvent) => (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
+
+/**
+ * ⌘K / Ctrl+K search: jump to any covered currency or country. On phones it opens focused, with
+ * bigger rows; the 16px input text stops iPhones from zooming the page in when it is tapped.
+ */
+function Search({ items, onPick, phone = false }: { items: SearchItem[]; onPick: (it: SearchItem) => void; phone?: boolean }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -56,15 +53,16 @@ function Search({ items, onPick }: { items: SearchItem[]; onPick: (it: SearchIte
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      if (isSearchKey(e)) {
         e.preventDefault();
         input.current?.focus();
         setOpen(true);
       }
     };
     window.addEventListener("keydown", onKey);
+    if (phone) input.current?.focus();
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [phone]);
 
   const query = q.trim().toLowerCase();
   const results = query
@@ -78,7 +76,7 @@ function Search({ items, onPick }: { items: SearchItem[]; onPick: (it: SearchIte
   };
 
   return (
-    <div className="relative mt-5">
+    <div className={phone ? "relative" : "relative mt-5"}>
       <input
         ref={input}
         value={q}
@@ -88,7 +86,7 @@ function Search({ items, onPick }: { items: SearchItem[]; onPick: (it: SearchIte
           setOpen(true);
         }}
         onFocus={() => setOpen(true)}
-        onBlur={() => setTimeout(() => setOpen(false), 120)}
+        onBlur={() => !phone && setTimeout(() => setOpen(false), 120)}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown") {
             e.preventDefault();
@@ -102,13 +100,17 @@ function Search({ items, onPick }: { items: SearchItem[]; onPick: (it: SearchIte
             input.current?.blur();
           }
         }}
-        placeholder="Search"
+        placeholder={phone ? "Search a currency or country" : "Search"}
+        autoComplete="off"
+        autoCorrect="off"
+        spellCheck={false}
+        enterKeyHint="go"
         aria-label="Search currency or country"
-        className="w-full rounded-md border border-white/10 bg-white/[0.03] py-1.5 pl-2.5 pr-9 text-[12px] text-[#e6e9ee] placeholder:text-[#8A9099]/70 focus:border-white/25 focus:outline-none"
+        className={`w-full rounded-md border border-white/10 bg-white/[0.03] text-[#e6e9ee] placeholder:text-[#8A9099]/70 focus:border-white/25 focus:outline-none ${phone ? "px-3 py-2 text-[16px]" : "py-1.5 pl-2.5 pr-9 text-[12px]"}`}
       />
-      <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-white/10 px-1 font-sans text-[10px] text-[#8A9099]">⌘K</kbd>
+      {!phone && <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-white/10 px-1 font-sans text-[10px] text-[#8A9099]">⌘K</kbd>}
       {open && results.length > 0 && (
-        <ul role="listbox" className="absolute left-0 right-0 top-full z-40 mt-1 overflow-hidden rounded-md border border-white/10 bg-[#0A0B0D]/95 py-1 backdrop-blur-md">
+        <ul role="listbox" className={phone ? "mt-2" : "absolute left-0 right-0 top-full z-40 mt-1 overflow-hidden rounded-md border border-white/10 bg-[#0A0B0D]/95 py-1 backdrop-blur-md"}>
           {results.map((it, i) => (
             <li
               key={it.key}
@@ -119,45 +121,109 @@ function Search({ items, onPick }: { items: SearchItem[]; onPick: (it: SearchIte
                 pick(it);
               }}
               onMouseEnter={() => setActive(i)}
-              className={`cursor-pointer px-2.5 py-1.5 text-[12px] ${i === active ? "bg-white/10 text-white" : "text-[#c9ced6]"}`}
+              className={`cursor-pointer rounded-md ${phone ? "px-3 py-2.5 text-[14px]" : "px-2.5 py-1.5 text-[12px]"} ${i === active ? "bg-white/10 text-white" : "text-[#c9ced6]"}`}
             >
-              {it.label} <span className="text-[10.5px] text-[#8A9099]">{it.sub}</span>
+              {it.label} <span className={`${phone ? "text-[12px]" : "text-[10.5px]"} text-[#8A9099]`}>{it.sub}</span>
             </li>
           ))}
         </ul>
       )}
       {open && query && results.length === 0 && (
-        <div className="absolute left-0 right-0 top-full z-40 mt-1 rounded-md border border-white/10 bg-[#0A0B0D]/95 px-2.5 py-2 text-[11px] text-[#8A9099]">No covered currency or country matches.</div>
+        <div className={phone ? "px-3 pt-3 text-[13px]" : "absolute left-0 right-0 top-full z-40 mt-1 rounded-md border border-white/10 bg-[#0A0B0D]/95 px-2.5 py-2 text-[11px] text-[#8A9099]"}>No covered currency or country matches.</div>
       )}
     </div>
   );
 }
 
-export default function Sidebar({ generatedAt, summariesAt, summariesNote, asOfDate, searchItems, onPick }: { generatedAt: string; summariesAt: string | null; summariesNote: string | null; asOfDate: string; searchItems: SearchItem[]; onPick: (it: SearchItem) => void }) {
-  return (
+export default function Sidebar({ generatedAt, summariesAt, summariesNote, asOfDate, searchItems, onPick, isPhone }: { generatedAt: string; summariesAt: string | null; summariesNote: string | null; asOfDate: string; searchItems: SearchItem[]; onPick: (it: SearchItem) => void; isPhone: boolean }) {
+  const [searching, setSearching] = useState(false); // the phone search sheet
+
+  useEffect(() => {
+    if (!isPhone) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (isSearchKey(e)) {
+        e.preventDefault();
+        setSearching(true);
+      } else if (e.key === "Escape") setSearching(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isPhone]);
+
+  const freshness = (
     <>
-      {/* Desktop */}
-      <nav aria-label="MacroOrbit" className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 hidden w-56 flex-col justify-between p-5 md:flex">
-        <div className="pointer-events-auto">
-          <div className="flex items-center gap-2">
-            <Logo />
-            <span className="text-[15px] lowercase tracking-wide text-[#e6e9ee]">macroorbit</span>
-          </div>
-          <div className="mt-1 pl-[26px] text-[11px] text-[#8A9099]">FX × rates, mapped</div>
-          <Search items={searchItems} onPick={onPick} />
-        </div>
-        <div className="pointer-events-auto mb-28 space-y-3">
-          <Freshness label="Numbers updated" iso={generatedAt} />
-          <Freshness label="Summaries updated" iso={summariesAt} note={summariesNote} />
-          <div className="text-[10px] text-[#8A9099]/70">Data as of {asOfDate} (UTC)</div>
-        </div>
-      </nav>
-      {/* Phone top bar */}
-      <div className="absolute inset-x-0 top-0 z-10 flex items-center gap-2 px-4 py-3 md:hidden">
-        <Logo size={16} />
-        <span className="text-[14px] lowercase tracking-wide text-[#e6e9ee]">macroorbit</span>
-        <span className="text-[11px] text-[#8A9099]">FX × rates, mapped</span>
-      </div>
+      <Freshness label="Numbers updated" iso={generatedAt} />
+      <Freshness label="Summaries updated" iso={summariesAt} note={summariesNote} />
+      <div className="text-[10px] text-[#8A9099]/70">Data as of {asOfDate} (UTC)</div>
     </>
+  );
+
+  if (isPhone)
+    return (
+      <>
+        {/* Phone top bar; the settings button sits to its right (SettingsPanel). */}
+        <div className="absolute left-4 right-[62px] top-4 z-10 flex items-start justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <Logo size={16} />
+              <span className="text-[14px] lowercase tracking-wide text-[#e6e9ee]">macroorbit</span>
+            </div>
+            <div className="pl-6 text-[11px] text-[#8A9099]">FX × rates, mapped</div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Link href="/about" className="px-2 py-2 text-[12px] leading-[18px] text-[#c9ced6]">
+              About
+            </Link>
+            <button type="button" onClick={() => setSearching(true)} aria-label="Search" className="rounded-md border border-white/10 bg-[#0A0B0D]/70 p-2 text-[#c9ced6] backdrop-blur-md">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+                <circle cx="7" cy="7" r="4.4" stroke="currentColor" strokeWidth="1.3" />
+                <path d="m10.4 10.4 3.4 3.4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        {searching && (
+          <div role="dialog" aria-label="Search" className="absolute inset-x-0 top-0 z-40 max-h-dvh overflow-y-auto rounded-b-xl border-b border-white/10 bg-[#0A0B0D]/95 p-4 backdrop-blur-md">
+            <div className="flex items-start gap-2">
+              <div className="min-w-0 flex-1">
+                <Search
+                  phone
+                  items={searchItems}
+                  onPick={(it) => {
+                    setSearching(false);
+                    onPick(it);
+                  }}
+                />
+              </div>
+              <button type="button" onClick={() => setSearching(false)} className="px-2 py-2.5 text-[13px] text-[#c9ced6]">
+                Cancel
+              </button>
+            </div>
+            <div className="mt-4 space-y-3 border-t border-white/[0.07] pt-4">{freshness}</div>
+          </div>
+        )}
+      </>
+    );
+
+  return (
+    <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 flex w-56 flex-col justify-between p-5">
+      <div className="pointer-events-auto">
+        <div className="flex items-center gap-2">
+          <Logo />
+          <span className="text-[15px] lowercase tracking-wide text-[#e6e9ee]">macroorbit</span>
+        </div>
+        <div className="mt-1 pl-[26px] text-[11px] text-[#8A9099]">FX × rates, mapped</div>
+        <Search items={searchItems} onPick={onPick} />
+        <nav aria-label="Pages" className="mt-3 text-[12px]">
+          <span aria-current="page" className="block rounded-md bg-white/[0.06] px-2.5 py-1.5 text-[#e6e9ee]">
+            Globe
+          </span>
+          <Link href="/about" className="mt-0.5 block rounded-md px-2.5 py-1.5 text-[#9aa0a9] hover:bg-white/[0.04] hover:text-[#e6e9ee]">
+            About
+          </Link>
+        </nav>
+      </div>
+      <div className="pointer-events-auto mb-28 space-y-3">{freshness}</div>
+    </div>
   );
 }

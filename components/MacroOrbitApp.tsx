@@ -291,7 +291,7 @@ export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { d
         )}
       </div>
 
-      <Sidebar generatedAt={data.generatedAt} summariesAt={summaries.generated_at_utc} summariesNote={summariesNote} asOfDate={data.asOfDate} searchItems={searchItems} onPick={(it) => select({ group: it.group, shape: it.shape, place: it.place })} />
+      <Sidebar generatedAt={data.generatedAt} summariesAt={summaries.generated_at_utc} summariesNote={summariesNote} asOfDate={data.asOfDate} searchItems={searchItems} onPick={(it) => select({ group: it.group, shape: it.shape, place: it.place })} isPhone={isPhone} />
 
       <SettingsPanel
         open={settingsOpen && !selected}
@@ -320,7 +320,8 @@ export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { d
         rightInset={rightPanelW ? rightPanelW + 16 : 56}
       />
 
-      {hovered && (
+      {/* On phones the open country panel already says it all, so the info box stays out of the way. */}
+      {hovered && !(isPhone && selected) && (
         <Tooltip
           x={hovered.info.x}
           y={hovered.info.y}

@@ -1,6 +1,7 @@
 "use client";
 /** Hover tooltip: the raw value (never just a color), its as-of date, and any stale/missing note. */
 import type { GCurrency } from "@/lib/globe-data";
+import { TOOLTIP_W, tooltipPlacement } from "@/lib/tooltip";
 import { DIRECTION_LABEL, type MoveWindow, type OverlayDef, type OverlayValue, arrow, formatValue } from "@/lib/overlays";
 
 const fmtDate = (s: string | null | undefined) => {
@@ -23,14 +24,13 @@ export default function Tooltip(p: {
   beyondScale: boolean;
   moveWindow: MoveWindow;
 }) {
-  const flip = typeof window !== "undefined" && p.x > window.innerWidth - 300;
-  const style = { left: flip ? p.x - 16 : p.x + 16, top: p.y + 16, transform: flip ? "translateX(-100%)" : undefined };
+  const { left, top, above } = tooltipPlacement(p.x, p.y, window.innerWidth, window.innerHeight);
   const c = p.currency;
   const v = p.value;
   const isEuroMember = c?.code === "EUR";
 
   return (
-    <div role="tooltip" className="pointer-events-none absolute z-30 w-[260px] rounded-md border border-white/10 bg-[#0A0B0D]/85 p-3 text-[12px] shadow-xl backdrop-blur-md" style={style}>
+    <div role="tooltip" className="pointer-events-none absolute z-30 rounded-md border border-white/10 bg-[#0A0B0D]/85 p-3 text-[12px] shadow-xl backdrop-blur-md" style={{ left, top, width: TOOLTIP_W, transform: above ? "translateY(-100%)" : undefined }}>
       <div className="text-[13px] text-white">
         {p.countryName}
         {isEuroMember && <span className="text-[#8A9099]"> · Euro area</span>}

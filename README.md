@@ -79,13 +79,13 @@ Dates are in **UTC**, so in the US evening "today" is already tomorrow. During d
   - All were generated in OKLCH and checked for color-blind safety against the canvas (protan/deutan ΔE ≥ 8, normal-vision ΔE ≥ 15).
   - Mono is lightness-only.
 - **Performance:** about 4.7 ms per frame at 2048×1536, so 60 fps has plenty of headroom. Phones get a lighter dot density.
-- **Not yet built:** the Overlays / Countries / Sources / About pages.
+- **Not yet built:** the Overlays / Countries / Sources pages.
 
 ## The country panel (Phase 3)
 
 **Opening it:**
 - **Click a covered country.** The camera flies to it (on the globe or the flat map), every other country dims, and the panel opens in place of the settings panel.
-- **Or use search.** ⌘K / Ctrl+K searches every covered currency and country, including all 21 euro area members.
+- **Or use search.** ⌘K / Ctrl+K searches every covered currency and country, including all 21 euro area members. On a phone, tap the search button at the top; the "last updated" bars are there too.
 - **To close it,** click empty space, the ocean or an uncovered country, or press Esc. A drag never counts as a click.
 
 **The panel follows SPEC.md §5, in order:**
@@ -129,6 +129,10 @@ Dates are in **UTC**, so in the US evening "today" is already tomorrow. During d
 **Usage limits:** a full run used about a quarter to a third of the 5-hour Claude Code limit on 2026-12-23. The script stops starting new summaries once your Claude Code 5-hour usage reaches 85%, saves what it has, and tells you when to run `--resume`.
 
 **Settings** (optional, in `.env.local`): the model, the effort level and the usage cap. `NEXT_PUBLIC_DESK_VIEW=0` hides the "Desk view" line. The prompt is in `scripts/summaries/prompt.ts`; raw logs of the last run are in `.cache/summaries/`.
+
+## The About page
+
+`/about` explains what MacroOrbit is, how the theoretical forwards are calculated, where the numbers come from and what to watch for. It is built from `data/snapshot.json` each time the site is built, so the worked example and the source list always match the numbers on the globe (`lib/about.ts`, tested in `lib/about.test.ts`). The author's links are at the top of [app/about/page.tsx](app/about/page.tsx).
 
 ## Updates and hosting (Phase 5)
 
@@ -201,11 +205,11 @@ components/Globe/         three.js scene, shaders, geometry loader, tooltip
 components/CountryPanel/  country panel and 1-year sparkline
 components/OverlayBar/    bottom legend strip (region chips + color scale)
 components/Settings/      right-hand settings panel
-components/Sidebar/       wordmark and freshness bars
+components/Sidebar/       wordmark, search, page links and freshness bars (a top bar on phones)
 public/globe/             prebuilt dot grid, country list and borders (npm run build-globe)
 scripts/build-globe.ts    builds public/globe from Natural Earth (public domain)
 docs/                     coverage matrix from the Phase 1 source tests
-app/                      Next.js page: validates the snapshot and summaries at build time, renders the globe
+app/                      Next.js pages: the globe, and app/about/. Both validate the snapshot and summaries at build time
 ```
 
 ## Keeping the hand-maintained files current
