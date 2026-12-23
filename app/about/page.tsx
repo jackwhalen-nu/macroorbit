@@ -9,12 +9,16 @@ import summariesJson from "@/data/summaries.json";
 import { type ForwardLine, forwardLine, sourceGroups, workedExample } from "@/lib/about";
 import { fmtDate, fmtSigned, fmtSpot } from "@/lib/format";
 import { yearFraction } from "@/lib/forwards";
+import { linkPreview } from "@/lib/link-preview";
 import { OVERLAYS } from "@/lib/overlays";
 import { Snapshot, SummariesFile } from "@/lib/schema";
 
+const description = "What MacroOrbit is, how its theoretical FX forwards are calculated from policy rates, and where every number comes from.";
+
 export const metadata: Metadata = {
   title: "About · MacroOrbit",
-  description: "What MacroOrbit is, how its theoretical FX forwards are calculated from policy rates, and where every number comes from.",
+  description,
+  ...linkPreview({ title: "About MacroOrbit", description, url: "/about" }),
 };
 
 const GITHUB = "https://github.com/jackwhalen-nu";

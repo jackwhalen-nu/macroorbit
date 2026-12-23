@@ -42,6 +42,7 @@ Optional: for official same-day USD/CLP, register a free account with the [Banco
 | `npm run dev` | The site on http://localhost:3000 (the globe). |
 | `npm run build` | Static build into `out/`: plain HTML/JS plus the globe files, ready for any static host. |
 | `npm run build-globe` | Rebuilds the globe's dot grid from Natural Earth shapes into `public/globe/`. Only needed if the grid or shapes change; the output is committed. |
+| `npm run build-images` | Redraws the browser tab icon and the link preview picture (`app/` and `public/link-preview.jpg`), from the same dots and colors as the globe. Only needed to change how they look; the output is committed. |
 
 Dates are in **UTC**, so in the US evening "today" is already tomorrow. During development, raw API responses are cached in `.cache/` for 6 hours (set `MACROORBIT_CACHE_HOURS=0` to turn this off). The cache is always off in CI.
 
@@ -208,6 +209,7 @@ components/Settings/      right-hand settings panel
 components/Sidebar/       wordmark, search, page links and freshness bars (a top bar on phones)
 public/globe/             prebuilt dot grid, country list and borders (npm run build-globe)
 scripts/build-globe.ts    builds public/globe from Natural Earth (public domain)
+scripts/build-images.ts   draws the tab icon and the link preview picture
 docs/                     coverage matrix from the Phase 1 source tests
 app/                      Next.js pages: the globe, and app/about/. Both validate the snapshot and summaries at build time
 ```

@@ -15,7 +15,8 @@
     "fetch-data": "tsx scripts/fetch-data.ts",
     "check-data": "tsx scripts/check-data.ts",
     "summaries": "tsx scripts/summaries.ts",
-    "build-globe": "tsx scripts/build-globe.ts"
+    "build-globe": "tsx scripts/build-globe.ts",
+    "build-images": "tsx scripts/build-images.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -41,6 +42,7 @@
     "d3-geo": "^3.1.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "topojson-client": "^3.1.0",
     "tsx": "^4.23.16",
