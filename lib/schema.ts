@@ -144,6 +144,37 @@ export const MeetingsFile = z.object({
 });
 
 // ---------------------------------------------------------------------------
+// data/static/cpi-calendar.json (next headline CPI release per country, "On deck")
+// ---------------------------------------------------------------------------
+
+export const CpiRelease = z
+  .object({
+    currency: Ccy,
+    publisher: z.string().min(1),
+    /** Scheduled release dates we know of, ascending (may be empty when none is published). */
+    releases: z.array(z.object({ date: IsoDate, period: z.string().min(1) })),
+    note: z.string().optional(),
+    source_url: Url,
+    checked: IsoDate,
+  })
+  .superRefine((r, ctx) => {
+    const d = r.releases.map((x) => x.date);
+    if ([...d].sort().join() !== d.join()) ctx.addIssue({ code: "custom", message: `${r.currency}: releases not ascending` });
+    if (!r.releases.length && !r.note) ctx.addIssue({ code: "custom", message: `${r.currency}: no release date, so a note is required` });
+  });
+
+export const CpiCalendarFile = z.object({
+  updated: IsoDate,
+  note: z.string().optional(),
+  calendar: z.array(CpiRelease).length(30),
+});
+
+/** First CPI release on or after `today`, or null. */
+export function nextCpiRelease(r: z.infer<typeof CpiRelease>, today: string) {
+  return r.releases.find((x) => x.date >= today) ?? null;
+}
+
+// ---------------------------------------------------------------------------
 // data/static/policy-rates-manual.json (hand-maintained policy rates, e.g. Taiwan)
 // ---------------------------------------------------------------------------
 

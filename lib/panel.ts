@@ -104,7 +104,7 @@ export function buildPanel(c: GCurrency, opts: { place: string; today: string; c
         ? { label: "Last decision", value: `Hold · ${fmtDate(p.lastDecision.date)}`, sub: ch ? `last change ${fmtSigned(ch.bp, 0, " bp")} on ${fmtDate(ch.date)}` : p.noChangeSince ? `no change since ${fmtDate(p.noChangeSince)}` : undefined }
         : { label: "Last decision", value: `${DIRECTION_LABEL[p.lastDecision.direction]} ${ch ? fmtSigned(ch.bp, ch.bp % 1 ? 1 : 0, " bp") : ""} · ${fmtDate(p.lastDecision.date)}`.replace("  ", " "), sign: p.lastDecision.direction === "hike" ? 1 : -1 };
   } else if (p.lastChange) {
-    lastDecision = { label: "Last change", value: `${DIRECTION_LABEL[p.lastChange.direction]} ${fmtSigned(p.lastChange.bp, p.lastChange.bp % 1 ? 1 : 0, " bp")} · ${fmtDate(p.lastChange.date)}`, sign: p.lastChange.direction === "hike" ? 1 : -1, sub: "decision calendar not on file" };
+    lastDecision = { label: "Last change", value: `${DIRECTION_LABEL[p.lastChange.direction]} ${fmtSigned(p.lastChange.bp, p.lastChange.bp % 1 ? 1 : 0, " bp")} · ${fmtDate(p.lastChange.date)}`, sign: p.lastChange.direction === "hike" ? 1 : -1, sub: p.stale ? "last move in the data; the latest decision may not be in it yet" : "last move in the data" };
   } else if (p.noChangeSince) {
     lastDecision = { label: "Last change", value: "No change", sub: `since ${fmtDate(p.noChangeSince)} (start of the history checked)` };
   } else lastDecision = { label: "Last decision", value: "No data", sub: "no decision history", missing: true };
@@ -151,7 +151,7 @@ export function buildPanel(c: GCurrency, opts: { place: string; today: string; c
   // 7. On deck
   const cpiNext: PanelRow = opts.cpiRelease
     ? { label: "Next CPI release", value: fmtDate(opts.cpiRelease.date), sub: `${opts.cpiRelease.period} · ${opts.cpiRelease.publisher}`, url: opts.cpiRelease.url }
-    : { label: "Next CPI release", value: "Not on file", sub: "release calendar not tracked yet for this country", missing: true };
+    : { label: "Next CPI release", value: "Not on file", sub: "no official release date found yet", missing: true };
   const onDeck: PanelRow[] = [{ ...nextMeeting, label: "Next central bank meeting" }, cpiNext];
   if (opts.cpiRelease) footer.push({ label: "Next CPI release", source: opts.cpiRelease.publisher, asOf: "release calendar", url: opts.cpiRelease.url });
   footer.push({ label: "Inflation target", source: `official ${c.target.index} target framework`, asOf: c.target.v === null ? "no numeric target" : "official source", url: c.target.url });

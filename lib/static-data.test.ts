@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { CurrenciesFile, InflationTargetsFile, MeetingsFile } from "./schema";
+import { CpiCalendarFile, CurrenciesFile, InflationTargetsFile, MeetingsFile } from "./schema";
 
 const load = (name: string) => JSON.parse(readFileSync(join(__dirname, "..", "data", "static", name), "utf8"));
 
@@ -61,5 +61,13 @@ describe("data/static/meetings.json", () => {
   test("central bank names match currencies.json", () => {
     const banks = bankOf();
     for (const m of file.meetings) expect(m.central_bank, m.currency).toBe(banks.get(m.currency));
+  });
+});
+
+describe("data/static/cpi-calendar.json", () => {
+  const file = CpiCalendarFile.parse(load("cpi-calendar.json"));
+  test("one entry per covered currency; each has dates or a reason", () => {
+    expect(file.calendar.map((r) => r.currency).sort()).toEqual(ALL);
+    for (const r of file.calendar) if (!r.releases.length) expect(r.note, r.currency).toBeTruthy();
   });
 });

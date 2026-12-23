@@ -5,6 +5,7 @@
  */
 import dynamic from "next/dynamic";
 import type { GlobeData } from "@/lib/globe-data";
+import type { CpiRelease } from "@/lib/panel";
 
 const MacroOrbitApp = dynamic(() => import("./MacroOrbitApp"), {
   ssr: false,
@@ -13,6 +14,6 @@ const MacroOrbitApp = dynamic(() => import("./MacroOrbitApp"), {
   ),
 });
 
-export default function ClientApp({ data }: { data: GlobeData }) {
-  return <MacroOrbitApp data={data} />;
+export default function ClientApp({ data, cpiCalendar }: { data: GlobeData; cpiCalendar: Record<string, CpiRelease> }) {
+  return <MacroOrbitApp data={data} cpiCalendar={cpiCalendar} />;
 }
