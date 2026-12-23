@@ -1,6 +1,8 @@
 # MacroOrbit
 
-An interactive 3D globe showing how exchange rates and interest rates connect across the G10 and 20 major emerging markets. [SPEC.md](SPEC.md) is the source of truth for what the app does.
+An interactive 3D globe showing how exchange rates and interest rates connect across the G10 and 20 major emerging markets. It runs at $0: free data, free hosting, and AI summaries written on the author's own Claude Code login.
+
+Mentions of "SPEC.md §…" here and in the code refer to the project's design spec, which isn't part of this repository.
 
 **Status: Phases 1–4 are done.**
 - **Phase 1 (data pipeline):** `npm run fetch-data` writes one validated file, `data/snapshot.json`.
@@ -32,7 +34,7 @@ Optional: for official same-day USD/CLP, register a free account with the [Banco
 | `npm run fetch-data -- --force` | Writes the snapshot even if the safety brake trips (see below). |
 | `npm run check-data` | Prints a compact table (currency, spot, 1D %, policy rate, real rate, carry, 3M forward) to spot-check against a public source. |
 | `npm run check-data -- BRL` | Every field for one currency, with its source link and as-of date. |
-| `npm run summaries` | Writes the "What's driving it" summary for all 30 currencies into `data/summaries.json`, checks them, prints a report and commits. Takes about 10 minutes. Needs [Claude Code](https://claude.com/claude-code) installed and logged in. |
+| `npm run summaries` | Writes the "What's driving it" summary for all 30 currencies into `data/summaries.json`, checks them, prints a report, commits and uploads to GitHub. Takes about 10 minutes. Needs [Claude Code](https://claude.com/claude-code) installed and logged in. |
 | `npm run summaries -- BRL JPY` | Only these currencies. |
 | `npm run summaries -- --resume` | Only currencies without a summary from today, e.g. after a usage-limit stop. Add `--no-commit` to skip the git commit. |
 | `npm test` | Forward math, sign conventions, staleness rules, parsers, the summary checks, and schema checks on all data files. |
@@ -105,7 +107,7 @@ Dates are in **UTC**, so in the US evening "today" is already tomorrow. During d
 
 ## AI summaries (Phase 4)
 
-`npm run summaries` runs on your Mac, not on the website. Run it about twice a week, after `npm run fetch-data`.
+`npm run summaries` runs on your Mac, not on the website. Run it about twice a week. It first downloads the latest numbers from GitHub, so the summaries always match the live site, and uploads the result at the end.
 
 **What it does, per currency:**
 1. Turns that currency's snapshot numbers into a short plain-text brief, with each direction in words ("BRL STRENGTHENED").
@@ -123,9 +125,22 @@ Dates are in **UTC**, so in the US evening "today" is already tomorrow. During d
 
 **Freshness:** the panel shows "Updated <date>", and adds an amber "May be out of date" once a summary is more than 7 days old when someone views it. The sidebar counts how many are.
 
-**Usage limits:** a full run used about a quarter to a third of the 5-hour Claude Code limit on 2026-12-23 (Premium seat). The script stops starting new summaries once your Claude Code 5-hour usage reaches 85%, saves what it has, and tells you when to run `--resume`.
+**Usage limits:** a full run used about a quarter to a third of the 5-hour Claude Code limit on 2026-12-23. The script stops starting new summaries once your Claude Code 5-hour usage reaches 85%, saves what it has, and tells you when to run `--resume`.
 
 **Settings** (optional, in `.env.local`): the model, the effort level and the usage cap. `NEXT_PUBLIC_DESK_VIEW=0` hides the "Desk view" line. The prompt is in `scripts/summaries/prompt.ts`; raw logs of the last run are in `.cache/summaries/`.
+
+## Updates and hosting (Phase 5)
+
+| What | How | When |
+| --- | --- | --- |
+| **Numbers** | GitHub Actions runs [`.github/workflows/daily-data.yml`](.github/workflows/daily-data.yml): `npm run fetch-data`, then the tests, then a commit if anything changed. | Automatic, Monday to Friday around 17:30 UTC. GitHub can start it late when it's busy. |
+| **Site** | Vercel's free Hobby plan rebuilds the static site after every commit. | Automatic, a few minutes after each commit |
+| **AI summaries** | `npm run summaries` on the author's computer | By hand, about twice a week |
+
+- **If a refresh fails,** nothing is committed, the site keeps the last good numbers, and GitHub emails the repo owner.
+- **To refresh right now:** on GitHub, open Actions > Daily data > Run workflow.
+- **Secrets:** the only one needed is `FRED_API_KEY`, stored in GitHub under Settings > Secrets and variables > Actions. `BCCH_USER` and `BCCH_PASS` are optional. Vercel needs none, because the site is built from the committed files.
+- **Before editing the code by hand,** run `git pull` first, because the weekday job also commits.
 
 ## Data sources
 
@@ -177,7 +192,8 @@ scripts/check-data.ts     spot-check table
 scripts/summaries.ts      the AI summaries command; scripts/summaries/ has its prompt, checks and CLI runner
 scripts/sources.ts        which source serves which currency × field
 scripts/providers/        one adapter per data source (DataProvider interface)
-scripts/lib/              env loading, polite HTTP with cache, coverage report
+scripts/lib/              env loading, polite HTTP with cache, coverage report, GitHub sync
+.github/workflows/        the weekday data refresh
 lib/                      shared pure code: schemas, forwards, moves, staleness, dates,
                           overlays, color scales, themes, globe data (+ tests)
 components/Globe/         three.js scene, shaders, geometry loader, tooltip
