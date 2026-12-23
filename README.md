@@ -2,12 +2,13 @@
 
 An interactive 3D globe showing how exchange rates and interest rates connect across the G10 and 20 major emerging markets. [SPEC.md](SPEC.md) is the source of truth for what the app does.
 
-**Status: Phases 1–3 are done.**
+**Status: Phases 1–4 are done.**
 - **Phase 1 (data pipeline):** `npm run fetch-data` writes one validated file, `data/snapshot.json`.
 - **Phase 2 (globe):** `npm run dev` shows the particle globe with all eight overlays, the legend, hover tooltips and the flat-map toggle.
 - **Phase 3 (country panel):** click a country, or find it with ⌘K search, to fly there and open its full panel.
+- **Phase 4 (AI summaries):** `npm run summaries` writes each currency's sourced "What's driving it" with your own Claude Code login.
 
-Still to come: AI summaries (Phase 4) and $0 deployment (Phase 5).
+Still to come: $0 deployment (Phase 5).
 
 ## Setup
 
@@ -31,7 +32,10 @@ Optional: for official same-day USD/CLP, register a free account with the [Banco
 | `npm run fetch-data -- --force` | Writes the snapshot even if the safety brake trips (see below). |
 | `npm run check-data` | Prints a compact table (currency, spot, 1D %, policy rate, real rate, carry, 3M forward) to spot-check against a public source. |
 | `npm run check-data -- BRL` | Every field for one currency, with its source link and as-of date. |
-| `npm test` | Forward math, sign conventions, staleness rules, parsers, and schema checks on all data files. |
+| `npm run summaries` | Writes the "What's driving it" summary for all 30 currencies into `data/summaries.json`, checks them, prints a report and commits. Takes about 10 minutes. Needs [Claude Code](https://claude.com/claude-code) installed and logged in. |
+| `npm run summaries -- BRL JPY` | Only these currencies. |
+| `npm run summaries -- --resume` | Only currencies without a summary from today, e.g. after a usage-limit stop. Add `--no-commit` to skip the git commit. |
+| `npm test` | Forward math, sign conventions, staleness rules, parsers, the summary checks, and schema checks on all data files. |
 | `npm run dev` | The site on http://localhost:3000 (the globe). |
 | `npm run build` | Static build into `out/`: plain HTML/JS plus the globe files, ready for any static host. |
 | `npm run build-globe` | Rebuilds the globe's dot grid from Natural Earth shapes into `public/globe/`. Only needed if the grid or shapes change; the output is committed. |
@@ -89,7 +93,7 @@ Dates are in **UTC**, so in the US evening "today" is already tomorrow. During d
 3. **Rates:** central bank, policy rate (with a stale tag and reason where needed), last decision with its size in bp, and next meeting.
 4. **Carry and forwards:** the rate differential vs USD, and 3M / 12M theoretical outright forwards with forward points, labelled "Theoretical, from policy rates" and with a one-line caveat.
 5. **Macro snapshot:** CPI vs target, inflation gap, real rate, GDP growth, current account and 10Y yield.
-6. **What's driving it:** a placeholder until Phase 4.
+6. **What's driving it:** the AI summary (Phase 4, below).
 7. **On deck:** next central bank meeting and next CPI release.
 8. **Data footer:** the source (linked) and as-of date for every number.
 
@@ -98,6 +102,30 @@ Dates are in **UTC**, so in the US evening "today" is already tomorrow. During d
 **The NDF list** (SPEC.md §3) was verified on 2026-12-23 against BIS (Quarterly Review, Triennial Survey 2025), central bank and EMTA sources: no changes. Each currency's `ndf_source` in `data/static/currencies.json` records the evidence. Watch KRW, where an offshore won settlement network is due in Jan 2027.
 
 `lib/panel.ts` builds the panel as plain data. Tests check that all 30 currencies get a complete panel matching the snapshot.
+
+## AI summaries (Phase 4)
+
+`npm run summaries` runs on your Mac, not on the website. Run it about once a week, after `npm run fetch-data`.
+
+**What it does, per currency:**
+1. Turns that currency's snapshot numbers into a short plain-text brief, with each direction in words ("BRL STRENGTHENED").
+2. Makes one headless Claude Code call that can only search the web and read web pages. It can't see your files, settings, connectors or API keys, and it always uses your Claude Code login, never a paid API key.
+3. Runs the automatic checks (below).
+4. Has a second Claude call open the cited pages and fact-check every part of the draft against them.
+5. Sends a draft with problems back to be fixed, up to twice. If it still fails, the previous summary stays and the report says why.
+
+**The automatic checks** (`scripts/summaries/checks.ts`):
+- **Numbers:** every level, rate, percentage and amount must be in that currency's snapshot. Rounding is allowed, except for policy rates. A number from an article is rejected.
+- **Links:** every link must be a page that appeared in that run's searches, and must not be a dead link. Wikipedia, forums, brokers and live quote pages don't count. A driver can't rest on WSJ or Bloomberg alone.
+- **Wording:** 3–5 sentences, 2–4 drivers, no words that go stale ("today", "Tuesday"), and nothing that reads as a buy or sell call.
+
+**Meeting dates:** Claude also looks up each central bank's next decision date. `data/static/meetings.json` changes only if the date is on the bank's own website and the script finds it on that page itself. Anything less is listed under "to check by hand".
+
+**Freshness:** the panel shows "Updated <date>", and adds an amber "May be out of date" once a summary is more than 7 days old when someone views it. The sidebar counts how many are.
+
+**Usage limits:** a full run used about a quarter to a third of the 5-hour Claude Code limit on 2026-12-23 (Premium seat). The script stops starting new summaries once your Claude Code 5-hour usage reaches 85%, saves what it has, and tells you when to run `--resume`.
+
+**Settings** (optional, in `.env.local`): the model, the effort level and the usage cap. `NEXT_PUBLIC_DESK_VIEW=0` hides the "Desk view" line. The prompt is in `scripts/summaries/prompt.ts`; raw logs of the last run are in `.cache/summaries/`.
 
 ## Data sources
 
@@ -128,8 +156,8 @@ The full test results behind these choices are in [docs/coverage-matrix.md](docs
 - **CLP spot is about a week behind** until the BCCh credentials are added.
 - **17 policy rates come only from the BIS** (JPY, NZD, MXN, CLP, COP, PEN, ZAR, TRY, HUF, CZK, ILS, CNY, INR, IDR, KRW, PHP, THB) and show as stale for about a week after each decision.
 - **CPI is 1–2 months behind** the national releases (BIS). For example, US CPI was at September on 2026-12-22 while the BLS had already published November.
-- **Some calendars are incomplete** in `meetings.json` (CNY, SGD, IDR, PHP, PEN, COP after January, INR after March). Those banks fall back to the daily staleness rule.
-- **The "What's driving it" summaries** arrive in Phase 4.
+- **Some calendars are incomplete** in `meetings.json` (CNY, SGD, PHP, PEN, COP after January, INR after March). Those banks fall back to the daily staleness rule.
+- **AI summaries can still be wrong.** The checks catch invented numbers and fake links, and the fact-check catches most claims that go beyond their source, but that second reader is an AI too. The panel says so, and links every driver so readers can check.
 - **Some forward-point pips are less certain.**
   - **Confirmed** against a trading venue's published spec: CZK, THB, JPY, HUF and TRY.
   - **Market convention, not yet checked against a published source:** KRW, IDR, CLP, COP and INR.
@@ -142,9 +170,11 @@ The full test results behind these choices are in [docs/coverage-matrix.md](docs
 
 ```
 data/snapshot.json        every number, written by npm run fetch-data (committed)
+data/summaries.json       AI summaries, written by npm run summaries (committed)
 data/static/              hand-maintained: currencies, inflation targets, meetings, CPI calendar, manual policy rates
 scripts/fetch-data.ts     the pipeline
 scripts/check-data.ts     spot-check table
+scripts/summaries.ts      the AI summaries command; scripts/summaries/ has its prompt, checks and CLI runner
 scripts/sources.ts        which source serves which currency × field
 scripts/providers/        one adapter per data source (DataProvider interface)
 scripts/lib/              env loading, polite HTTP with cache, coverage report
@@ -158,12 +188,12 @@ components/Sidebar/       wordmark and freshness bars
 public/globe/             prebuilt dot grid, country list and borders (npm run build-globe)
 scripts/build-globe.ts    builds public/globe from Natural Earth (public domain)
 docs/                     coverage matrix from the Phase 1 source tests
-app/                      Next.js page: validates the snapshot at build time, renders the globe
+app/                      Next.js page: validates the snapshot and summaries at build time, renders the globe
 ```
 
 ## Keeping the hand-maintained files current
 
 - **After a Taiwan CBC meeting:** add the decision to `data/static/policy-rates-manual.json`, with the press release link, and update `checked`.
-- **When a central bank publishes its next calendar:** add the dates to `data/static/meetings.json`. Phase 4's `npm run summaries` will also check these.
+- **When a central bank publishes its next calendar:** add the dates to `data/static/meetings.json`. `npm run summaries` checks the next date for each bank and tells you what changed.
 - **When a statistics office publishes its 2027 calendar:** add the CPI dates to `data/static/cpi-calendar.json`. The panel shows the next one on or after the snapshot date.
 - `npm test` validates every static file.

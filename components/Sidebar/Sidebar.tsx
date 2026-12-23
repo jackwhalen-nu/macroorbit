@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 
 const DAY = 86_400_000;
 
-function Freshness({ label, iso, emptyNote }: { label: string; iso: string | null; emptyNote: string }) {
+function Freshness({ label, iso, note }: { label: string; iso: string | null; note?: string | null }) {
   const [now] = useState(() => Date.now()); // read the clock once, not on every render
   const ageDays = iso ? (now - Date.parse(iso)) / DAY : null;
   // Full when fresh, empties over a week (summaries get an amber "may be out of date" after 7 days).
@@ -23,7 +23,7 @@ function Freshness({ label, iso, emptyNote }: { label: string; iso: string | nul
       <div className="mt-1 h-[3px] rounded-full bg-white/[0.06]">
         <div className="h-full rounded-full bg-[#8A9099]" style={{ width: `${fill * 100}%` }} />
       </div>
-      {!iso && <div className="mt-1 text-[10px] text-[#8A9099]/70">{emptyNote}</div>}
+      {note && <div className="mt-1 text-[10px] text-[#8A9099]">{note}</div>}
     </div>
   );
 }
@@ -133,7 +133,7 @@ function Search({ items, onPick }: { items: SearchItem[]; onPick: (it: SearchIte
   );
 }
 
-export default function Sidebar({ generatedAt, asOfDate, searchItems, onPick }: { generatedAt: string; asOfDate: string; searchItems: SearchItem[]; onPick: (it: SearchItem) => void }) {
+export default function Sidebar({ generatedAt, summariesAt, summariesNote, asOfDate, searchItems, onPick }: { generatedAt: string; summariesAt: string | null; summariesNote: string | null; asOfDate: string; searchItems: SearchItem[]; onPick: (it: SearchItem) => void }) {
   return (
     <>
       {/* Desktop */}
@@ -147,8 +147,8 @@ export default function Sidebar({ generatedAt, asOfDate, searchItems, onPick }: 
           <Search items={searchItems} onPick={onPick} />
         </div>
         <div className="pointer-events-auto mb-28 space-y-3">
-          <Freshness label="Numbers updated" iso={generatedAt} emptyNote="" />
-          <Freshness label="Summaries updated" iso={null} emptyNote="AI summaries arrive in Phase 4" />
+          <Freshness label="Numbers updated" iso={generatedAt} />
+          <Freshness label="Summaries updated" iso={summariesAt} note={summariesNote} />
           <div className="text-[10px] text-[#8A9099]/70">Data as of {asOfDate} (UTC)</div>
         </div>
       </nav>

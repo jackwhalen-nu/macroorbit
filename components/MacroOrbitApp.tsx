@@ -17,6 +17,8 @@ import Sidebar, { type SearchItem } from "./Sidebar/Sidebar";
 import CountryPanel from "./CountryPanel/CountryPanel";
 import { formatValue } from "@/lib/overlays";
 import { buildPanel, type CpiRelease } from "@/lib/panel";
+import type { SummariesFile } from "@/lib/schema";
+import { isSummaryOutdated } from "@/lib/summaries";
 
 function useMedia(query: string) {
   return useSyncExternalStore(
@@ -47,7 +49,8 @@ type Selection = { group: number; shape: number; place?: string };
 const PANEL_W = 316;
 const SETTINGS_W = 284;
 
-export default function MacroOrbitApp({ data, cpiCalendar = {} }: { data: GlobeData; cpiCalendar?: Record<string, CpiRelease> }) {
+export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { data: GlobeData; cpiCalendar?: Record<string, CpiRelease>; summaries: SummariesFile }) {
+  const [now] = useState(() => Date.now()); // for the "may be out of date" label: when the page is viewed, not built
   const reducedMotion = useMedia("(prefers-reduced-motion: reduce)");
   const isPhone = useMedia(PHONE);
   // This component only runs in the browser (loaded with ssr: false), so these checks can run once at startup.
@@ -173,8 +176,15 @@ export default function MacroOrbitApp({ data, cpiCalendar = {} }: { data: GlobeD
   const panelModel = useMemo(() => {
     if (!selected || !geo) return null;
     const c = currencies[selected.group];
-    return buildPanel(c, { place: selected.place ?? geo.countries[selected.shape].name, today: data.asOfDate, cpiRelease: cpiCalendar[c.code] ?? null });
-  }, [selected, geo, currencies, data.asOfDate, cpiCalendar]);
+    return buildPanel(c, { place: selected.place ?? geo.countries[selected.shape].name, today: data.asOfDate, cpiRelease: cpiCalendar[c.code] ?? null, summary: summaries.items.find((s) => s.code === c.code) ?? null, nowMs: now });
+  }, [selected, geo, currencies, data.asOfDate, cpiCalendar, summaries, now]);
+
+  const outdatedCount = summaries.items.filter((s) => isSummaryOutdated(s.as_of, now)).length;
+  const summariesNote = outdatedCount
+    ? `${outdatedCount} of ${summaries.items.length} may be out of date`
+    : summaries.items.length < currencies.length
+      ? `Written for ${summaries.items.length} of ${currencies.length} currencies so far`
+      : null;
 
   const rightPanelW = isPhone ? 0 : selected ? PANEL_W : settingsOpen ? SETTINGS_W : 0;
 
@@ -281,7 +291,7 @@ export default function MacroOrbitApp({ data, cpiCalendar = {} }: { data: GlobeD
         )}
       </div>
 
-      <Sidebar generatedAt={data.generatedAt} asOfDate={data.asOfDate} searchItems={searchItems} onPick={(it) => select({ group: it.group, shape: it.shape, place: it.place })} />
+      <Sidebar generatedAt={data.generatedAt} summariesAt={summaries.generated_at_utc} summariesNote={summariesNote} asOfDate={data.asOfDate} searchItems={searchItems} onPick={(it) => select({ group: it.group, shape: it.shape, place: it.place })} />
 
       <SettingsPanel
         open={settingsOpen && !selected}

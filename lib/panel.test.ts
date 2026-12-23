@@ -66,4 +66,17 @@ describe.runIf(existsSync(snapPath))("country panel is complete for every covere
     const brl = buildPanel(g.currencies.find((c) => c.code === "BRL")!, { place: "Brazil", today: snap.as_of_date });
     expect(brl.carry.note).toMatch(/NDF/);
   });
+
+  test("AI summary: shown with its date, amber only after 7 days, honest when there is none", () => {
+    const brl = g.currencies.find((c) => c.code === "BRL")!;
+    const summary = {
+      code: "BRL" as const, as_of: "2026-12-23", data_as_of: "2026-12-22", summary: "s", no_fresh_news: false, watch_next: "w", desk_view: "d",
+      drivers: [{ text: "t", sources: [{ title: "x", url: "https://www.reuters.com/a" }] }],
+    };
+    const at = (day: string) => buildPanel(brl, { place: "Brazil", today: "2026-12-23", summary, nowMs: Date.parse(`${day}T12:00:00Z`) }).driving;
+    expect(at("2026-12-30")).toMatchObject({ available: true, updated: "Dec 23, 2026", outdated: false, numbersFrom: "Dec 22, 2026", deskView: "d" });
+    expect(at("2026-12-31")).toMatchObject({ outdated: true });
+    expect(at("2026-12-23")).toMatchObject({ drivers: [{ sources: [{ site: "reuters.com" }] }] });
+    expect(buildPanel(brl, { place: "Brazil", today: "2026-12-23" }).driving.available).toBe(false);
+  });
 });

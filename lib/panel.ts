@@ -6,6 +6,8 @@
 import { DIRECTION_LABEL } from "./overlays";
 import { daysUntil, fmtDate, fmtSigned, fmtSpot } from "./format";
 import { expandHistory, type GCurrency, type GField } from "./globe-data";
+import type { SummaryItem } from "./schema";
+import { DESK_VIEW, isSummaryOutdated } from "./summaries";
 
 export interface CpiRelease {
   date: string;
@@ -35,13 +37,30 @@ export interface FooterRow {
   url?: string;
 }
 
+/** The AI-written summary, or why there isn't one. */
+export type Driving =
+  | { available: false; note: string }
+  | {
+      available: true;
+      updated: string;
+      /** Older than 7 days when the page is viewed. */
+      outdated: boolean;
+      /** Set when the summary quotes numbers from an earlier snapshot than the one shown. */
+      numbersFrom?: string;
+      noFreshNews: boolean;
+      summary: string;
+      drivers: { text: string; sources: { title: string; url: string; site: string }[] }[];
+      watchNext: string;
+      deskView: string | null;
+    };
+
 export interface PanelModel {
   header: { place: string; currency: string; code: string; pair: string | null; ndf: boolean; ndfNote?: string; centralBank: string; euroMember: boolean };
   spot: { level: PanelRow; moves: PanelRow[]; history: [string, number][]; pairLabel: string | null };
   rates: PanelRow[];
   carry: { differential: PanelRow; forwards: PanelRow[]; label: string; note: string };
   macro: PanelRow[];
-  driving: { available: false; note: string };
+  driving: Driving;
   onDeck: PanelRow[];
   footer: FooterRow[];
 }
@@ -58,7 +77,22 @@ const pct = (d = 2) => (v: number) => `${v.toFixed(d)}%`;
 const signedPct = (d = 2) => (v: number) => fmtSigned(v, d, "%");
 const signedPp = (d = 2) => (v: number) => fmtSigned(v, d, " pp");
 
-export function buildPanel(c: GCurrency, opts: { place: string; today: string; cpiRelease?: CpiRelease | null }): PanelModel {
+function buildDriving(s: SummaryItem | null | undefined, today: string, nowMs: number): Driving {
+  if (!s) return { available: false, note: "No summary has been written for this currency yet." };
+  return {
+    available: true,
+    updated: fmtDate(s.as_of),
+    outdated: isSummaryOutdated(s.as_of, nowMs),
+    ...(s.data_as_of !== today ? { numbersFrom: fmtDate(s.data_as_of) } : {}),
+    noFreshNews: s.no_fresh_news,
+    summary: s.summary,
+    drivers: s.drivers.map((d) => ({ text: d.text, sources: d.sources.map((x) => ({ ...x, site: new URL(x.url).hostname.replace(/^www\./, "") })) })),
+    watchNext: s.watch_next,
+    deskView: DESK_VIEW ? s.desk_view : null,
+  };
+}
+
+export function buildPanel(c: GCurrency, opts: { place: string; today: string; cpiRelease?: CpiRelease | null; summary?: SummaryItem | null; nowMs?: number }): PanelModel {
   const footer: FooterRow[] = [];
   const cite = (r: PanelRow) => {
     if (r.missing || !r.source) return r;
@@ -170,7 +204,7 @@ export function buildPanel(c: GCurrency, opts: { place: string; today: string; c
     rates,
     carry,
     macro,
-    driving: { available: false, note: "The AI-written “what’s driving it” summary arrives in Phase 4 (generated locally with Claude Code, with a source link for every driver)." },
+    driving: buildDriving(opts.summary, opts.today, opts.nowMs ?? Date.now()),
     onDeck,
     footer,
   };

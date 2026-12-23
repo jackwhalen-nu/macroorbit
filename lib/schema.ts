@@ -208,6 +208,60 @@ export const ManualPolicyRatesFile = z.object({
 });
 
 // ---------------------------------------------------------------------------
+// data/summaries.json (written by `npm run summaries`, Phase 4)
+// ---------------------------------------------------------------------------
+
+/**
+ * What Claude returns for one currency. Exported as JSON Schema to the CLI (`--json-schema`), so
+ * keep it to plain types; the stricter rules live in SummaryItem and scripts/summaries/checks.ts.
+ */
+export const SummaryDraft = z.object({
+  summary: z.string(),
+  drivers: z.array(z.object({ text: z.string(), sources: z.array(z.object({ title: z.string(), url: z.string() })).min(1) })).min(2).max(4),
+  watch_next: z.string(),
+  desk_view: z.string(),
+  no_fresh_news: z.boolean(),
+  next_meeting: z.object({
+    status: z.enum(["matches_snapshot", "differs", "not_found"]),
+    date: z.string().nullable(),
+    source_url: z.string().nullable(),
+  }),
+});
+export type SummaryDraft = z.infer<typeof SummaryDraft>;
+
+const HttpsUrl = z.url({ protocol: /^https$/ });
+
+export const SummaryItem = z.object({
+  code: Ccy,
+  /** The day this summary was written ("Updated …"). */
+  as_of: IsoDate,
+  /** The snapshot date whose numbers it quotes. */
+  data_as_of: IsoDate,
+  summary: z.string().min(80).max(900),
+  drivers: z
+    .array(z.object({ text: z.string().min(20).max(320), sources: z.array(z.object({ title: z.string().min(1).max(200), url: HttpsUrl })).min(1).max(4) }))
+    .min(2)
+    .max(4),
+  watch_next: z.string().min(10).max(260),
+  no_fresh_news: z.boolean(),
+  desk_view: z.string().min(10).max(300).nullable(),
+});
+export type SummaryItem = z.infer<typeof SummaryItem>;
+
+export const SummariesFile = z
+  .object({
+    /** When `npm run summaries` last saved something; null before the first run. */
+    generated_at_utc: z.iso.datetime().nullable(),
+    engine: z.literal("claude-cli"),
+    items: z.array(SummaryItem).max(30),
+  })
+  .superRefine((f, ctx) => {
+    const codes = f.items.map((i) => i.code);
+    if (new Set(codes).size !== codes.length) ctx.addIssue({ code: "custom", message: "duplicate currency in summaries" });
+  });
+export type SummariesFile = z.infer<typeof SummariesFile>;
+
+// ---------------------------------------------------------------------------
 // data/snapshot.json (written by `npm run fetch-data`)
 // ---------------------------------------------------------------------------
 

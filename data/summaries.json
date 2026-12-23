@@ -1,0 +1,1711 @@
+{
+ "generated_at_utc": "2026-12-23T20:15:22.167Z",
+ "engine": "claude-cli",
+ "items": [
+  {
+   "code": "USD",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The dollar is ending 2026 near its strongest level since early last year, and the Fed is a big reason why. It raised rates by 25 bp on Dec 9 and signaled more hikes in 2027, because inflation is still well above its 2% target. That lifts the reward for holding dollars: the policy rate is 4.125%, and the 10-year government yield is about 5%. Fresh data on Dec 23 kept the pressure on, with underlying inflation at its highest since late 2023. Solid growth and money flowing into AI investments have helped too, though there are signs the economy is slowing into year-end.",
+   "drivers": [
+    {
+     "text": "The Fed is still hiking. December's 25 bp move was unanimous, and most officials project further increases in 2027. Higher expected rates make dollar deposits and bonds pay more, which draws money into the currency.",
+     "sources": [
+      {
+       "title": "Federal Reserve issues FOMC statement, December 9, 2026",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+       "title": "Fed interest rate decision December 2026: Live updates (CNBC)",
+       "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+      }
+     ]
+    },
+    {
+     "text": "Inflation is sticky under the surface. Cheaper gasoline cooled November's headline PCE, the Fed's preferred price gauge, but the core measure, which skips food and energy, sped up. Traders leaned further toward a January hike, supporting the dollar.",
+     "sources": [
+      {
+       "title": "Gasoline tempers monthly US PCE inflation, but price pressures remain elevated (AOL)",
+       "url": "https://www.aol.com/articles/monthly-us-inflation-slows-expected-134312000.html"
+      },
+      {
+       "title": "Dollar steadies near 21-month high as U.S. inflation test looms (CNBC)",
+       "url": "https://www.cnbc.com/2026/12/23/dollar-price-today-federal-reserve-forex-euro.html"
+      }
+     ]
+    },
+    {
+     "text": "The yield gap favors the dollar. By mid-December, US 10-year bonds offered their biggest extra yield over German ones in well over a year, while soft euro zone business surveys weighed on the euro.",
+     "sources": [
+      {
+       "title": "Dollar steady near 21-month peak ahead of ECB, BoE decisions (WHTC)",
+       "url": "https://whtc.com/2026/12/16/dollar-holds-near-21-month-high-as-focus-turns-to-ecb-boe-meetings/"
+      }
+     ]
+    },
+    {
+     "text": "Growth and AI money have pulled capital into the US this year, creating demand for dollars. The dollar has also at times gained as a safe haven, a place to hide when stocks wobble.",
+     "sources": [
+      {
+       "title": "Dollar steadies near 21-month high as U.S. inflation test looms (CNBC)",
+       "url": "https://www.cnbc.com/2026/12/23/dollar-price-today-federal-reserve-forex-euro.html"
+      }
+     ]
+    }
+   ],
+   "watch_next": "December CPI inflation lands Jan 13, then the Fed decides on Jan 27. With traders already leaning toward a hike, a soft inflation number could sting the dollar more than a hot one helps.",
+   "no_fresh_news": false,
+   "desk_view": "The dollar offers solid carry, the extra interest earned for holding a higher-yielding currency, but inflation eats most of it: the real policy rate is just +0.39%. Key risk: growth or AI spending fades and expected hikes get priced out."
+  },
+  {
+   "code": "EUR",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The euro is ending 2026 at the bottom of its one-year range, at about $1.07 per euro, because US interest rates still pay more. The European Central Bank (ECB) raised its rate to 2.75% on December 17, but the Federal Reserve had hiked the week before, and markets expect more from it. That leaves the euro with negative carry, meaning you earn less interest holding it than holding dollars. Slowing growth and costly imported energy add to the strain. The euro is down about 2.4% over the past month and 9.1% this year.",
+   "drivers": [
+    {
+     "text": "The Fed raised rates on December 9, and markets price in more hikes next year. Higher US rates make dollars more rewarding to hold, pulling money away from the euro.",
+     "sources": [
+      {
+       "title": "Federal Reserve issues FOMC statement, December 9, 2026",
+       "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+       "title": "Dollar slips ahead of PCE inflation data",
+       "url": "https://www.kitco.com/news/off-the-wire/2026-12-22/dollar-slips-ahead-pce-inflation-data"
+      }
+     ]
+    },
+    {
+     "text": "The ECB's 25 bp hike (a quarter-point) was fully expected, and policymakers wouldn't commit to a rate path. ECB watchers are split on whether another follows, which limits the rate support the euro can count on.",
+     "sources": [
+      {
+       "title": "ECB raises interest rates again under 'cloud of uncertainty'",
+       "url": "https://www.khaleejtimes.com/business/ecb-raises-interest-rates-again-under-cloud-of-uncertainty"
+      }
+     ]
+    },
+    {
+     "text": "Euro zone business growth slowed to a six-month low in December, as France's downturn deepened and Germany lost momentum. A softer economy makes further ECB hikes harder to justify, and that weighs on the euro.",
+     "sources": [
+      {
+       "title": "Euro zone growth slows to six-month low in December, new orders and confidence improve: PMI",
+       "url": "https://live.euronext.com/en/financial-news/euro-zone-growth-slows-six-month-low-december-new-orders-confidence-improve-pmi"
+      }
+     ]
+    },
+    {
+     "text": "Europe imports much of its energy, so pricey fuel means selling euros to pay for it. French debt worries have also hurt confidence, though parliament's adoption of the 2027 budget on December 18 removed one immediate risk.",
+     "sources": [
+      {
+       "title": "Euro Faces Its Worst Year in More Than a Decade",
+       "url": "https://europeanbusinessmagazine.com/the-euros-worst-year"
+      },
+      {
+       "title": "France's 2027 budget adopted after 14 no-confidence motions rejected",
+       "url": "https://euronews.com/2026/12/19/frances-2027-budget-adopted-after-14-no-confidence-motions-rejected"
+      }
+     ]
+    }
+   ],
+   "watch_next": "Euro zone inflation for December lands January 6. A hot number would revive ECB hike bets and could lift the euro; a cool one would do the opposite. The Fed decides January 27, the ECB February 4.",
+   "no_fresh_news": false,
+   "desk_view": "A desk would see a low-yielder: carry versus the dollar is −1.38 percentage points, so holding euros costs you while you wait. Key risk to the weak-euro story: softer US data that cools Fed hike bets."
+  },
+  {
+   "code": "JPY",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "Even a rate hike couldn't rescue the yen. The Bank of Japan raised rates on December 18 to their highest in three decades, but traders saw it coming and Governor Kazuo Ueda gave no timetable for the next move. The US Federal Reserve hiked too, so dollars still earn far more interest than yen. That keeps the yen down 1.66% over the past month, at about 161.8 per dollar. One thing may be slowing the slide: Tokyo keeps threatening intervention, meaning official buying of yen to prop it up.",
+   "drivers": [
+    {
+     "text": "The BoJ hiked and signalled more to come, which normally helps a currency by raising the return on holding it. But the yen's initial bounce faded as Ueda spoke, stressing meeting-by-meeting decisions rather than a set pace.",
+     "sources": [
+      {
+       "title": "Bank of Japan raises rates to 31-year high, signals more hikes as yen risks mount",
+       "url": "https://finance.yahoo.com/economy/policy/articles/bank-japan-raise-rates-31-001758137.html"
+      }
+     ]
+    },
+    {
+     "text": "The Fed raised rates on December 9, and most of its policymakers expect at least one more hike in 2027. Higher US returns favour the dollar and make it harder for Japan's hikes to close the gap.",
+     "sources": [
+      {
+       "title": "Fed Hikes Rates, Signals for More",
+       "url": "https://gfmag.com/economics-policy-regulation/fed-hikes-rates-signals-for-more/"
+      }
+     ]
+    },
+    {
+     "text": "Japan's core inflation, which strips out fresh food, sped up in November. That strengthens the case for more hikes, a potential yen support, but inflation also eats into the real return, what savers keep after price rises.",
+     "sources": [
+      {
+       "title": "Japan's core consumer inflation jumps in November",
+       "url": "https://theedgemalaysia.com/node/830252"
+      }
+     ]
+    },
+    {
+     "text": "Finance Minister Satsuki Katayama warned on December 11 that Japan would act decisively if needed, after US inflation data sent the dollar higher. The threat of sudden official yen buying makes betting against the currency riskier.",
+     "sources": [
+      {
+       "title": "Japan Finance Minister Warns of Decisive Action as Yen Falls",
+       "url": "https://www.nippon.com/en/articles/-/58799"
+      }
+     ]
+    }
+   ],
+   "watch_next": "Tokyo inflation data due December 25 is the first test: a hot reading could revive talk of another hike at the BoJ's January 22 decision. Intervention could come without warning.",
+   "no_fresh_news": false,
+   "desk_view": "The yen is a classic funding currency: cheap to borrow, then swapped into higher-yielding ones to earn carry, the extra interest. The key risk is a sharp yen rebound, from intervention or a faster BoJ, wiping out that income."
+  },
+  {
+   "code": "GBP",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The pound is ending the year pinned near its one-year low, at about 1.276 dollars, because US rates look more rewarding and the Bank of England just blinked. It surprised investors on December 17 by holding its policy rate at 4% when many had bet on a hike. The US Federal Reserve, meanwhile, raised rates this month and signalled more to come. That leaves sterling with slightly negative carry, the extra interest you earn (or here, give up) for holding one currency over another. Worries about UK public finances and politics aren't helping, and the pound is down 2.38% in a month.",
+   "drivers": [
+    {
+     "text": "The Fed raised rates in December and projected further increases in 2027. Higher US returns draw money into dollars, so the pound slid after the decision and lost its interest-rate edge.",
+     "sources": [
+      {
+       "title": "Dollar strengthens as higher U.S. rates support gains",
+       "url": "https://www.cnbc.com/2026/12/10/dollar-federal-reserve-hike-yen.html"
+      }
+     ]
+    },
+    {
+     "text": "The Bank of England held at 4% by a single vote on December 17, as its expected inflation peak came down. Investors had bet on a hike, so the surprise removed some of the pound's expected interest-rate support.",
+     "sources": [
+      {
+       "title": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
+       "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
+      },
+      {
+       "title": "Sterling holds at multi-month lows against dollar ahead of US inflation data",
+       "url": "https://www.aol.com/articles/sterling-holds-multi-month-lows-103617000.html"
+      }
+     ]
+    },
+    {
+     "text": "Investors are uneasy about UK public finances and another new prime minister, which weighs on sterling. November borrowing beat official forecasts, but the government's debt-interest bill was the highest for any November on record.",
+     "sources": [
+      {
+       "title": "Sterling holds at multi-month lows against dollar ahead of US inflation data",
+       "url": "https://www.aol.com/articles/sterling-holds-multi-month-lows-103617000.html"
+      },
+      {
+       "title": "Public sector finances, UK: November 2026",
+       "url": "https://www.ons.gov.uk/economy/governmentpublicsectorandtaxes/publicsectorfinance/bulletins/publicsectorfinances/november2026"
+      }
+     ]
+    }
+   ],
+   "watch_next": "UK inflation on January 20 sets up the Bank of England's February 4 decision. The Bank says a hike is possible then; skipping it could put the pound under fresh pressure.",
+   "no_fresh_news": false,
+   "desk_view": "With carry at −0.13 percentage points against the dollar, sterling pays no premium for its fiscal and political risks. February is the swing factor: a hike could restore some support, while another hold could leave the pound exposed."
+  },
+  {
+   "code": "CHF",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The franc's slide is mostly a story about a strong dollar and a yawning interest-rate gap. The Federal Reserve raised US rates on December 9; a day later, the Swiss National Bank (SNB) stayed at 0%. That leaves francs earning 4.13 percentage points less than dollars, a big reason to prefer the greenback. The franc is down 3.05% against the dollar in a month and 8.49% this year, yet the SNB said on December 10 that its value against a basket of trading partners' currencies had barely changed since September. Swiss inflation is above target but inside the SNB's range, so there's no obvious rush to hike.",
+   "drivers": [
+    {
+     "text": "The Fed raised rates on December 9 and signaled more increases ahead. Higher US rates mean dollar cash pays more while franc cash pays nothing, which pulls money toward the dollar and weakens the franc.",
+     "sources": [
+      {
+       "title": "Federal Reserve issues FOMC statement, December 9, 2026",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+       "title": "Fed raises rates, predicts additional increases despite pressure to lower rates by Trump",
+       "url": "https://fox11online.com/news/nation-world/gallery/fed-raises-rates-predicts-additional-increases-despite-pressure-to-lower-rates-by-trump-intrerest-kevin-warsh-federal-reserve-economy-borrowing-tariffs-central-bank"
+      }
+     ]
+    },
+    {
+     "text": "The SNB held at 0% on December 10, saying medium-term inflation pressure had risen only slightly. No hike means no extra yield to defend the franc, though the bank says it will adjust policy if needed.",
+     "sources": [
+      {
+       "title": "Introductory remarks, news conference, December 10, 2026 (Swiss National Bank)",
+       "url": "https://www.snb.ch/en/publications/communication/speeches-restricted/ref_20261210_mslanmargpe"
+      }
+     ]
+    },
+    {
+     "text": "The franc's safe-haven appeal, its pull as a place to hide in rough times, has met a tough rival. UBS Asset Management strategists say the wider rate gap with the US eroded some of its attraction this year.",
+     "sources": [
+      {
+       "title": "Quand les valeurs refuges cessent d'être sûres (in French)",
+       "url": "https://www.allnews.ch/content/points-de-vue/quand-les-valeurs-refuges-cessent-d-etre-sures"
+      }
+     ]
+    },
+    {
+     "text": "Swiss inflation slowed in November for the first time in four months, mainly on energy. That eases pressure for a hike that could lift the franc, but core inflation, which strips out volatile items, edged up.",
+     "sources": [
+      {
+       "title": "Swiss Inflation Slows for the First Time in Four Months",
+       "url": "https://www.swissinfo.ch/eng/swiss-inflation-slows-for-the-first-time-in-four-months/92472579"
+      }
+     ]
+    }
+   ],
+   "watch_next": "Swiss December inflation lands on January 5; a hot number would revive talk of an SNB hike. Then comes the Fed's January 27 decision, where another increase would widen the rate gap further.",
+   "no_fresh_news": false,
+   "desk_view": "Carry, the extra interest from holding a higher-yielding currency, works against the franc, making it a natural funding currency: one people borrow cheaply. The key risk is a market scare or softer Fed that sends money rushing back."
+  },
+  {
+   "code": "CAD",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The loonie, Canada's dollar, slipped on December 23 because fresh growth data gave the Bank of Canada little reason to hike again soon. Output grew in October, but an early estimate points to a small drop in November. Strong US data and falling oil prices added to the pressure, ending a four-day winning streak. The bigger drag is the rate gap: Canada's 2.75% policy rate sits about 1.38 percentage points below America's, so holding US dollars pays more. A US threat to raise car tariffs on January 1 hangs over it all.",
+   "drivers": [
+    {
+     "text": "The Fed raised rates on December 9, the same day Canada did, so Canada's hike didn't close the gap. Strong US data now feeds bets on more Fed hikes, which favors the US dollar.",
+     "sources": [
+      {
+       "title": "Federal Reserve issues FOMC statement",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+       "title": "Canadian dollar weakens as GDP data supports bets on rate-hike pause",
+       "url": "https://www.kitco.com/news/off-the-wire/2026-12-23/canadian-dollar-weakens-gdp-data-supports-bets-rate-hike-pause"
+      }
+     ]
+    },
+    {
+     "text": "Canada's early November growth estimate was negative, and inflation eased that month too. Both support bets on a January pause, which takes away a reason to hold loonies: the hope of higher Canadian rates.",
+     "sources": [
+      {
+       "title": "Canadian dollar weakens as GDP data supports bets on rate-hike pause",
+       "url": "https://www.kitco.com/news/off-the-wire/2026-12-23/canadian-dollar-weakens-gdp-data-supports-bets-rate-hike-pause"
+      },
+      {
+       "title": "Canadian inflation eased in November",
+       "url": "https://rbc.com/en/economics/canadian-analysis/data-flashes/canadian-inflation-eased-in-november/"
+      }
+     ]
+    },
+    {
+     "text": "Oil, a major Canadian export, is whipping the currency around. Middle East attacks lifted crude and the loonie on December 22; crude fell the next day after Trump said no strike on Iran was planned for now.",
+     "sources": [
+      {
+       "title": "Canadian dollar hits 11-day high as Middle East attacks boost oil prices",
+       "url": "https://www.kitco.com/news/off-the-wire/2026-12-22/canadian-dollar-hits-11-day-high-middle-east-attacks-boost-oil-prices"
+      },
+      {
+       "title": "Canadian dollar weakens as GDP data supports bets on rate-hike pause",
+       "url": "https://www.kitco.com/news/off-the-wire/2026-12-23/canadian-dollar-weakens-gdp-data-supports-bets-rate-hike-pause"
+      }
+     ]
+    },
+    {
+     "text": "Trump has threatened steeper tariffs on Canadian vehicles and parts from January 1. As of December 22 there was no deal and no formal order; higher tariffs could hurt exports, a risk for the loonie.",
+     "sources": [
+      {
+       "title": "US-Canada trade deal remains elusive as Jan. 1 auto deadline nears",
+       "url": "https://www.steelmarketupdate.com/2026/12/22/us-canada-trade-deal-remains-elusive-as-jan-1-auto-deadline-nears/"
+      }
+     ]
+    }
+   ],
+   "watch_next": "January 1 is the auto-tariff deadline: a deal or delay could lift the loonie, while higher tariffs could hurt it. Then come inflation data on January 18 and the Bank of Canada's decision on January 27.",
+   "no_fresh_news": false,
+   "desk_view": "Carry, the extra interest from holding a higher-yielding currency, works against the loonie versus the US dollar. Desks would weigh that steady drag against sudden jolts from oil or a trade deal, with tariffs the key risk."
+  },
+  {
+   "code": "AUD",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The Aussie is down about 1.8% against the US dollar over the past month because its interest-rate edge is shrinking. The US Federal Reserve raised rates on December 9, a day after the RBA held at 4.85%. Traders have also moved from expecting more Australian hikes to pencilling in cuts for 2027, even though inflation is still well above target. Sliding iron ore, a key Australian export, and fresh US-China tension over a chip bill aren't helping. The currency has steadied near 0.65, but it is still close to the bottom of its one-year range.",
+   "drivers": [
+    {
+     "text": "The Fed raised rates in December and said inflation remains elevated. That trims the Aussie's carry, the extra interest you earn for holding a higher-yielding currency, to 0.73 percentage points, giving investors less reason to hold it over US dollars.",
+     "sources": [
+      {
+       "title": "Federal Reserve issues FOMC statement (December 9, 2026)",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      }
+     ]
+    },
+    {
+     "text": "The RBA held at 4.85% and says it could move either way. Its minutes show markets now expect cuts in 2027, unlike in other countries, and link the Aussie's fall to lower relative yields, weaker commodities and shakier risk appetite.",
+     "sources": [
+      {
+       "title": "Minutes of the Monetary Policy Board Meeting (RBA, December 2026)",
+       "url": "https://www.rba.gov.au/monetary-policy/rba-board-minutes/2026/2026-12-08.html"
+      }
+     ]
+    },
+    {
+     "text": "Iron ore futures sank to their lowest in more than four years on December 21, clouding Australia's export income. China, its top customer, is also threatening countermeasures over a US chip bill, and setbacks there usually hurt the Aussie.",
+     "sources": [
+      {
+       "title": "Iron ore price hits over 4-year low on concerns over swelling stocks",
+       "url": "https://www.kitco.com/news/off-the-wire/2026-12-21/iron-ore-price-hits-over-4-year-low-concerns-over-swelling-stocks"
+      },
+      {
+       "title": "The Australian Dollar has picked a quiet week to have a good one",
+       "url": "https://www.fxstreet.com/news/the-australian-dollar-has-picked-a-quiet-week-to-have-a-good-one-202612222300"
+      },
+      {
+       "title": "Exclusive-China weighs broader rare earth export curbs in showdown over US chip bill, sources say",
+       "url": "https://finance.yahoo.com/energy/articles/exclusive-china-weighs-broader-rare-083943847.html"
+      },
+      {
+       "title": "China Confirms Plans to Extend US Trade Truce as January Deadline Approaches",
+       "url": "https://cn.ibtimes.com/china-us-trade-truce-extension-talks-1812991"
+      }
+     ]
+    },
+    {
+     "text": "One support: inflation picked up again in October, led by housing and transport costs. Stubborn prices make it harder for the RBA to cut soon, which helps protect the Aussie's remaining yield advantage.",
+     "sources": [
+      {
+       "title": "CPI rose 4.9% in the year to October 2026",
+       "url": "https://www.abs.gov.au/media-centre/media-releases/cpi-rose-49-year-october-2026"
+      }
+     ]
+    }
+   ],
+   "watch_next": "Australia's November inflation report, due January 6: a hot number would challenge bets on 2027 rate cuts. Then January 10, when the US-China trade truce expires unless an extension, still under discussion, is agreed.",
+   "no_fresh_news": false,
+   "desk_view": "Carry is positive but thin at 0.73 percentage points, so a modest price drop can wipe out a year's extra interest. The key risk is a US-China flare-up hitting commodities while the rate gap keeps narrowing."
+  },
+  {
+   "code": "NZD",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The kiwi has a rate problem: New Zealand is hiking, but so is the US, and the US still pays more. NZD is down about 1.4% against the dollar over the past month and sits close to its weakest since 2009. The Reserve Bank of New Zealand (RBNZ) raised its policy rate to 3% on December 9, which gave the currency a brief lift. Then the Federal Reserve hiked too and signaled more to come, while New Zealand's third-quarter growth missed forecasts. That leaves the RBNZ in a bind, with inflation at 3.71% calling for higher rates and a soft economy calling for patience.",
+   "drivers": [
+    {
+     "text": "The Fed raised rates on December 9 and signaled more hikes next year. Higher US rates reward investors for holding dollars, so the RBNZ's own hike the same day gave the kiwi only a modest lift.",
+     "sources": [
+      {
+       "title": "U.S. dollar jumps against yen after Fed delivers hawkish rate hike",
+       "url": "https://www.cnbc.com/2026/12/09/dollar-kiwi-federal-reserve-forex-rate.html"
+      }
+     ]
+    },
+    {
+     "text": "New Zealand's third-quarter growth came in below the RBNZ's projection and bank economists' forecasts. The kiwi fell on the news, because a softer economy weakens the case for another hike soon.",
+     "sources": [
+      {
+       "title": "NZ GDP miss: kiwi falls and a former Labour candidate blames government policy",
+       "url": "https://investinglive.com/news/nz-gdp-miss-kiwi-falls-and-a-former-labour-candidate-blames-government-policy/"
+      },
+      {
+       "title": "Business services helped New Zealand's economy grow 0.3% in the September quarter",
+       "url": "https://interest.co.nz/economy/141552/business-services-helped-new-zealand%E2%80%99s-economy-grow-03-september-quarter-real"
+      }
+     ]
+    },
+    {
+     "text": "The RBNZ says more hikes are likely, though not at every meeting. That offers the kiwi some support, but a weak currency also adds to inflation pressure, which makes the bank's job harder.",
+     "sources": [
+      {
+       "title": "RBNZ delivers pre-Christmas 25 basis point hike, lifting Official Cash Rate to 3.0% as expected",
+       "url": "https://www.interest.co.nz/economy/141457/rbnz-delivers-pre-christmas-25-basis-point-hike-lifting-official-cash-rate-30"
+      }
+     ]
+    },
+    {
+     "text": "The US dollar rose again on December 23 as traders added slightly to bets on a January Fed hike. Solid US growth and money flowing into AI investments have also lifted it this year, a headwind for the kiwi.",
+     "sources": [
+      {
+       "title": "Dollar steadies near 21-month high as U.S. inflation test looms",
+       "url": "https://www.cnbc.com/2026/12/23/dollar-price-today-federal-reserve-forex-euro.html"
+      }
+     ]
+    }
+   ],
+   "watch_next": "January 27 is the big one: New Zealand's fourth-quarter inflation report and the Fed's rate decision carry the same date. Hot inflation would strengthen the case for an RBNZ hike on February 10.",
+   "no_fresh_news": false,
+   "desk_view": "Carry, the extra interest earned for holding a higher-yielding currency, works against NZD: its policy rate sits 1.13 points below America's. The key risk is a surprise, either hot New Zealand inflation or a Fed that hikes less than expected."
+  },
+  {
+   "code": "SEK",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The krona is being squeezed from both sides: Sweden's next rate hike looks further away, while markets increasingly expect another one in the US. That leaves it 2.26% weaker against the dollar over the past month and 12.38% weaker this year. On December 16, the Riksbank held its policy rate at 2% and said an early-2027 hike had become less likely, sending the krona sliding. A small 0.17% bounce over the past day has no clear trigger in the news. More hikes are still expected in Sweden, just later, so the krona's interest-rate disadvantage may take longer to shrink.",
+   "drivers": [
+    {
+     "text": "The Riksbank held at 2% and trimmed the odds of an early-2027 hike. Investors saw less extra interest coming their way for holding krona, so the currency fell sharply that day.",
+     "sources": [
+      {
+       "title": "Policy rate unchanged at 2 per cent",
+       "url": "https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/press-releases/2026/policy-rate-unchanged-at-2-per-cent"
+      },
+      {
+       "title": "Dollar scales new highs before economic data, Swedish crown slides",
+       "url": "https://www.kitco.com/news/off-the-wire/2026-12-16/dollar-scales-new-highs-economic-data-swedish-crown-slides"
+      }
+     ]
+    },
+    {
+     "text": "The dollar is strong almost everywhere. Stubborn US inflation and solid growth have traders betting on a January Fed hike, which raises the appeal of dollars and weighs on lower-yielding currencies like the krona.",
+     "sources": [
+      {
+       "title": "Dollar gains as inflation, growth data back Fed hike bets",
+       "url": "https://finance.yahoo.com/markets/currencies/articles/dollar-steadies-near-21-month-014351486.html"
+      }
+     ]
+    },
+    {
+     "text": "Swedish inflation jumped close to target in November, but mostly because of electricity. Strip out energy and price growth is very weak, giving the Riksbank less reason to rush a hike that would support the krona.",
+     "sources": [
+      {
+       "title": "The inflation rate according to the CPI was 1.9 percent in November 2026",
+       "url": "https://www.scb.se/en/finding-statistics/statistics-by-subject-area/prices-and-economic-trends/price-statistics/consumer-price-index-cpi/pong/statistical-news/consumer-price-index-cpi-november-2026"
+      }
+     ]
+    },
+    {
+     "text": "The krona still has a cushion: Riksbank minutes published December 22 pointed to hikes being delayed, not cancelled. A weaker krona also makes imports dearer, one reason officials expect inflation pressure to build.",
+     "sources": [
+      {
+       "title": "Riksbank minutes point to rate hike sometime in 2027",
+       "url": "https://www.investing.com/news/economy-news/riksbank-minutes-point-to-rate-hike-sometime-in-2027-5099756"
+      }
+     ]
+    }
+   ],
+   "watch_next": "Sweden's early inflation estimate for December lands January 8, 2027. Firmer prices outside energy could revive talk of an earlier hike and help the krona before the Riksbank's February 3 decision.",
+   "no_fresh_news": false,
+   "desk_view": "Carry, the extra interest from holding a higher-yielding currency, works against the krona: its policy rate sits 2.13 percentage points below America's. The key risk to the weak-krona story is softer US data deflating Fed hike bets."
+  },
+  {
+   "code": "NOK",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The krone is caught between choppy oil prices and a strong dollar, and its high interest rate isn't giving it much cover. It has weakened about 1.4% against the dollar over the past month, though it is still up about 1.3% this year. Oil dropped on December 23, erasing the previous day's jump, as fears of new US action against Iran eased; that's a drag for a big energy exporter. Meanwhile, the Federal Reserve raised rates this month while Norges Bank held at 4.5%. That shrinks the krone's carry, the extra interest you earn for holding a higher-yielding currency, although Norges Bank says it may still need to hike.",
+   "drivers": [
+    {
+     "text": "Norges Bank says the krone's slide from its October peak has coincided with moves in oil and weaker appetite for risk. Cheaper oil means less export income for Norway, so further falls could drag the krone lower.",
+     "sources": [
+      {
+       "title": "Web report MPR 4/2026 (Norges Bank)",
+       "url": "https://www.norges-bank.no/en/news-events/publications/Monetary-Policy-Report/2026/mpr-42026/web-report-mpr-42026/"
+      }
+     ]
+    },
+    {
+     "text": "Crude dropped on December 23, wiping out the previous day's gain, after Trump said he had no immediate plan for action against Iran and US stockpiles rose. That fits the krone's latest dip, though holiday-thin trading can exaggerate moves.",
+     "sources": [
+      {
+       "title": "U.S. oil prices down 4% as crude stocks rise, Trump says no Iran attack plan (CNBC)",
+       "url": "https://www.cnbc.com/2026/12/23/oil-price-today-wti-brent-hormuz.html"
+      }
+     ]
+    },
+    {
+     "text": "The Fed raised US rates on December 9, making dollars more rewarding to hold. With Norway standing still, the krone's carry over the dollar is just 0.38 percentage points, a thin cushion when oil falls.",
+     "sources": [
+      {
+       "title": "Federal Reserve issues FOMC statement",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+       "title": "Rate decision December 2026 (Norges Bank)",
+       "url": "https://www.norges-bank.no/en/topics/monetary-policy/Monetary-policy-meetings/2026/december-2026/"
+      }
+     ]
+    },
+    {
+     "text": "Norges Bank held at 4.5% but said a hike may become necessary, with inflation still too high. It added that a weaker krone could strengthen that case, which offers the currency some support.",
+     "sources": [
+      {
+       "title": "Rate decision December 2026 (Norges Bank)",
+       "url": "https://www.norges-bank.no/en/topics/monetary-policy/Monetary-policy-meetings/2026/december-2026/"
+      }
+     ]
+    }
+   ],
+   "watch_next": "December inflation lands on January 11, ahead of Norges Bank's January 21 decision. A hot reading would strengthen the case for a hike; until then, oil and Middle East headlines could set the tone.",
+   "no_fresh_news": false,
+   "desk_view": "A desk would see an oil-linked currency with a high policy rate but only slim carry over the dollar. The key risk is falling oil in a nervous market, which can quickly wipe out that small interest advantage."
+  },
+  {
+   "code": "BRL",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The real is rebounding because investors are less scared of Brazil's budget. President Lula's choice of banker Luiz Carlos Trabuco as his next finance minister set off a sharp rally in late November, and Congress has since passed spending curbs. The other pillar is carry, the extra interest you earn for holding a higher-yielding currency: Brazil's 13.75% policy rate sits 9.63 percentage points above the US rate. It isn't all clear skies, though. The real is still about 3% weaker against the dollar this year, inflation is above the central bank's target range, and the US Federal Reserve is now raising rates.",
+   "drivers": [
+    {
+     "text": "Markets sold off after Lula's election win, then the real jumped when he picked Trabuco, chairman of the bank Bradesco. Investors read it as a promise of budget discipline, which makes Brazilian assets feel less risky to hold.",
+     "sources": [
+      {
+       "title": "Lula's choice of Bradesco banker as Brazil's finance minister lifts markets (AP via Yahoo Finance)",
+       "url": "https://ca.finance.yahoo.com/news/lula-choice-bradesco-banker-brazil-151632897.html"
+      }
+     ]
+    },
+    {
+     "text": "Congress enacted a constitutional amendment on December 11 that triggers spending curbs when public debt rises relative to the economy. That should help the real by easing worries about government borrowing, though the curbs still have to work in practice.",
+     "sources": [
+      {
+       "title": "Congresso promulga PEC do ajuste fiscal; entenda o que prevê o texto (in Portuguese)",
+       "url": "https://www.congressoemfoco.com.br/noticia/132407/congresso-promulga-pec-do-ajuste-fiscal-entenda-o-que-preve-o-texto"
+      }
+     ]
+    },
+    {
+     "text": "Brazil's central bank held its policy rate, the Selic, at 13.75% on December 9 and gave no date for restarting cuts. With inflation above its target range, high rates look set to linger, keeping the real's carry generous.",
+     "sources": [
+      {
+       "title": "Brazil Holds Rate at 13.75% in December (The Rio Times)",
+       "url": "https://www.riotimesonline.com/brazil-holds-selic-rate-13-75-december-2026/"
+      }
+     ]
+    },
+    {
+     "text": "The Fed raised US rates on December 9, and traders see another increase in January as likely. Higher US rates shrink Brazil's carry advantage and can pull money back to dollars, a headwind for the real.",
+     "sources": [
+      {
+       "title": "Federal Reserve issues FOMC statement",
+       "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+       "title": "Ibovespa Hoje Ao Vivo: Bolsa oscila com dados de inflação em foco (in Portuguese)",
+       "url": "https://infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-23122026"
+      }
+     ]
+    }
+   ],
+   "watch_next": "Lula's new term starts January 5, putting Trabuco's budget plans to the test. December inflation follows on January 12, then the central bank's rate decision on January 27.",
+   "no_fresh_news": false,
+   "desk_view": "A classic high-carry currency: the interest cushion is thick, but one budget scare can wipe out months of it. The key risk is Trabuco failing to deliver on spending just as US rates climb."
+  },
+  {
+   "code": "MXN",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The peso is losing its best selling point: the extra interest it pays over the dollar. The US Federal Reserve raised rates on December 9, while Banxico, Mexico's central bank, cut in November and then held at 6.25% on December 17. That shrinks the carry, the extra interest you earn for holding a higher-yielding currency, and the peso has slid about 4% in a month to roughly 20 per dollar, its weakest in a year. A jump in early-December inflation complicates things, because rising prices eat into the peso's real return. Unfinished US tariff talks add another layer of uncertainty.",
+   "drivers": [
+    {
+     "text": "The Fed hiked on December 9 and its projections point to more increases in 2027. Better pay on dollars makes the peso's extra yield less tempting, and one Banco Base analyst says yield-seeking investors have been pulling out since September.",
+     "sources": [
+      {
+       "title": "Mexican Peso Breaks 20 a Dollar in December",
+       "url": "https://www.riotimesonline.com/mexico-peso-breaks-20-per-dollar-december-2026/"
+      },
+      {
+       "title": "Fed interest rate decision December 2026: Live updates",
+       "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+      }
+     ]
+    },
+    {
+     "text": "Banxico held at 6.25% on December 17, with one member wanting a hike, signaled a long pause, and publishes the minutes on January 7. If the Fed keeps climbing meanwhile, the peso's rate cushion gets thinner.",
+     "sources": [
+      {
+       "title": "Banxico mantiene su tasa de interés en 6.25% en votación dividida; Heath votó por subirla (in Spanish)",
+       "url": "https://www.excelsior.com.mx/finanzas/banxico-mantiene-tasa-interes-6-25-votacion-dividida-heath-voto-por-subirla"
+      },
+      {
+       "title": "Peso rumbo a 2027: lo que prevén especialistas y cómo prepararte (in Spanish)",
+       "url": "https://mexicantimes.com.mx/negocios/peso-2027-expectativas-especialistas-banxico/"
+      },
+      {
+       "title": "Calendar of monetary policy (Banco de México)",
+       "url": "https://www.banxico.org.mx/monetary-policy/d/%7B0C35369C-BF8F-E5A8-7710-FD5A6716474F%7D.pdf"
+      }
+     ]
+    },
+    {
+     "text": "Inflation jumped in early December, led by tomatoes and airfares. That cuts both ways: it erodes what peso savers really earn, but it also makes further rate cuts harder to justify.",
+     "sources": [
+      {
+       "title": "Inflación en México repunta a 4.68% anual durante primera quincena de diciembre (in Spanish)",
+       "url": "https://www.razon.com.mx/negocios/2026/12/23/inflacion-en-mexico-llega-a-468-anual-en-la-primera-quincena-de-diciembre-inegi/"
+      }
+     ]
+    },
+    {
+     "text": "Mexico is still negotiating relief from US tariffs that sit outside the USMCA trade pact, which remains in force. Open-ended talks cloud the outlook for exports and investment, a background risk for the peso rather than a proven cause of December's slide.",
+     "sources": [
+      {
+       "title": "México y EU mantienen negociaciones por aranceles: Ebrard busca reducir ‘excepciones’ del T-MEC (in Spanish)",
+       "url": "https://www.elfinanciero.com.mx/economia/2026/12/17/mexico-y-eu-mantienen-negociaciones-por-aranceles-ebrard-busca-reducir-excepciones-del-t-mec/"
+      }
+     ]
+    }
+   ],
+   "watch_next": "January 7 is a double-header: December inflation and the minutes of Banxico's last meeting. Together they should show whether the price jump is sticking and how firmly the board backs its long pause.",
+   "no_fresh_news": false,
+   "desk_view": "The peso still pays about 2 percentage points more than the dollar, but that is a thinner cushion against currency losses. The key risk is more Fed hikes while Banxico waits, with a US tariff surprise close behind."
+  },
+  {
+   "code": "CLP",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The peso has had a bruising stretch: down 3.71% against the dollar in the month to Dec 15, as copper, Chile's top export, slid and a Fed rate hike lifted the dollar. Chile's central bank then surprised markets that same day with its first hike since 2022, moving up from 4.5%. That hike, plus a copper bounce after a big mine was ordered to halt, helped the peso recover some ground. The relief is fragile: on Dec 22 the dollar jumped again in thin holiday trading. Inflation, at 4.52% in October and higher since, is still well above the 3% target.",
+   "drivers": [
+    {
+     "text": "Copper drives the peso, and prices hit a one-year low in December, meaning fewer export dollars flowing into Chile. They bounced after a halt at the Los Bronces mine, now closed by regulators until safety demands are met.",
+     "sources": [
+      {
+       "title": "El cobre sube por la paralización de las operaciones de Los Bronces por crisis ambiental en Chile (Reuters via Diario Financiero, in Spanish)",
+       "url": "https://www.df.cl/mercados/commodities/el-cobre-sube-por-la-paralizacion-de-las-operaciones-de-los-bronces-por"
+      },
+      {
+       "title": "Cobre sufre dura caída e impulsa al dólar: La divisa vuelve a ubicarse por sobre $1.030 (in Spanish)",
+       "url": "https://www.emol.com/noticias/Economia/2026/12/14/1219933/dolar-sube-cobre-cae-oracle.html"
+      },
+      {
+       "title": "Sernageomin ordena clausura de Los Bronces hasta que cumplan exigencias solicitadas - La Tercera (in Spanish)",
+       "url": "https://www.latercera.com/pulso/noticia/sernageomin-ordena-clausura-de-los-bronces-hasta-que-cumplan-exigencias-solicitadas/"
+      }
+     ]
+    },
+    {
+     "text": "The Fed raised US rates on Dec 9 and projected more hikes in 2027. That shrinks the peso's carry, the extra interest you earn for holding a higher-yielding currency, and pulls money toward dollars.",
+     "sources": [
+      {
+       "title": "Dólar en Chile: divisa completa un mes sobre los $1.000 por primera vez en su historia (in Spanish)",
+       "url": "https://chile.ladevi.info/actualidad/dolar-chile-divisa-completa-un-mes-los-1000-primera-vez-su-historia-n110773"
+      }
+     ]
+    },
+    {
+     "text": "Chile's central bank surprised with a hike on Dec 15, blaming fuel costs and the weak peso for hotter inflation. It expects a higher rate path than before, which supports the peso by making bets against it costlier.",
+     "sources": [
+      {
+       "title": "Banco Central sorprende: Aplica la primera alza de tasa en cuatro años ante \"la mayor inflación proyectada\" (in Spanish)",
+       "url": "https://www.emol.com/noticias/Economia/2026/12/15/1220061/tpm-diciembre-banco-central-sube.html"
+      },
+      {
+       "title": "Banco Central sube la tasa de interés a 4,75% y posterga meta de inflación (in Spanish)",
+       "url": "https://radio.uchile.cl/2026/12/16/banco-central-sube-la-tasa-de-interes-a-475-y-posterga-meta-de-inflacion/"
+      },
+      {
+       "title": "¿Un respiro navideño? Dólar cierra a la baja hasta quedar cerca de perder los $1.000 (in Spanish)",
+       "url": "https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/12/21/un-respiro-navideno-dolar-cierra-a-la-baja-hasta-quedar-cerca-de-perder-los-1-000.shtml"
+      }
+     ]
+    },
+    {
+     "text": "The rebound stumbled on Dec 22, with analysts pointing to investors buying dollars on the dip and thin Christmas trading, which exaggerates moves. Oil also kept climbing on Middle East tensions.",
+     "sources": [
+      {
+       "title": "El dólar se dispara y recupera todo lo que retrocedió en los últimos días (in Spanish)",
+       "url": "https://www.latercera.com/pulso/noticia/el-valor-del-dolar-en-chile-el-22-de-diciembre-de-2026/"
+      }
+     ]
+    }
+   ],
+   "watch_next": "Chile's Jan 26, 2027 rate decision is the big one: does a second hike follow? Before that, watch copper, and when regulators let the Los Bronces mine reopen after its open-ended closure.",
+   "no_fresh_news": false,
+   "desk_view": "A copper play with little cushion: carry over the US was just +0.38 percentage points before Chile's hike, thin pay for a bumpy ride. The key risk is copper sliding again while the Fed keeps hiking."
+  },
+  {
+   "code": "COP",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The peso just lost 1.93% in a day as a strong US dollar ran into Colombia's stubborn budget worries. Investors were in a cautious mood, and thin holiday trading can exaggerate moves. Congress has approved a fiscal rescue law, but Moody's still doubts it will do enough to slow the growth of debt. The peso's cushion is carry, the extra interest you earn for holding a higher-yielding currency, and the central bank's surprise December hike made it bigger. That helps explain why the peso is still up 8.19% against the dollar this year.",
+   "drivers": [
+    {
+     "text": "The dollar is near a 21-month high as traders bet the Federal Reserve will raise rates again in January. Higher US rates make dollars more rewarding to hold, and falling stock markets add safe-haven demand. Both weigh on the peso.",
+     "sources": [
+      {
+       "title": "El dólar sigue subiendo en Colombia: así abrió la divisa este miércoles (in Spanish)",
+       "url": "https://www.eluniversal.com.co/economica/2026/12/23/el-dolar-sigue-demostrando-mejoria-en-colombia-asi-abrio-la-divisa-este-miercoles/"
+      }
+     ]
+    },
+    {
+     "text": "Moody's cut Colombia's credit outlook to negative, leaving its lowest investment-grade rating hanging by a thread. Doubts about debt make investors demand more reward for lending to Colombia, which can drag on the peso.",
+     "sources": [
+      {
+       "title": "Calificadora Moody's le rebajó la perspectiva de Colombia a negativa (in Spanish)",
+       "url": "https://www.elheraldo.co/economia/2026/12/18/calificadora-moodys-le-rebajo-la-perspectiva-de-colombia-a-negativa/"
+      }
+     ]
+    },
+    {
+     "text": "Congress approved the rescue law on December 21, sending it to the president to sign. Its progress had helped the peso the week before, but lawmakers' versions were set to raise less than the government wanted, so budget worries linger.",
+     "sources": [
+      {
+       "title": "Congreso aprobó la Ley de Rescate Fiscal en plena madrugada: así quedó el paquete de impuestos (in Spanish)",
+       "url": "https://www.elcolombiano.com/negocios/congreso-aprobo-ley-rescate-fiscal-impuestos-bolsillo-empresas-II45099526"
+      },
+      {
+       "title": "Precio del dólar en Colombia: así cerraría en los últimos días de diciembre (in Spanish)",
+       "url": "https://www.infobae.com/colombia/2026/12/20/precio-del-dolar-en-colombia-asi-cerraria-en-los-ultimos-dias-de-diciembre-de-cara-a-navidad-y-ano-nuevo-por-el-salario-minimo-y-la-ley-de-rescate/"
+      }
+     ]
+    },
+    {
+     "text": "BanRep, the central bank, raised rates on December 18 when most analysts expected no change. Inflation had picked up again in November. The hike widens the peso's interest advantage, though the board was split and one member wanted a cut.",
+     "sources": [
+      {
+       "title": "Banco de la República subió las tasas de interés a 12,5% (in Spanish)",
+       "url": "https://www.elcolombiano.com/negocios/aumento-tasa-de-interes-banco-de-la-republica-diciembre-DF45044744"
+      }
+     ]
+    }
+   ],
+   "watch_next": "First, the president's signature on the rescue law. Then two rate decisions in one week: the Federal Reserve on January 27 and BanRep on January 29, which together reset the peso's interest advantage.",
+   "no_fresh_news": false,
+   "desk_view": "A classic high-carry currency: about 8 percentage points of extra interest over the dollar, before December's hike. The key risk is a budget scare or credit downgrade, because one bad week can wipe out months of that income."
+  },
+  {
+   "code": "PEN",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The sol is sliding because the dollar pays more and Peru's central bank has paused. The US Federal Reserve raised rates on December 9 and signaled more hikes for 2027; a day later Peru surprised many analysts by holding at 4.5%. That leaves carry, the extra interest you earn for holding a higher-yielding currency, at just +0.38 percentage points over the US. Meanwhile, El Niño is pushing up food prices, and inflation has climbed further since October's 5.25%. The sol is down about 1% in a month, though Peru's trade surplus and mining exports offer some support.",
+   "drivers": [
+    {
+     "text": "The Fed raised rates on December 9 and projected more hikes in 2027. Better returns on dollars make the sol's small rate advantage less tempting, and fresh US core inflation data has kept those hike expectations alive.",
+     "sources": [
+      {
+       "title": "Fed raises rates, signals two more hikes coming in 2027 despite Trump's protests",
+       "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+      },
+      {
+       "title": "El dólar se acerca a los S/3,50 tras repunte de la inflación subyacente en Estados Unidos (in Spanish)",
+       "url": "https://elcomercio.pe/economia/peru/el-dolar-se-acerca-a-los-s350-tras-repunte-de-la-inflacion-subyacente-en-estados-unidos-l-ultimas-noticia/"
+      }
+     ]
+    },
+    {
+     "text": "Peru held at 4.5% on December 10 despite faster inflation, blaming an El Niño supply shock it expects to fade. Holding while the Fed hikes narrows the sol's carry, although Governor Julio Velarde says he won't hesitate to raise rates if needed.",
+     "sources": [
+      {
+       "title": "Peru Holds Interest Rate at 4.5% After Hike",
+       "url": "https://www.riotimesonline.com/peru-central-bank-holds-interest-rate-4-5-after-hike/"
+      },
+      {
+       "title": "Banco Central de Perú prevé cerrar 2026 con 6,8 % de inflación y alerta alza de intereses (in Spanish)",
+       "url": "https://www.swissinfo.ch/spa/banco-central-de-per%C3%BA-prev%C3%A9-cerrar-2026-con-6,8-%25-de-inflaci%C3%B3n-y-alerta-alza-de-intereses/92569997"
+      }
+     ]
+    },
+    {
+     "text": "Copper brings Peru dollars, so its price matters. BBVA Research partly blames a sharp copper drop for the sol's slide since October; a local trader says copper's recent recovery, mining exports and the trade surplus now lend support.",
+     "sources": [
+      {
+       "title": "Peru Currency Explained, the Sol and the US Dollar",
+       "url": "https://www.riotimesonline.com/peru-currency-sol-us-dollar-explained-2026/"
+      },
+      {
+       "title": "Precio del dólar con alza hoy en Perú: Así cerró el tipo de cambio este 22 de diciembre (in Spanish)",
+       "url": "https://www.infobae.com/peru/2026/12/21/dolar-hoy-en-peru-cotizacion-de-apertura-del-21-de-diciembre/"
+      }
+     ]
+    },
+    {
+     "text": "The central bank sold currency swaps on December 22. These contracts protect holders against a rising dollar, which can ease the rush to buy actual dollars, but the sol still weakened that day.",
+     "sources": [
+      {
+       "title": "Precio del dólar con alza hoy en Perú: Así cerró el tipo de cambio este 22 de diciembre (in Spanish)",
+       "url": "https://www.infobae.com/peru/2026/12/21/dolar-hoy-en-peru-cotizacion-de-apertura-del-21-de-diciembre/"
+      }
+     ]
+    }
+   ],
+   "watch_next": "December inflation lands January 1, ahead of a central bank decision reported for January 14. A hot number would raise pressure to hike, which could help the sol by widening its carry.",
+   "no_fresh_news": false,
+   "desk_view": "Thin carry of +0.38 percentage points is little cushion when the policy rate sits below inflation. Peru's current account surplus is the anchor; the key risk is more Fed hikes while Peru waits."
+  },
+  {
+   "code": "ZAR",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The rand's biggest headache is the dollar. The US Federal Reserve raised rates on December 9 and signaled more to come, helping push the rand down 1.57% over the past month. South Africa still offers solid carry, the extra interest you earn for holding a higher-yielding currency, but each US hike eats into it unless the South African Reserve Bank (SARB) follows. At home, inflation picked up again in November, well above the 3% target, which keeps another SARB hike in play. The rand gained 0.45% in the latest session, though we found no clear trigger.",
+   "drivers": [
+    {
+     "text": "The Fed hiked on December 9, and its officials' median forecast points to further increases in 2027. Higher US rates make dollars more rewarding to hold and narrow the rand's carry advantage, now +3.13 percentage points.",
+     "sources": [
+      {
+       "title": "Fed interest rate decision December 2026: Live updates",
+       "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+      }
+     ]
+    },
+    {
+     "text": "South African inflation rose for a fourth straight month in November, driven by fuel and transport costs. That erodes the rand's buying power, but it also strengthens the case for a SARB hike, which would support its carry.",
+     "sources": [
+      {
+       "title": "Consumer inflation at near three-year high as fuel drives transport costs higher",
+       "url": "https://businessday.co.za/economy/2026-12-15-consumer-inflation-at-near-three-year-high-as-fuel-drives-transport-costs-higher"
+      }
+     ]
+    },
+    {
+     "text": "The SARB held at 7.25% in November, but only just: three of seven policymakers wanted a hike. Its message that this is a pause, not the finish line, gives the rand some rate support.",
+     "sources": [
+      {
+       "title": "Reserve Bank keeps rates on hold, but warns it's 'a pause for now'",
+       "url": "https://www.ewn.co.za/2026/11/19/reserve-bank-keeps-rates-on-hold-but-warns-its-a-pause-for-now"
+      }
+     ]
+    },
+    {
+     "text": "Homegrown worries aren't helping. Research firm ETM Analytics pointed to weak mining and factory output and political uncertainty as extra weights on the rand, on top of the strong dollar.",
+     "sources": [
+      {
+       "title": "Rand edges higher but remains near yearly low",
+       "url": "https://www.channelafrica.co.za/channelafrica/news/rand-edges-higher-but-remains-near-yearly-low/"
+      }
+     ]
+    }
+   ],
+   "watch_next": "December inflation lands on January 20, then a packed week: the Fed decides on January 27 and the SARB on January 28. If only the Fed hikes, the rand's carry cushion gets thinner.",
+   "no_fresh_news": false,
+   "desk_view": "A desk would see decent carry and a policy rate 2.03% above inflation, set against a strong dollar. The key risk: a currency slide can wipe out the extra interest quickly, especially if US rates keep climbing."
+  },
+  {
+   "code": "TRY",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The lira is sliding slowly because Türkiye's central bank is leaning hard against the pressure on it. It has fallen 1.70% against the dollar in a month and 16.51% this year, leaving USD/TRY at the top of its one-year range. An investment-fund crisis that began in September was followed by foreign selling and a local rush into hard currency, and the bank burned through reserves to meet that demand. It also made lira funding costlier and held its policy rate at 36% in December. Reserves have started to recover, but the cushion is still thin.",
+   "drivers": [
+    {
+     "text": "Money ran for the exit. After the fund crisis hit in mid-September, foreigners sold Turkish assets and locals added foreign-currency deposits. Both mean more lira sold for dollars, so the central bank sold its own reserves to slow the fall.",
+     "sources": [
+      {
+       "title": "Turkey's central bank has sold $41.2 bln in foreign currency since onset of fund crisis - Turkish Minute",
+       "url": "https://turkishminute.com/2026/12/04/turkeys-central-bank-has-sold-41-2-bln-in-foreign-currency-since-onset-of-fund-crisis/"
+      }
+     ]
+    },
+    {
+     "text": "The bank tightened by the back door. In late November it suspended its one-week repo auctions, its cheaper loans to banks, pushing them to pricier overnight funding. Costlier lira makes betting against the currency more expensive.",
+     "sources": [
+      {
+       "title": "Turkey's central bank holds key interest rate at 36 percent - Turkish Minute",
+       "url": "https://www.turkishminute.com/2026/12/10/turkeys-central-bank-holds-key-interest-rate-at-36-percent/"
+      },
+      {
+       "title": "Monitoring Turkey: Reserve pressures delay monetary easing - ING THINK",
+       "url": "https://think.ing.com/articles/monitoring-turkey-reserve-pressures-delay-monetary-easing"
+      }
+     ]
+    },
+    {
+     "text": "The reserve drain has eased. Gross and net reserves both rose in the week to December 11, a second straight gain, giving the bank a bit more ammunition to keep the lira's slide orderly.",
+     "sources": [
+      {
+       "title": "Merkez Bankası rezervlerinde yükseliş sürüyor - Türkiye'de İş Dünyası (in Turkish)",
+       "url": "https://turkiyedeisdunyasi.com/finans/merkez-bankasi-rezervlerinde-yukselis-suruyor-28655"
+      },
+      {
+       "title": "TCMB'nin swap hariç net rezervi artıya geçti - Bloomberg HT (in Turkish)",
+       "url": "https://www.bloomberght.com/tcmb-rezervleri-3797311"
+      }
+     ]
+    },
+    {
+     "text": "Inflation still eats at the lira's value. The annual rate edged up in November from October's 29.77%, though monthly price rises slowed. Prices rising this fast erode what each lira buys, a steady pull toward a weaker currency.",
+     "sources": [
+      {
+       "title": "Turkey's central bank holds key interest rate at 36 percent - Turkish Minute",
+       "url": "https://www.turkishminute.com/2026/12/10/turkeys-central-bank-holds-key-interest-rate-at-36-percent/"
+      }
+     ]
+    }
+   ],
+   "watch_next": "December inflation lands January 4, then the rate decision on January 21. A hot print would make cuts harder to justify; also watch whether the bank restarts its cheaper one-week lending.",
+   "no_fresh_news": false,
+   "desk_view": "Carry, the extra interest for holding a higher-yielding currency, is huge at +31.88 percentage points over the US. It pays only while the slide stays slow; the key risk is reserves draining again and forcing a faster drop."
+  },
+  {
+   "code": "PLN",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The złoty's problem is mostly a mighty dollar: it has lost about 1.8% in a month, with USD/PLN near 4.15, close to the weak end of its one-year range. The Federal Reserve raised US rates on December 9, while Poland's central bank, the NBP, sat still at 3.75%. That leaves Polish rates below US ones, so there is no carry (extra interest for holding a higher-yielding currency) to cushion the złoty against the dollar. Cooling inflation makes a Polish hike less urgent, and worries about government borrowing don't help. Strong Polish data brought brief relief on December 21, but the złoty has since slipped again.",
+   "drivers": [
+    {
+     "text": "The Fed raised rates on December 9 and called inflation elevated. Higher US rates make dollars more rewarding to hold, and ING sees the złoty as the Central European currency most sensitive to dollar strength.",
+     "sources": [
+      {
+       "title": "Federal Reserve issues FOMC statement, December 9, 2026",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+       "title": "We've updated our FX forecasts (ING Think)",
+       "url": "https://think.ing.com/articles/weve-updated-our-fx-forecasts/"
+      }
+     ]
+    },
+    {
+     "text": "The NBP held at 3.75% on December 2 as cheaper fuel cooled inflation, giving the złoty little rate support. Government fuel-price relief expires December 31, and ministers decide on December 29 whether to extend it.",
+     "sources": [
+      {
+       "title": "Poland's December rate hike fails to materialise as cheaper fuel buys the NBP time (IntelliNews)",
+       "url": "https://www.intellinews.com/polands-december-rate-hike-fails-to-materialise-as-cheaper-fuel-buys-the-nbp-time/"
+      },
+      {
+       "title": "Glapiński grudzień 2026: stopy, inflacja bez CPN i złoto NBP (in Polish)",
+       "url": "https://biznet.com.pl/glapinski-konferencja-grudzien-2026-stopy-inflacja-cpn-zloto/"
+      },
+      {
+       "title": "Przedłużenie programu CPN rozstrzygnie rząd 29 grudnia (Finwire, in Polish)",
+       "url": "https://finwire.pl/artykuly/cpn-decyzja-rzadu-29-grudnia-2026-przedluzenie"
+      }
+     ]
+    },
+    {
+     "text": "Public finances are a slower-burning drag. S&P turned its outlook on Poland negative on November 6, citing large deficits; ING says fiscal and rating risks outweigh strong growth and EU inflows for the złoty.",
+     "sources": [
+      {
+       "title": "S&P rating decision about Poland changes mortgages and long-term loan installments (Warsaw Business Journal)",
+       "url": "https://wbj.pl/finance/sp-rating-decision-about-poland-changes-mortgages-and-long-term-loan-installments-1034954"
+      },
+      {
+       "title": "We've updated our FX forecasts (ING Think)",
+       "url": "https://think.ing.com/articles/weve-updated-our-fx-forecasts/"
+      }
+     ]
+    },
+    {
+     "text": "There is some support at home: November industry and construction data beat expectations. PKO BP analysts tied the złoty's December 21 gains to that, better global risk appetite and a softer dollar.",
+     "sources": [
+      {
+       "title": "Euro skończyło dzień najniżej od miesiąca. Złoty ma za sobą dobrą passę (Bankier.pl, in Polish)",
+       "url": "https://www.bankier.pl/wiadomosc/euro-skonczylo-dzien-najnizej-od-miesiaca-zloty-ma-za-soba-dobra-passe-9243272.html"
+      }
+     ]
+    }
+   ],
+   "watch_next": "December 29: Poland's government is due to decide whether to extend fuel-price relief. Ending it could lift inflation and revive rate-hike talk before the NBP's January 13 decision.",
+   "no_fresh_news": false,
+   "desk_view": "A desk would see a currency that swings with the dollar and pays 0.38 percentage points less than US rates. The key risk is more Fed tightening while the NBP waits; a dollar reversal would bring relief."
+  },
+  {
+   "code": "HUF",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The forint's slide is mostly a strong-dollar story. The Federal Reserve raised US rates on December 9 and signaled more hikes in 2027, while Hungary's central bank stood pat at 5.5% on December 15. That shrinks the forint's carry, the extra interest you earn for holding a higher-yielding currency, to about 1.38 percentage points over the dollar. USD/HUF is now at 343.54, the forint's weakest point in the past year on our data. The forint has still gained against the euro this year, and a big payment of previously frozen EU money landed on December 23, so this doesn't look like a purely Hungarian problem.",
+   "drivers": [
+    {
+     "text": "The Fed, which next meets January 26–27, raised rates and projected further hikes in 2027, lifting the dollar to multi-month highs. Better returns on dollar cash make the forint's extra yield less tempting, which pushes USD/HUF up.",
+     "sources": [
+      {
+       "title": "Dollar heads towards 21-month highs after Fed raises rates",
+       "url": "https://www.cnbc.com/2026/12/10/dollar-federal-reserve-hike-yen.html"
+      },
+      {
+       "title": "Federal Reserve: Meeting calendars, statements, and minutes (2021-2027)",
+       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      }
+     ]
+    },
+    {
+     "text": "Hungary's central bank held at 5.5% and said keeping rates there is necessary to hit its inflation target. The forint recovered against the euro that day, as investors reportedly liked that no cut was considered.",
+     "sources": [
+      {
+       "title": "Press release on the Monetary Council meeting of 15 December 2026",
+       "url": "https://www.mnb.hu/en/monetary-policy/the-monetary-council/press-releases/2026/press-release-on-the-monetary-council-meeting-of-15-december-2026"
+      },
+      {
+       "title": "Fittyet hány a forint a dollár szárnyalására, már a 367-es szintet ostromolja - Portfolio.hu (in Hungarian)",
+       "url": "https://www.portfolio.hu/deviza/20261216/fittyet-hany-a-forint-a-dollar-szarnyalasara-mar-a-367-es-szintet-ostromolja-883958"
+      }
+     ]
+    },
+    {
+     "text": "Inflation is low now, but the central bank sees it climbing to the top of its tolerance band by mid-2027, partly because of the weaker forint. That argues against quick cuts, which helps protect the forint's carry.",
+     "sources": [
+      {
+       "title": "Press release on the Monetary Council meeting of 15 December 2026",
+       "url": "https://www.mnb.hu/en/monetary-policy/the-monetary-council/press-releases/2026/press-release-on-the-monetary-council-meeting-of-15-december-2026"
+      }
+     ]
+    },
+    {
+     "text": "A large slice of previously frozen EU funds reached Hungary's State Treasury on December 23, with more expected in 2027. Fresh funding should be a cushion for the forint, but it didn't stop that day's slip against the dollar.",
+     "sources": [
+      {
+       "title": "Index - Belföld - Vitézy Dávid: Megérkezett a 10 milliárd euró a Magyar Államkincstár számlájára (in Hungarian)",
+       "url": "https://index.hu/belfold/2026/12/23/magyar-peter-rrf-helyreallitasi-alap-tamogatas-10-milliard-euro-bejelentes-europai-unio/"
+      },
+      {
+       "title": "Hungary to receive 10 bln euros in EU funds: PM-Xinhua",
+       "url": "https://english.news.cn/20261223/afd66264e3dc4884bcc12299675c5042/c.html"
+      },
+      {
+       "title": "Index - Gazdaság - Gyengüléssel hangol a forint a karácsonyra (in Hungarian)",
+       "url": "https://index.hu/gazdasag/2026/12/23/forint-euro-dollar-deviza-gyengules/"
+      }
+     ]
+    }
+   ],
+   "watch_next": "Hungary's December inflation report lands January 14, but the Fed's January 26–27 meeting is the bigger test: another US hike would squeeze the forint's rate advantage again. Hungary's next rate decision is February 16.",
+   "no_fresh_news": false,
+   "desk_view": "A desk would see decent carry and a solid real rate (interest after inflation) of about 3.54%, but a thin cushion against the dollar. Key risk: more Fed hikes, or a market scare that sends investors out of smaller currencies."
+  },
+  {
+   "code": "CZK",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The koruna is being steamrolled by a strong dollar, and at about 22.92 per dollar it is at its weakest in a year. The US Federal Reserve raised rates in December and signalled more to come, while the Czech National Bank (CNB) stood still at 4%. That leaves carry, the extra interest you earn for holding a higher-yielding currency, slightly negative against the dollar at −0.13 percentage points. Nervous global markets and a sluggish euro zone haven't helped. This looks more like a dollar story than a Czech meltdown: on December 23, the koruna slipped less against the euro than against the dollar.",
+   "drivers": [
+    {
+     "text": "The Fed hiked on December 9 and most of its officials pencilled in further increases for 2027. Higher US rates make dollars more rewarding to hold, which pulls money away from currencies like the koruna.",
+     "sources": [
+      {
+       "title": "Fed interest rate decision December 2026: Live updates",
+       "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"
+      },
+      {
+       "title": "Dollar scales new heights before economic data, Swedish crown slides",
+       "url": "https://www.cnbc.com/2026/12/16/dollar-price-today-euro-federal-reserve.html"
+      }
+     ]
+    },
+    {
+     "text": "Fresh US data on December 23 showed inflation still well above the Fed's goal. That kept bets on another hike alive and lifted the dollar, adding to the koruna's pre-Christmas slide.",
+     "sources": [
+      {
+       "title": "November PCE Report: PCE Inflation Index Up 3.8%, Stronger Than Expected",
+       "url": "https://www.morningstar.com/economy/november-pce-report-pce-inflation-index-up-38-stronger-than-expected"
+      },
+      {
+       "title": "Dollar gains as inflation, growth data back Fed hike bets",
+       "url": "https://www.cnbc.com/2026/12/23/dollar-price-today-federal-reserve-forex-euro.html"
+      },
+      {
+       "title": "Koruna před vánočními svátky oslabila k oběma hlavním světovým měnám, k euru mírněji (in Czech)",
+       "url": "https://denikn.cz/minuta/2532939"
+      }
+     ]
+    },
+    {
+     "text": "The CNB unanimously held at 4% on December 17, saying it would weigh further moves very carefully. It still sees inflation risks tilted upward, so rates offer the koruna some support, but no fresh boost.",
+     "sources": [
+      {
+       "title": "Czech central bank holds rate at 4%, Capital Economics sees one more hike in early 2027",
+       "url": "https://www.intellinews.com/czech-central-bank-holds-rate-at-4-capital-economics-sees-one-more-hike-in-early-2027/"
+      }
+     ]
+    },
+    {
+     "text": "Market nerves hurt too. In mid-December, dealers at Czech bank ČSOB blamed the koruna's slide on a strong dollar plus rising risk aversion, when investors retreat from smaller currencies.",
+     "sources": [
+      {
+       "title": "Silný dolar posílá korunu do hlubší defenzivy (in Czech)",
+       "url": "https://zpravy.kurzy.cz/885407-silny-dolar-posila-korunu-do-hlubsi-defenzivy/"
+      }
+     ]
+    }
+   ],
+   "watch_next": "Czech flash inflation for December lands January 7. A hot number would revive talk of a hike at the CNB's February 4 meeting, which could help the koruna; a soft one would do the opposite.",
+   "no_fresh_news": false,
+   "desk_view": "Carry against the dollar is roughly nil, so nobody is paid much to wait. A real policy rate (after inflation) of +1.61% offers some cushion; the key risk is a Fed that keeps hiking while the CNB sits still."
+  },
+  {
+   "code": "ILS",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The shekel had a strong day on December 23, up 1.28% against the dollar to about 3.31, but no clear trigger explains the jump. The bigger story is still a tough one: it's down 3.61% this year, because US rates have been rising while Israel's have been falling. That leaves the shekel with negative carry, meaning you earn less interest holding it than holding dollars. Worries about how Israel will pay for a much bigger defense budget add to the strain. The Bank of Israel paused its rate cuts this autumn, which at least stops its side of the gap from widening.",
+   "drivers": [
+    {
+     "text": "The rate gap has flipped. The Federal Reserve raised rates again on December 9 and signaled more in 2027, while Israel cut during 2026. Dollars now out-earn shekels by 0.88 percentage points, which pulls money toward the dollar.",
+     "sources": [
+      {
+       "title": "Shekel-dollar rate reaches 15-month high - Globes",
+       "url": "https://en.globes.co.il/en/article-Shekel-dollar-rate-reaches-15-month-high-1001567709"
+      },
+      {
+       "title": "Dollar heads towards 21-month highs after Fed raises rates - CNBC",
+       "url": "https://www.cnbc.com/2026/12/10/dollar-federal-reserve-hike-yen.html"
+      }
+     ]
+    },
+    {
+     "text": "Bank of Israel Governor Amir Yaron warned that coalition defense plans without matching funding could mean much higher sales tax or rising debt. Mizrahi Tefahot Bank's Ronen Menachem says signs of rising deficits could weaken the shekel further.",
+     "sources": [
+      {
+       "title": "Central bank boss says hiking defense budget may require 25% sales tax - The Times of Israel",
+       "url": "https://www.timesofisrael.com/liveblog_entry/central-bank-boss-says-hiking-defense-budget-may-require-25-sales-tax"
+      },
+      {
+       "title": "Shekel-dollar rate reaches 15-month high - Globes",
+       "url": "https://en.globes.co.il/en/article-Shekel-dollar-rate-reaches-15-month-high-1001567709"
+      }
+     ]
+    },
+    {
+     "text": "The Bank of Israel held at 3.25% on November 23, citing high uncertainty and solid growth, even with inflation below the middle of its target range. Holding rather than cutting keeps the shekel's interest disadvantage from growing.",
+     "sources": [
+      {
+       "title": "The Monetary Committee decides on November 23, 2026 to keep the interest rate unchanged at 3.25 percent - Bank of Israel",
+       "url": "https://boi.org.il/en/communication-and-publications/press-releases/the-monetary-committee-decides-on-november-23-2026-to-keep-the-interest-rate-unchanged-at-325-percent/"
+      }
+     ]
+    },
+    {
+     "text": "Falling US stocks hurt the shekel this autumn: Israeli institutions had to trim currency hedges (protection against dollar swings) by buying dollars. If stocks recover, that pressure could ease.",
+     "sources": [
+      {
+       "title": "Shekel-dollar rate reaches 15-month high - Globes",
+       "url": "https://en.globes.co.il/en/article-Shekel-dollar-rate-reaches-15-month-high-1001567709"
+      }
+     ]
+    }
+   ],
+   "watch_next": "The Bank of Israel decides on January 4, 2027, with fresh staff forecasts. A cut would widen the rate gap against the shekel; a hold would keep Israel's side steady. December inflation follows on January 15.",
+   "no_fresh_news": false,
+   "desk_view": "A desk would see little carry appeal here, but a current account surplus (more money coming in than going out) offers longer-term support. Key risks: more US hikes, a budget that spooks investors, or further escalation with Iran."
+  },
+  {
+   "code": "CNY",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The yuan has hit a year-end speed bump, and most of the push is coming from Washington. It is down about 0.6% against the dollar over the past month, as the Federal Reserve raised rates and investors bet on more to come. China's central bank, the PBoC, surprised markets with a stronger-than-expected daily reference rate on December 17, but it hasn't kept that up consistently since. Step back and 2026 still looks strong: the currency is up about 4.5% this year, with booming exports bringing in dollars. But weak spending at home keeps rate cuts on the table, which limits its appeal.",
+   "drivers": [
+    {
+     "text": "The Fed raised rates on December 9, and bets on further hikes lifted the dollar. Higher US rates make dollars more rewarding to hold, so the yuan slid along with several Asian neighbours.",
+     "sources": [
+      {
+       "title": "Federal Reserve issues FOMC statement",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+       "title": "Beijing puts the brakes on the yuan's slide",
+       "url": "https://finance.yahoo.com/markets/currencies/articles/beijing-puts-brakes-yuans-slide-012127980.html"
+      }
+     ]
+    },
+    {
+     "text": "The PBoC set its midpoint, the daily rate anchoring yuan trading, stronger than expected on December 17, hinting at discomfort with the slide. But settings on December 18 and 22 were weaker than expected, muddying that support.",
+     "sources": [
+      {
+       "title": "Beijing puts the brakes on the yuan's slide",
+       "url": "https://finance.yahoo.com/markets/currencies/articles/beijing-puts-brakes-yuans-slide-012127980.html"
+      },
+      {
+       "title": "PBoC sets USD/CNY midpoint at 6.7060 vs exp. 6.7026 (prev. 6.7083)",
+       "url": "https://www.newsquawk.com/headlines/pboc-sets-usdcny-midpoint-at-67060-vs-exp-67026-prev-67083"
+      }
+     ]
+    },
+    {
+     "text": "China's January to November trade surplus hit a record on AI demand; exporters swapping dollars into yuan support the currency. A tariff truce with Washington expires January 10, and Beijing says both sides will work to extend it.",
+     "sources": [
+      {
+       "title": "China's trade surplus hits record $1.16 trillion as AI demand powers exports",
+       "url": "https://ca.finance.yahoo.com/news/chinas-trade-surplus-hits-record-051846634.html"
+      },
+      {
+       "title": "China and US will work to extend trade truce, Chinese ministry says",
+       "url": "https://finance.yahoo.com/economy/policy/articles/china-us-extend-trade-truce-092553413.html"
+      }
+     ]
+    },
+    {
+     "text": "China held its benchmark lending rate at 3% on December 21; the next decision is expected January 20. Leaders kept cuts in the 2027 toolkit, which would widen the dollar's yield advantage, though squeezed bank profits may limit easing.",
+     "sources": [
+      {
+       "title": "China keeps loan prime rates unchanged for 19th straight month in Dec",
+       "url": "https://finance.yahoo.com/economy/policy/articles/china-keeps-loan-prime-rates-015021719.html"
+      },
+      {
+       "title": "China lays out 2027 economic priorities for innovation-driven, high-quality, sound development",
+       "url": "https://english.www.gov.cn/news/202612/10/content_WS6b1a97dbc6d00ca5f9a0ed45.html"
+      },
+      {
+       "title": "PBoC Loan Prime Rate January 2027",
+       "url": "https://www.financecalendar.com/event/pboc-loan-prime-rate-january-2027/"
+      }
+     ]
+    }
+   ],
+   "watch_next": "The US-China trade truce expires January 10. Beijing says both sides will work to extend it; a breakdown could hurt the yuan. China's next lending-rate announcement is expected January 20.",
+   "no_fresh_news": false,
+   "desk_view": "Carry, the extra interest from holding a higher-yielding currency, is negative here: −1.13 percentage points versus the dollar. The yuan leans on exports and a watchful PBoC instead; the key risk is more Fed hikes meeting Chinese cuts."
+  },
+  {
+   "code": "INR",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "Pricey oil, a strong dollar and foreigners selling Indian shares have pushed the rupee down for six straight sessions, to about 92.85 per dollar. That slide has wiped out most of its earlier December gains, leaving it almost flat over the month. India's central bank, the RBI, is leaning the other way: it surprised markets with a bigger-than-expected rate hike on December 4. Higher rates improve the rupee's carry, the extra interest you earn for holding a higher-yielding currency. But the US Federal Reserve hiked days later, giving investors more reason to stay in dollars.",
+   "drivers": [
+    {
+     "text": "Oil is the rupee's sore spot. India imports much of its crude, so high prices mean more demand for dollars to pay the bill. Crude fell on December 23, which limited the rupee's loss but didn't reverse it.",
+     "sources": [
+      {
+       "title": "Rupee ends 1 paisa lower at 92.83 against US dollar",
+       "url": "https://english.metrovaartha.com/economy/market/rupee-ends-1-paisa-lower-at-9283-against-us-dollar"
+      },
+      {
+       "title": "Rupee Sinks 39 Paise To 92.79 Against US Dollar, Crude Oil Rally Fuels Fifth Straight Day Of Losses",
+       "url": "https://www.freepressjournal.in/business/rupee-sinks-39-paise-to-9279-against-us-dollar-crude-oil-rally-fuels-fifth-straight-day-of-losses"
+      }
+     ]
+    },
+    {
+     "text": "The Fed raised rates on December 9, and traders suspect more to come. Better US returns lift the dollar, while foreigners selling Indian shares swap rupees for dollars on the way out.",
+     "sources": [
+      {
+       "title": "Federal Reserve issues FOMC statement",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+       "title": "Rupee ends 1 paisa lower at 92.83 against US dollar",
+       "url": "https://english.metrovaartha.com/economy/market/rupee-ends-1-paisa-lower-at-9283-against-us-dollar"
+      }
+     ]
+    },
+    {
+     "text": "The RBI's surprise hike makes rupee deposits and bonds pay more, a support for the currency. Yet November inflation was above the 6% top of its target range, eating into that return.",
+     "sources": [
+      {
+       "title": "Rupee closes at 93 per dollar, down 3 paise",
+       "url": "https://www.awazthevoice.in/business-news/rupee-closes-at-per-dollar-down-paise-72056.html"
+      },
+      {
+       "title": "India's retail inflation rises to 6.17% in November, food inflation at 9.04%",
+       "url": "https://ddindia.co.in/2026/12/indias-retail-inflation-rises-to-6-17-in-november-food-inflation-at-9-04/"
+      }
+     ]
+    },
+    {
+     "text": "An interim US trade deal could help by supporting exports and bringing in dollars. But both countries still have internal steps to finish before it takes effect, so it's a hope, not a done deal.",
+     "sources": [
+      {
+       "title": "India and the U.S. ink an interim trade deal in a bid to repair ties strained by Trump's tariffs",
+       "url": "https://www.nbcnews.com/world/india/india-us-ink-interim-trade-deal-bid-repair-ties-strained-trumps-tariff-rcna614674"
+      },
+      {
+       "title": "US trade deal, lower crude oil prices to aid CAD, says RBI Governor",
+       "url": "https://ddindia.co.in/2026/12/us-trade-deal-lower-crude-oil-prices-to-aid-cad-says-rbi-governor/"
+      }
+     ]
+    }
+   ],
+   "watch_next": "December inflation, due January 12: another hot number would build the case for a further hike at the RBI's February 5 decision. Until then, oil sets the mood.",
+   "no_fresh_news": false,
+   "desk_view": "A desk would see decent carry with a catch: oil spikes or foreign selling can erase months of extra interest in days. The RBI's readiness to smooth big swings softens that risk, but doesn't remove it."
+  },
+  {
+   "code": "IDR",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The rupiah is pinned near its weakest level of the past year, even though its central bank keeps raising rates to defend it. Bank Indonesia hiked again on December 16, but the US Federal Reserve had hiked a week earlier, blunting the benefit. Add foreign money leaving Indonesian stocks and worries about government finances, and the currency has lost 1.11% against the dollar in a month and 9.28% this year. The 0.03% gain on December 23 is basically a rounding error. Higher rates may be slowing the slide, but they haven't turned it around.",
+   "drivers": [
+    {
+     "text": "Bank Indonesia followed November's 25 bp hike with another in December to steady the rupiah; its next meeting ends January 20, 2027. Higher rates help by improving carry, the extra interest earned for holding a higher-yielding currency.",
+     "sources": [
+      {
+       "title": "BI-Rate Naik 25 bps menjadi 6,25%: Memperkuat Stabilitas, Mendukung Pertumbuhan Ekonomi (in Indonesian)",
+       "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx"
+      },
+      {
+       "title": "Jadwal Rapat Dewan Gubernur Bulanan Bank Indonesia 2027 (in Indonesian)",
+       "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827826.aspx"
+      }
+     ]
+    },
+    {
+     "text": "The Fed raised US rates on December 9, saying inflation remains elevated. Better returns on dollars shrink the reward for holding rupiah, and Bank Indonesia names US tightening as one cause of the currency's weakness.",
+     "sources": [
+      {
+       "title": "Federal Reserve issues FOMC statement",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+       "title": "BI-Rate Naik 25 bps menjadi 6,25%: Memperkuat Stabilitas, Mendukung Pertumbuhan Ekonomi (in Indonesian)",
+       "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx"
+      }
+     ]
+    },
+    {
+     "text": "Foreigners have been pulling cash from Indonesian stocks, which means selling rupiah. Index provider MSCI is consulting on removing the country's emerging-market status; nothing is decided, but the threat hangs over the market.",
+     "sources": [
+      {
+       "title": "BI-Rate Naik 25 bps menjadi 6,25%: Memperkuat Stabilitas, Mendukung Pertumbuhan Ekonomi (in Indonesian)",
+       "url": "https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx"
+      },
+      {
+       "title": "MSCI says no decision made on Indonesia market downgrade proposal",
+       "url": "https://www.freemalaysiatoday.com/category/business/2026/11/24/msci-says-no-decision-made-on-indonesia-market-downgrade-proposal"
+      }
+     ]
+    },
+    {
+     "text": "Budget nerves are adding pressure: the government expects a bigger full-year deficit than it first planned. Fiscal worries helped push the rupiah to a record low in early December, as investors grew warier of Indonesian assets.",
+     "sources": [
+      {
+       "title": "Indonesia budget deficit hits 1.8% of GDP in January-November, minister says",
+       "url": "https://whbl.com/2026/12/06/indonesia-budget-deficit-hits-1-8-of-gdp-in-january-november-minister-says/"
+      },
+      {
+       "title": "Rupiah breaches record low of 18,400 on domestic woes, strong dollar",
+       "url": "https://www.thestar.com.my/business/business-news/2026/12/02/rupiah-breaches-record-low-of-18400-on-domestic-woes-strong-dollar"
+      }
+     ]
+    }
+   ],
+   "watch_next": "Bank Indonesia's next rate decision lands on January 20, 2027. It says it's ready to tighten further if needed, so watch whether the rupiah's weakness forces its hand again.",
+   "no_fresh_news": false,
+   "desk_view": "Carry was a modest +1.88 percentage points before December's Bank Indonesia hike: a thin cushion when the currency is down 9.28% this year. The key risk is stock outflows and budget worries overpowering rate support."
+  },
+  {
+   "code": "KRW",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "Korea's chip boom is holding the won up, while a strong dollar and foreigners selling Korean shares hold it back. The won is up 7.88% against the dollar this year, helped by record exports and a central bank that is raising rates. But it has slipped from its early-December high as the US Federal Reserve hiked too and signaled more to come. At about 1,339 per dollar, it is still slightly stronger than a month ago. The new worry is a US bill tightening chip export controls on China: Congress has passed it, but President Trump has left open whether he'll sign.",
+   "drivers": [
+    {
+     "text": "Chip exports are booming: shipments in the first 20 days of December set a record, leaving a big trade surplus. Exporters earn dollars and swap some into won, which supports the currency.",
+     "sources": [
+      {
+       "title": "Chip boom drives record December exports",
+       "url": "https://www.koreajoongangdaily.com/business/chip-boom-drives-record-december-exports/13032805"
+      },
+      {
+       "title": "Korean Stock Rebound vs. Strong Dollar: Won Tugs at Upper 1,330s",
+       "url": "https://en.sedaily.com/economy/2026/12/23/korean-stock-rebound-vs-strong-dollar-won-tugs-at-upper"
+      }
+     ]
+    },
+    {
+     "text": "The dollar is fighting back. The Fed raised rates in December and signaled more hikes next year. Higher US rates make dollars more rewarding to hold, which limits the won's gains.",
+     "sources": [
+      {
+       "title": "Korean won weakens against US dollar after Fed's rate hike",
+       "url": "https://www.koreatimes.co.kr/economy/20261210/korean-won-weakens-against-us-dollar-after-feds-rate-hike"
+      },
+      {
+       "title": "Korean Won Tumbles 22 Won as Exporter Dollar Sales Dry Up",
+       "url": "https://en.sedaily.com/economy/2026/12/15/korean-won-tumbles-22-won-as-exporter-dollar-sales-dry-up"
+      }
+     ]
+    },
+    {
+     "text": "Foreign investors have been dumping Korean chip stocks, partly over the US export bill, which Trump hasn't committed to signing, and doubts about AI spending. Turning the proceeds into dollars puts the won under pressure.",
+     "sources": [
+      {
+       "title": "Foreign Investors Keep Selling as U.S. Chip Export Curbs Jolt KOSPI",
+       "url": "https://en.sedaily.com/market/2026/12/22/foreign-investors-keep-selling-as-us-chip-export-curbs-jolt"
+      },
+      {
+       "title": "Trump leaves open whether he'll sign AI chip export control bill",
+       "url": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html"
+      },
+      {
+       "title": "Korean Won Tumbles 22 Won as Exporter Dollar Sales Dry Up",
+       "url": "https://en.sedaily.com/economy/2026/12/15/korean-won-tumbles-22-won-as-exporter-dollar-sales-dry-up"
+      }
+     ]
+    },
+    {
+     "text": "The Bank of Korea hiked to 3.25% in November, citing inflation and strong growth. Higher Korean rates make won assets pay better. Headline inflation has since eased slightly, but stayed above the 2% target.",
+     "sources": [
+      {
+       "title": "BOK sharply upgrades 2027 growth forecast to 4.1% from 2.9% on chip boom",
+       "url": "https://www.koreatimes.co.kr/economy/20261126/bok-raises-key-rate-by-quarter-point-to-325-as-inflation-concerns-mount"
+      },
+      {
+       "title": "Consumer prices up 2.7% in Nov., remain in 2% range for 3rd month",
+       "url": "https://www.koreatimes.co.kr/economy/20261202/consumer-prices-up-27-in-nov-remain-in-2-range-for-3rd-month"
+      }
+     ]
+    }
+   ],
+   "watch_next": "December inflation lands on December 31, then the Bank of Korea decides on rates on January 14. Trump's decision on the chip export bill is also pending and could come at any point.",
+   "no_fresh_news": false,
+   "desk_view": "Carry, the extra interest from holding a higher-yielding currency, is negative here: −0.88 percentage points versus the dollar. So the won trades more on chips and stock flows, and the key risk is a chip scare alongside a hawkish (hike-minded) Fed."
+  },
+  {
+   "code": "TWD",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The Taiwan dollar is stuck at its weakest level in a year, about 33.14 per US dollar, because foreign money has been leaving Taiwan's tech-heavy stock market. November brought record outflows as AI worries hit shares, and the central bank stepped in to slow the slide. It then raised its policy rate by 12.5 bp to 2.125% on December 17, but said this wasn't the start of a hiking cycle. The US Federal Reserve hiked by more that same month, so dollars still pay better. Booming exports and a huge trade surplus haven't been enough to offset that pressure.",
+   "drivers": [
+    {
+     "text": "Foreign investors pulled a record sum from Taiwan in November as AI worries sank stocks, swapping Taiwan dollars for US ones. That selling weighs on the currency despite central bank intervention and a large trade surplus, which earns dollars.",
+     "sources": [
+      {
+       "title": "Forex reserves fall again on intervention - Taipei Times",
+       "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/07/2003868991"
+      },
+      {
+       "title": "Taiwan exports extend record growth streak to 37 months, top US$800 billion - Focus Taiwan",
+       "url": "https://focustaiwan.tw/business/202612090019"
+      }
+     ]
+    },
+    {
+     "text": "Taiwan's 12.5 bp hike should help the currency by lifting local returns. But the governor called it pre-emptive, not the start of a tightening cycle, which limits the promise of better yields ahead.",
+     "sources": [
+      {
+       "title": "Central bank raises rates by 12.5 points - Taipei Times",
+       "url": "https://www.taipeitimes.com/News/front/archives/2026/12/18/2003869669"
+      },
+      {
+       "title": "Taiwan hikes benchmark interest rate to curb inflation for first time in three years - Reuters via WTVB",
+       "url": "https://wtvbam.com/2026/12/17/taiwan-hikes-benchmark-interest-rate-to-curb-inflation-for-first-time-in-three-years/"
+      }
+     ]
+    },
+    {
+     "text": "The Fed's larger December hike widened the US rate advantage, making dollars more tempting to hold. A Taipei Times editorial says that gap could feed outflows; Taiwan's central bank blames profit-taking instead.",
+     "sources": [
+      {
+       "title": "EDITORIAL: Currency pressure likely to drag on - Taipei Times",
+       "url": "https://www.taipeitimes.com/News/editorials/archives/2026/12/22/2003869877"
+      },
+      {
+       "title": "Central bank raises rates by 12.5 points - Taipei Times",
+       "url": "https://www.taipeitimes.com/News/front/archives/2026/12/18/2003869669"
+      }
+     ]
+    },
+    {
+     "text": "Taiwan stocks tumbled on December 23 after a Nvidia credit downgrade and Congress's passage of AI chip export curbs, which Trump hasn't committed to signing. Foreigners still bought and the currency edged up, but renewed selling would hurt it.",
+     "sources": [
+      {
+       "title": "Trump leaves open whether he'll sign AI chip export control bill - CNBC",
+       "url": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html"
+      },
+      {
+       "title": "Taiex drops nearly 1,400 points after Nvidia credit downgrade - Focus Taiwan",
+       "url": "https://focustaiwan.tw/business/202612230016"
+      },
+      {
+       "title": "U.S. dollar closes lower on Taipei forex market - Focus Taiwan",
+       "url": "https://focustaiwan.tw/business/202612230014"
+      }
+     ]
+    }
+   ],
+   "watch_next": "Trump's pending decision on the AI chip export bill could jolt tech stocks first; then January 8 inflation data will shape the odds of another Taiwan hike on March 18.",
+   "no_fresh_news": false,
+   "desk_view": "Carry, the extra interest from holding a higher-yielding currency, works against Taiwan's dollar: it pays 2.00 percentage points less than the US. That leaves it leaning on exports and stock inflows, with another AI-led selloff the key risk."
+  },
+  {
+   "code": "PHP",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The peso is stuck near its record low, at about 64.24 per dollar, mostly because the dollar itself is strong. The US Federal Reserve raised rates in December and investors expect more, which pulls money toward dollars. The Philippines also spends more abroad than it earns, so it constantly needs foreign currency. Its central bank, the BSP, has hiked again since the 5.5% policy rate shown here, but inflation was 7.78% in October and, though cooler in November, remains far above target. That leaves the peso down 0.59% over the past month and 8.23% this year.",
+   "drivers": [
+    {
+     "text": "The Fed hiked on December 9 and investors expect more in 2027. Better US returns draw cash out of emerging markets, weakening the peso. BSP Governor Eli Remolona blames dollar strength for most of this year's slide.",
+     "sources": [
+      {
+       "title": "Federal Reserve issues FOMC statement",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+       "title": "Peso at record P64.237 low per dollar; prices may rise",
+       "url": "https://tribune.net.ph/2026/12/21/peso-at-record-p64237-low-per-dollar-prices-may-rise"
+      }
+     ]
+    },
+    {
+     "text": "More money has left the Philippines than entered this year, reflecting a goods trade gap and foreign investors pulling out. That weighs on the peso, although November brought a record monthly surplus, helped by cheaper oil and a dollar bond sale.",
+     "sources": [
+      {
+       "title": "BOP swings to record-high $4.24 billion surplus in November",
+       "url": "https://www.philstar.com/headlines/2026/12/19/2577715/bop-swings-record-high-424-billion-surplus-november"
+      }
+     ]
+    },
+    {
+     "text": "The BSP raised rates for a fifth straight time on December 17. That supports the peso by lifting carry, the extra interest earned for holding a higher-yielding currency, but Remolona said a pause in early 2027 is possible.",
+     "sources": [
+      {
+       "title": "Bangko Sentral ends year with 25-point rate hike",
+       "url": "https://www.philstar.com/headlines/2026/12/17/2577470/bangko-sentral-ends-year-25-point-rate-hike-575"
+      },
+      {
+       "title": "BSP raises key interest rate by 25 basis points to curb inflation",
+       "url": "https://interaksyon.philstar.com/politics-issues/2026/12/17/323649/bsp-raises-key-interest-rate-by-25-basis-points-curb-inflation/"
+      }
+     ]
+    },
+    {
+     "text": "Inflation cooled in November as transport and food costs rose more slowly. That's welcome, but prices are still climbing faster than the policy rate, so peso savers lose buying power even after the hikes.",
+     "sources": [
+      {
+       "title": "Inflation eases to 7.4% in November 2026",
+       "url": "https://www.gmanetwork.com/news/money/economy/1011639/inflation-eases-to-7-4-in-november-2026/story/"
+      },
+      {
+       "title": "Bangko Sentral ends year with 25-point rate hike",
+       "url": "https://www.philstar.com/headlines/2026/12/17/2577470/bangko-sentral-ends-year-25-point-rate-hike-575"
+      }
+     ]
+    }
+   ],
+   "watch_next": "December inflation, normally published early in the new month, is the next big test: another cooldown would strengthen the case for a BSP pause, while a rebound would revive talk of more hikes.",
+   "no_fresh_news": false,
+   "desk_view": "Carry of +1.38 percentage points, before the BSP's latest hike, is a thin cushion for a currency down 8.23% this year. The key risk is more Fed hikes while the BSP pauses; cheaper oil would help the peso."
+  },
+  {
+   "code": "THB",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The baht is stuck near its weakest level of the past year because dollars simply pay more. The Bank of Thailand held its policy rate at 1% on December 23, while the US Federal Reserve raised rates again this month. That leaves the baht with negative carry, meaning you give up interest by holding it instead of dollars. Costly fuel imports and foreigners selling Thai shares add to the strain, leaving the currency about 7% weaker this year. It has barely moved over the past month, and the small gain on December 23 has no clear trigger in the news.",
+   "drivers": [
+    {
+     "text": "The Fed hiked in September and December, while Thailand stayed put. That wide rate gap rewards keeping money in dollars, encouraging cash to leave Thailand and weighing on the baht.",
+     "sources": [
+      {
+       "title": "Wider Thai-US rate gap could push baht to 34.50 per dollar",
+       "url": "https://www.nationthailand.com/business/economy/40074657"
+      }
+     ]
+    },
+    {
+     "text": "Thailand's central bank voted unanimously to hold at 1%, saying that level supports the recovery. It expects the energy-driven rise in inflation to be temporary, so the baht gets no immediate help from higher rates.",
+     "sources": [
+      {
+       "title": "Monetary Policy Committee's Decision 6/2026",
+       "url": "https://www.bot.or.th/en/news-and-media/news/mpc/news-20261223-cFdhSu6i.html"
+      }
+     ]
+    },
+    {
+     "text": "Thailand's current account, its overall balance of payments for trade and services, swung from surplus last year to deficit in 2026. Bigger bills for fuel and machinery mean more baht sold for foreign currency.",
+     "sources": [
+      {
+       "title": "Wider Thai-US rate gap could push baht to 34.50 per dollar",
+       "url": "https://www.nationthailand.com/business/economy/40074657"
+      }
+     ]
+    },
+    {
+     "text": "Foreign investors have been net sellers of Thai shares this quarter, and tourist arrivals are down on last year. Both cut demand for baht, helping push it to a 20-month low on December 18.",
+     "sources": [
+      {
+       "title": "Thai Baht Slides to 20-Month Low amid Capital Outflows and Weak Tourism",
+       "url": "https://www.kaohooninternational.com/markets/596760"
+      }
+     ]
+    }
+   ],
+   "watch_next": "The Fed's January 26–27 meeting comes first: another hike would widen the rate gap and could pressure the baht. Thailand's own next rate decision is March 3, 2027.",
+   "no_fresh_news": false,
+   "desk_view": "Carry works against the baht, at −3.13 percentage points versus the dollar, so it needs other support. Cheaper oil or returning foreign money could provide it; the key risk is more Fed hikes while Thailand waits."
+  },
+  {
+   "code": "MYR",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The ringgit is stuck between a strong dollar and a political storm at home. It has weakened about 1.1% against the dollar in a month, as the US Federal Reserve raised rates and signalled more hikes could follow in 2027. Then on December 21, the Barisan Nasional bloc pulled its support from Prime Minister Anwar Ibrahim's government, giving investors another reason for caution. The ringgit has since clawed back some ground, up 0.13% on the latest day, helped by traders cashing in dollar gains before the holidays. Booming chip exports offer support, but USD/MYR at 4.17 is still near the ringgit's weakest of the past year.",
+   "drivers": [
+    {
+     "text": "The Fed raised rates on December 9 and signalled more could follow in 2027, making dollars more rewarding to hold than ringgit. OCBC expects Bank Negara to hike in January, which would narrow the gap, but economists are split.",
+     "sources": [
+      {
+       "title": "BNM faces rate decision post-Fed hike (The Star)",
+       "url": "https://www.thestar.com.my/business/business-news/2026/12/11/bnm-faces-rate-decision-post-fed-hike"
+      },
+      {
+       "title": "Federal Reserve issues FOMC statement, December 9, 2026",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+       "title": "Ringgit Ends Lower vs US Dollar Amid Expectations of Hawkish Fed Policy (Bernama)",
+       "url": "https://www.bernama.com/en/market/news.php?id=2649309"
+      }
+     ]
+    },
+    {
+     "text": "Barisan Nasional's exit from the government hit the ringgit and stocks on December 21. Its leader wants parliament dissolved; Anwar says he still has a majority. Investors dislike not knowing who will set policy, so they demand a discount.",
+     "sources": [
+      {
+       "title": "Malaysia's Ringgit and Stocks Slide as Anwar Faces Coalition Crisis",
+       "url": "https://asiadaily.org/news/23607/"
+      },
+      {
+       "title": "UMNO Says No To DPM Post For Khaled, Firm On Leaving Madani",
+       "url": "https://www.therakyatpost.com/news/2026/12/22/umno-says-no-to-dpm-post-for-khaled-firm-on-leaving-madani/"
+      }
+     ]
+    },
+    {
+     "text": "The latest bounce looks partly seasonal: Bernama tied it to buying interest, pre-holiday profit-taking on the dollar and caution before US inflation data. That report has since shown underlying inflation picking up, which could help the dollar.",
+     "sources": [
+      {
+       "title": "Ringgit ends higher against greenback (Media Selangor)",
+       "url": "https://mediaselangor.com/en/2026/12/414426"
+      },
+      {
+       "title": "US PCE inflation eases from 3.9% to 3.8% in November as core rate climbs to 3.4%, highest since 2023",
+       "url": "https://stockanalysis.com/news/us-pce-inflation-november-2026/"
+      }
+     ]
+    },
+    {
+     "text": "November exports surged on AI-driven demand for chips and electronics, and the trade surplus widened sharply from a year earlier. That is a cushion: exporters earn foreign currency, and converting it creates demand for ringgit.",
+     "sources": [
+      {
+       "title": "Malaysia's November exports surge on AI-driven E&E demand (TechNode Global)",
+       "url": "https://technode.global/2026/12/18/malaysias-november-exports-surge-75-4-pct-on-ai-driven-ee-demand/"
+      }
+     ]
+    }
+   ],
+   "watch_next": "Bank Negara's January 21 rate decision is the big date: OCBC expects a hike, but others disagree. Any move toward an early election could jolt the ringgit sooner.",
+   "no_fresh_news": false,
+   "desk_view": "Carry, the extra interest from holding a higher-yielding currency, works against the ringgit: its policy rate sits 1.38 percentage points below America's. Desks would weigh strong exports and a possible local hike against politics and further Fed hikes."
+  },
+  {
+   "code": "SGD",
+   "as_of": "2026-12-23",
+   "data_as_of": "2026-12-23",
+   "summary": "The Singapore dollar's slide looks mostly like a story about a mighty US dollar. The Federal Reserve raised rates this month and signaled more to come, lifting the reward for holding dollars and weighing on Asian currencies. That has left USD/SGD at 1.3012, close to the Singapore dollar's weakest point in a year. The Monetary Authority of Singapore (MAS) is still guiding its currency gradually higher against a basket of trading partners' currencies, but that doesn't guarantee gains against the US dollar. The hotter Singapore inflation report on December 23 gives MAS a little more reason to stay firm.",
+   "drivers": [
+    {
+     "text": "The Fed raised rates in December and signaled further hikes in 2027; it next meets January 26-27. Higher US rates make dollars more rewarding to hold, which pulls money toward the greenback and pushes USD/SGD up.",
+     "sources": [
+      {
+       "title": "Core inflation accelerated to a three-year high, Fed's preferred measure shows",
+       "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html"
+      },
+      {
+       "title": "Federal Reserve: FOMC Meeting Calendars",
+       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      }
+     ]
+    },
+    {
+     "text": "Nerves about the AI boom have also sent investors into the US dollar for safety. That broad rally pushed Asian currencies lower in mid-December, a tough backdrop for the Singapore dollar.",
+     "sources": [
+      {
+       "title": "Dollar rises into slew of central bank meetings",
+       "url": "https://www.kitco.com/news/off-the-wire/2026-12-15/dollar-rises-slew-central-bank-meetings"
+      }
+     ]
+    },
+    {
+     "text": "MAS steers the S$NEER, the Singapore dollar's value against a currency basket, inside a rising band. October's hold kept that support after tightening in April and July, without a fresh boost. Its next statement is due by January 29.",
+     "sources": [
+      {
+       "title": "MAS Monetary Policy Statement, 14 October 2026",
+       "url": "https://www.mas.gov.sg/news/monetary-policy-statements/2026/mas-monetary-policy-statement-14oct26"
+      },
+      {
+       "title": "MAS: Past Monetary Policy Decisions",
+       "url": "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions"
+      },
+      {
+       "title": "MAS: Advance Release Calendar",
+       "url": "https://www.mas.gov.sg/monetary-policy/advance-release-calendar"
+      }
+     ]
+    },
+    {
+     "text": "Singapore's core inflation, which strips out housing and private transport, picked up in November as services costs rose. A stronger currency makes imports cheaper, so stickier inflation gives MAS more reason to keep its band rising.",
+     "sources": [
+      {
+       "title": "Singapore's core inflation rose in November, expected to go up in Q1 2027",
+       "url": "https://www.asiaone.com/singapore/singapores-core-inflation-rises-2026-november"
+      }
+     ]
+    }
+   ],
+   "watch_next": "The Fed meets January 26-27, and MAS's next policy statement is due no later than January 29. Another Fed hike could hurt the Singapore dollar; a faster-rising MAS band would help it.",
+   "no_fresh_news": false,
+   "desk_view": "A desk would see a managed, steady currency backed by a huge trade-and-income surplus, not a classic carry play (carry is the extra interest from holding a higher-yielding currency). Key risk: US rates keep climbing while MAS stands still."
+  }
+ ]
+}

@@ -4,7 +4,7 @@
  * the same translucent glass style. Renders lib/panel.ts's model, section by section, in order.
  */
 import { fmtDate } from "@/lib/format";
-import type { PanelModel, PanelRow } from "@/lib/panel";
+import type { Driving, PanelModel, PanelRow } from "@/lib/panel";
 import Sparkline from "./Sparkline";
 
 const ARROW = { 1: "▲", [-1]: "▼", 0: "■" } as const;
@@ -40,6 +40,56 @@ function Row({ r, mono = true }: { r: PanelRow; mono?: boolean }) {
         {r.stale && <div className="mt-0.5 text-[10px] leading-snug text-amber-200/80">{r.stale}</div>}
       </div>
     </div>
+  );
+}
+
+/** The AI-written summary (SPEC.md §7): dated, sourced and labelled, amber once it is over a week old. */
+function DrivingSection({ d }: { d: Driving }) {
+  if (!d.available)
+    return (
+      <Section>
+        <Label>What’s driving it</Label>
+        <p className="text-[11.5px] leading-relaxed text-[#8A9099]">{d.note}</p>
+      </Section>
+    );
+  return (
+    <Section>
+      <Label right={`Updated ${d.updated}`}>What’s driving it</Label>
+      {d.outdated && (
+        <div className="mb-2 rounded-sm border border-amber-400/30 bg-amber-400/[0.08] px-2 py-1 text-[10.5px] text-amber-200">May be out of date: this was written on {d.updated}.</div>
+      )}
+      {d.noFreshNews && <div className="mb-2 text-[10.5px] text-[#8A9099]">No major news in the last 30 days; this is the latest context.</div>}
+      <p className="text-[12.5px] leading-relaxed text-[#dfe3e8]">{d.summary}</p>
+      <ul className="mt-3 space-y-2.5">
+        {d.drivers.map((x) => (
+          <li key={x.text} className="border-l border-white/15 pl-2.5">
+            <p className="text-[12px] leading-relaxed text-[#c9ced6]">{x.text}</p>
+            <div className="mt-0.5 flex flex-wrap gap-x-2.5 gap-y-0.5 text-[10.5px]">
+              {x.sources.map((s) => (
+                <a key={s.url} href={s.url} title={s.title} aria-label={`Source: ${s.title}, ${s.site} (opens in a new tab)`} target="_blank" rel="noopener noreferrer" className="text-[#8A9099] underline decoration-white/20 underline-offset-2 hover:text-[#e6e9ee]">
+                  {s.site}
+                </a>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <dl className="mt-3 space-y-2 text-[12px] leading-relaxed text-[#c9ced6]">
+        <div>
+          <dt className="text-[10.5px] text-[#8A9099]">Watch next</dt>
+          <dd>{d.watchNext}</dd>
+        </div>
+        {d.deskView && (
+          <div>
+            <dt className="text-[10.5px] text-[#8A9099]">Desk view</dt>
+            <dd>{d.deskView}</dd>
+          </div>
+        )}
+      </dl>
+      <p className="mt-2.5 text-[10.5px] leading-snug text-[#8A9099]">
+        Written by AI (Claude) from the linked sources{d.numbersFrom ? `, using this site’s numbers from ${d.numbersFrom}` : " and the numbers on this page"}. It can be wrong, and it isn’t investment advice.
+      </p>
+    </Section>
   );
 }
 
@@ -139,10 +189,7 @@ export default function CountryPanel({ model: m, onClose, isPhone }: { model: Pa
       </Section>
 
       {/* 6. What's driving it */}
-      <Section>
-        <Label>What’s driving it</Label>
-        <p className="text-[11.5px] leading-relaxed text-[#8A9099]">{m.driving.note}</p>
-      </Section>
+      <DrivingSection d={m.driving} />
 
       {/* 7. On deck */}
       <Section>

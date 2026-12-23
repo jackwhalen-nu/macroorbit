@@ -1,11 +1,12 @@
-// Server component: runs at build time. Validates data/snapshot.json and the CPI calendar with zod
-// (SPEC.md §8) and passes the globe only the fields it uses.
+// Server component: runs at build time. Validates data/snapshot.json, data/summaries.json and the CPI
+// calendar with zod (SPEC.md §8) and passes the globe only the fields it uses.
 import ClientApp from "@/components/ClientApp";
 import cpiCalendarJson from "@/data/static/cpi-calendar.json";
 import snapshotJson from "@/data/snapshot.json";
+import summariesJson from "@/data/summaries.json";
 import { toGlobeData } from "@/lib/globe-data";
 import type { CpiRelease } from "@/lib/panel";
-import { CpiCalendarFile, Snapshot, nextCpiRelease } from "@/lib/schema";
+import { CpiCalendarFile, Snapshot, SummariesFile, nextCpiRelease } from "@/lib/schema";
 
 export default function Home() {
   const snapshot = Snapshot.parse(snapshotJson);
@@ -16,5 +17,5 @@ export default function Home() {
     const next = nextCpiRelease(r, snapshot.as_of_date);
     if (next) cpiCalendar[r.currency] = { date: next.date, period: next.period, publisher: r.publisher, url: r.source_url };
   }
-  return <ClientApp data={toGlobeData(snapshot)} cpiCalendar={cpiCalendar} />;
+  return <ClientApp data={toGlobeData(snapshot)} cpiCalendar={cpiCalendar} summaries={SummariesFile.parse(summariesJson)} />;
 }
