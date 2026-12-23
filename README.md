@@ -105,7 +105,7 @@ Dates are in **UTC**, so in the US evening "today" is already tomorrow. During d
 
 ## AI summaries (Phase 4)
 
-`npm run summaries` runs on your Mac, not on the website. Run it about once a week, after `npm run fetch-data`.
+`npm run summaries` runs on your Mac, not on the website. Run it about twice a week, after `npm run fetch-data`.
 
 **What it does, per currency:**
 1. Turns that currency's snapshot numbers into a short plain-text brief, with each direction in words ("BRL STRENGTHENED").
