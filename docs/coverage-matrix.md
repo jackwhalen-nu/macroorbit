@@ -77,4 +77,4 @@ Tested live on **2026-12-22** against every source in SPEC.md §6. Dates show th
 4. Policy rates: BIS base, plus direct official APIs (Fed via FRED, ECB, BoE, BoC, RBA, Riksbank, Norges Bank, SNB, BCB, NBP, BNM), plus the scheduled-decision stale check using `meetings.json`.
 5. 10Y yields: "No data" for the 12 EMs without a free source.
 6. GDP growth and current account: IMF WEO annual, latest full year.
-7. Staleness limits count from each source's normal publication lag (needs the SPEC.md §6 wording updated in the spec doc).
+7. Staleness limits count from each source's normal publication lag (now in SPEC.md §6).
