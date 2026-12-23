@@ -1,16 +1,17 @@
 # MacroOrbit
 
+**Live site: [macroorbit.vercel.app](https://macroorbit.vercel.app)**
+
 An interactive 3D globe showing how exchange rates and interest rates connect across the G10 and 20 major emerging markets. It runs at $0: free data, free hosting, and AI summaries written on the author's own Claude Code login.
 
 Mentions of "SPEC.md §…" here and in the code refer to the project's design spec, which isn't part of this repository.
 
-**Status: Phases 1–4 are done.**
+**Status: Phases 1–5 are done.**
 - **Phase 1 (data pipeline):** `npm run fetch-data` writes one validated file, `data/snapshot.json`.
 - **Phase 2 (globe):** `npm run dev` shows the particle globe with all eight overlays, the legend, hover tooltips and the flat-map toggle.
 - **Phase 3 (country panel):** click a country, or find it with ⌘K search, to fly there and open its full panel.
 - **Phase 4 (AI summaries):** `npm run summaries` writes each currency's sourced "What's driving it" with your own Claude Code login.
-
-Still to come: $0 deployment (Phase 5).
+- **Phase 5 (hosting):** the site is on Vercel's free plan, and a GitHub Actions job refreshes the numbers every weekday.
 
 ## Setup
 
@@ -138,7 +139,7 @@ Dates are in **UTC**, so in the US evening "today" is already tomorrow. During d
 | **AI summaries** | `npm run summaries` on the author's computer | By hand, about twice a week |
 
 - **If a refresh fails,** nothing is committed, the site keeps the last good numbers, and GitHub emails the repo owner.
-- **To refresh right now:** on GitHub, open Actions > Daily data > Run workflow.
+- **To refresh right now:** on GitHub, open Actions > Daily data > Run workflow. It saves only if a number changed, unless you tick "Save even if no number changed".
 - **Secrets:** the only one needed is `FRED_API_KEY`, stored in GitHub under Settings > Secrets and variables > Actions. `BCCH_USER` and `BCCH_PASS` are optional. Vercel needs none, because the site is built from the committed files.
 - **Before editing the code by hand,** run `git pull` first, because the weekday job also commits.
 

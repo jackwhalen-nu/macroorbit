@@ -8,6 +8,11 @@ on:
     # Not on the hour, because GitHub delays scheduled jobs when it is busy.
     - cron: "23 17 * * 1-5"
   workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+    inputs:
+      always_save:
+        description: "Save even if no number changed (tests that the site updates by itself)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write # to commit the new snapshot
@@ -45,9 +50,11 @@ jobs:
         run: npm test
 
       - name: Commit if anything changed
+        env:
+          ALWAYS_SAVE: ${{ inputs.always_save }}
         run: |
           # The run time always changes, so it doesn't count as a change by itself.
-          if [ -z "$(git diff -I'"generated_at_utc"' -- data/snapshot.json)" ]; then
+          if [ "$ALWAYS_SAVE" != "true" ] && [ -z "$(git diff -I'"generated_at_utc"' -- data/snapshot.json)" ]; then
             echo "Nothing changed since the last refresh."
             exit 0
           fi
