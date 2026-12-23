@@ -1,0 +1,16 @@
+{
+  "updated": "2026-12-22",
+  "note": "Hand-maintained policy rates for central banks with no free machine-readable source. Update after each scheduled decision (see meetings.json); until then the pipeline marks the value stale. Each entry needs the official press release as its source.",
+  "rates": [
+    {
+      "currency": "TWD",
+      "central_bank": "CBC",
+      "rate_name": "Discount rate",
+      "history": [
+        { "decision_date": "2026-12-17", "effective": "2026-12-18", "value": 2.125, "previous": 2.0,
+          "source_url": "https://www.cbc.gov.tw/en/cp-448-197377-c4caa-2.html" }
+      ],
+      "checked": "2026-12-22"
+    }
+  ]
+}

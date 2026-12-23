@@ -143,6 +143,167 @@ export const MeetingsFile = z.object({
   meetings: z.array(MeetingSchedule).length(30),
 });
 
+// ---------------------------------------------------------------------------
+// data/static/policy-rates-manual.json (hand-maintained policy rates, e.g. Taiwan)
+// ---------------------------------------------------------------------------
+
+export const ManualPolicyRatesFile = z.object({
+  updated: IsoDate,
+  note: z.string().optional(),
+  rates: z.array(
+    z.object({
+      currency: Ccy,
+      central_bank: z.string().min(1),
+      rate_name: z.string().min(1),
+      history: z
+        .array(
+          z.object({
+            decision_date: IsoDate,
+            effective: IsoDate,
+            value: z.number(),
+            previous: z.number().nullable(),
+            source_url: Url,
+          }),
+        )
+        .min(1),
+      checked: IsoDate,
+    }),
+  ),
+});
+
+// ---------------------------------------------------------------------------
+// data/snapshot.json (written by `npm run fetch-data`)
+// ---------------------------------------------------------------------------
+
+/** "YYYY-MM-DD" (daily), "YYYY-MM" (monthly) or "YYYY" (annual). */
+const AsOf = z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, "YYYY, YYYY-MM or YYYY-MM-DD");
+
+const pointBase = {
+  value: z.number().nullable(),
+  as_of: AsOf.nullable(),
+  source: z.string(),
+  source_url: z.string().optional(),
+  stale: z.boolean(),
+  stale_reason: z.string().optional(),
+  missing_reason: z.string().optional(),
+  /** The field doesn't apply (e.g. USD spot, Singapore policy rate). */
+  not_applicable: z.boolean().optional(),
+};
+
+type PointLike = {
+  value: number | null;
+  as_of: string | null;
+  stale: boolean;
+  stale_reason?: string;
+  missing_reason?: string;
+};
+
+function checkPoint(p: PointLike, ctx: z.RefinementCtx) {
+  if (p.value === null && !p.missing_reason) ctx.addIssue({ code: "custom", message: "null value needs a missing_reason" });
+  if (p.value !== null && !Number.isFinite(p.value)) ctx.addIssue({ code: "custom", message: "value must be a finite number" });
+  if (p.value !== null && !p.as_of) ctx.addIssue({ code: "custom", message: "value needs an as_of date" });
+  if (p.stale && !p.stale_reason) ctx.addIssue({ code: "custom", message: "stale value needs a stale_reason" });
+}
+
+export const DataPoint = z.object(pointBase).superRefine(checkPoint);
+
+export const PolicyRate = z
+  .object({
+    ...pointBase,
+    rate_name: z.string(),
+    /** Set when the latest value is an announced rate that takes effect on this (future) date. */
+    effective_from: IsoDate.optional(),
+    last_change: z
+      .object({ date: IsoDate, effective: IsoDate, bp: z.number(), direction: z.enum(["hike", "cut"]) })
+      .nullable(),
+    /** When last_change is null: the start of the history we checked. */
+    no_change_since: IsoDate.optional(),
+    last_decision: z.object({ date: IsoDate, direction: z.enum(["hike", "hold", "cut"]) }).nullable(),
+    next_meeting: IsoDate.nullable(),
+  })
+  .superRefine(checkPoint);
+
+const MovePct = z.number().nullable();
+export const Moves = z.object({
+  "1d": MovePct,
+  "1m": MovePct,
+  ytd: MovePct,
+  from: z.object({ "1d": IsoDate.nullable(), "1m": IsoDate.nullable(), ytd: IsoDate.nullable() }),
+  missing_reason: z.string().optional(),
+});
+
+const ForwardQuoteSchema = z.object({ days: z.number().int().positive(), outright: z.number().positive(), points: z.number() });
+export const Forwards = z
+  .object({
+    basis: z.literal("theoretical"),
+    day_count: z.literal("ACT/360"),
+    as_of: IsoDate.nullable(),
+    source: z.string(),
+    stale: z.boolean(),
+    stale_reason: z.string().optional(),
+    missing_reason: z.string().optional(),
+    not_applicable: z.boolean().optional(),
+    "3m": ForwardQuoteSchema.nullable(),
+    "12m": ForwardQuoteSchema.nullable(),
+  })
+  .superRefine((f, ctx) => {
+    if ((f["3m"] === null || f["12m"] === null) && !f.missing_reason)
+      ctx.addIssue({ code: "custom", message: "missing forwards need a missing_reason" });
+    if (f.stale && !f.stale_reason) ctx.addIssue({ code: "custom", message: "stale forwards need a stale_reason" });
+  });
+
+export const SnapshotCurrency = z.object({
+  code: Ccy,
+  name: z.string(),
+  region: Region,
+  countries: z.array(Iso3).min(1),
+  pair: z.string().nullable(),
+  quote_style: QuoteStyle,
+  ndf: z.boolean(),
+  ndf_note: z.string().optional(),
+  central_bank: z.object({ name: z.string(), short_name: z.string(), url: Url }),
+  spot: DataPoint,
+  moves_pct: Moves,
+  history_1y: z.array(z.tuple([IsoDate, z.number().positive()])),
+  policy_rate: PolicyRate,
+  cpi_yoy: DataPoint,
+  inflation_target: z.object({
+    value: z.number().nullable(),
+    type: TargetType,
+    band_low: z.number().nullable(),
+    band_high: z.number().nullable(),
+    index: z.string(),
+    source: Url,
+    missing_reason: z.string().optional(),
+  }),
+  inflation_vs_target: DataPoint,
+  real_rate: DataPoint,
+  carry_vs_usd: DataPoint,
+  forwards: Forwards,
+  gdp_growth: DataPoint,
+  current_account_pct_gdp: DataPoint,
+  yield_10y: DataPoint,
+});
+
+export const Snapshot = z
+  .object({
+    schema_version: z.literal(1),
+    generated_at_utc: z.iso.datetime(),
+    as_of_date: IsoDate,
+    base: z.literal("USD"),
+    sources: z.array(z.object({ id: z.string(), name: z.string(), homepage: z.string(), terms: z.string() })),
+    currencies: z.array(SnapshotCurrency).length(30),
+  })
+  .superRefine((s, ctx) => {
+    const codes = s.currencies.map((c) => c.code);
+    if (new Set(codes).size !== codes.length) ctx.addIssue({ code: "custom", message: "duplicate currency in snapshot" });
+  });
+
+export type Snapshot = z.infer<typeof Snapshot>;
+export type SnapshotCurrency = z.infer<typeof SnapshotCurrency>;
+export type DataPoint = z.infer<typeof DataPoint>;
+export type PolicyRate = z.infer<typeof PolicyRate>;
+
 export type CurrencyStatic = z.infer<typeof CurrencyStatic>;
 export type InflationTarget = z.infer<typeof InflationTarget>;
 export type MeetingSchedule = z.infer<typeof MeetingSchedule>;
