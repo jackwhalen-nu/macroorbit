@@ -1,248 +1,567 @@
 {
   "updated": "2026-12-22",
-  "note": "Hand-maintained. Pair = market quoting convention vs USD (EUR, GBP, AUD, NZD are quoted XXX/USD; all others USD/XXX). NDF flags follow SPEC.md §3 and are re-verified in Phase 3. Country codes are ISO 3166-1 alpha-3.",
+  "note": "Hand-maintained. Pair = market quoting convention vs USD (EUR, GBP, AUD, NZD are quoted XXX/USD; all others USD/XXX). NDF flags follow SPEC.md §3, verified in Phase 3 (2026-12-23) against BIS, central bank and EMTA sources: no changes. Country codes are ISO 3166-1 alpha-3.",
   "currencies": [
     {
-      "code": "USD", "name": "US dollar", "region": "G10",
-      "countries": ["USA"],
+      "code": "USD",
+      "name": "US dollar",
+      "region": "G10",
+      "countries": [
+        "USA"
+      ],
       "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": null, "quote_style": "base",
-      "ndf": false, "ndf_source": "SPEC.md §3 (USD is the base currency)",
-      "central_bank": { "name": "Board of Governors of the Federal Reserve System", "short_name": "Fed", "url": "https://www.federalreserve.gov" }
-    },
-    {
-      "code": "EUR", "name": "Euro", "region": "G10",
-      "countries": ["AUT", "BEL", "BGR", "HRV", "CYP", "EST", "FIN", "FRA", "DEU", "GRC", "IRL", "ITA", "LVA", "LTU", "LUX", "MLT", "NLD", "PRT", "SVK", "SVN", "ESP"],
-      "countries_source": "https://www.ecb.europa.eu/euro/intro/html/index.en.html",
-      "pair": "EUR/USD", "quote_style": "XXX/USD",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "European Central Bank", "short_name": "ECB", "url": "https://www.ecb.europa.eu" }
-    },
-    {
-      "code": "JPY", "name": "Japanese yen", "region": "G10",
-      "countries": ["JPN"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/JPY", "quote_style": "USD/XXX",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Bank of Japan", "short_name": "BoJ", "url": "https://www.boj.or.jp/en/" }
-    },
-    {
-      "code": "GBP", "name": "Pound sterling", "region": "G10",
-      "countries": ["GBR"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "GBP/USD", "quote_style": "XXX/USD",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Bank of England", "short_name": "BoE", "url": "https://www.bankofengland.co.uk" }
-    },
-    {
-      "code": "CHF", "name": "Swiss franc", "region": "G10",
-      "countries": ["CHE"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/CHF", "quote_style": "USD/XXX",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Swiss National Bank", "short_name": "SNB", "url": "https://www.snb.ch/en" }
-    },
-    {
-      "code": "CAD", "name": "Canadian dollar", "region": "G10",
-      "countries": ["CAN"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/CAD", "quote_style": "USD/XXX",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Bank of Canada", "short_name": "BoC", "url": "https://www.bankofcanada.ca" }
-    },
-    {
-      "code": "AUD", "name": "Australian dollar", "region": "G10",
-      "countries": ["AUS"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "AUD/USD", "quote_style": "XXX/USD",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Reserve Bank of Australia", "short_name": "RBA", "url": "https://www.rba.gov.au" }
-    },
-    {
-      "code": "NZD", "name": "New Zealand dollar", "region": "G10",
-      "countries": ["NZL"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "NZD/USD", "quote_style": "XXX/USD",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Reserve Bank of New Zealand", "short_name": "RBNZ", "url": "https://www.rbnz.govt.nz" }
-    },
-    {
-      "code": "SEK", "name": "Swedish krona", "region": "G10",
-      "countries": ["SWE"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/SEK", "quote_style": "USD/XXX",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Sveriges Riksbank", "short_name": "Riksbank", "url": "https://www.riksbank.se/en-gb/" }
-    },
-    {
-      "code": "NOK", "name": "Norwegian krone", "region": "G10",
-      "countries": ["NOR"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/NOK", "quote_style": "USD/XXX",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Norges Bank", "short_name": "Norges Bank", "url": "https://www.norges-bank.no/en/" }
-    },
-    {
-      "code": "BRL", "name": "Brazilian real", "region": "LATAM",
-      "countries": ["BRA"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/BRL", "quote_style": "USD/XXX",
-      "ndf": true, "ndf_source": "SPEC.md §3 (verify in Phase 3)",
-      "central_bank": { "name": "Banco Central do Brasil", "short_name": "BCB", "url": "https://www.bcb.gov.br/en" }
-    },
-    {
-      "code": "MXN", "name": "Mexican peso", "region": "LATAM",
-      "countries": ["MEX"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/MXN", "quote_style": "USD/XXX",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Banco de México", "short_name": "Banxico", "url": "https://www.banxico.org.mx" }
-    },
-    {
-      "code": "CLP", "name": "Chilean peso", "region": "LATAM",
-      "countries": ["CHL"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/CLP", "quote_style": "USD/XXX",
-      "ndf": true, "ndf_source": "SPEC.md §3 (verify in Phase 3)",
-      "central_bank": { "name": "Central Bank of Chile", "short_name": "BCCh", "url": "https://www.bcentral.cl/en" }
-    },
-    {
-      "code": "COP", "name": "Colombian peso", "region": "LATAM",
-      "countries": ["COL"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/COP", "quote_style": "USD/XXX",
-      "ndf": true, "ndf_source": "SPEC.md §3 (verify in Phase 3)",
-      "central_bank": { "name": "Banco de la República (Central Bank of Colombia)", "short_name": "BanRep", "url": "https://www.banrep.gov.co/en" }
-    },
-    {
-      "code": "PEN", "name": "Peruvian sol", "region": "LATAM",
-      "countries": ["PER"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/PEN", "quote_style": "USD/XXX",
-      "ndf": true, "ndf_source": "SPEC.md §3 (verify in Phase 3)",
-      "central_bank": { "name": "Central Reserve Bank of Peru", "short_name": "BCRP", "url": "https://www.bcrp.gob.pe/en" }
-    },
-    {
-      "code": "ZAR", "name": "South African rand", "region": "EMEA",
-      "countries": ["ZAF"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/ZAR", "quote_style": "USD/XXX",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "South African Reserve Bank", "short_name": "SARB", "url": "https://www.resbank.co.za" }
-    },
-    {
-      "code": "TRY", "name": "Turkish lira", "region": "EMEA",
-      "countries": ["TUR"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/TRY", "quote_style": "USD/XXX",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Central Bank of the Republic of Türkiye", "short_name": "CBRT", "url": "https://www.tcmb.gov.tr" }
-    },
-    {
-      "code": "PLN", "name": "Polish złoty", "region": "EMEA",
-      "countries": ["POL"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/PLN", "quote_style": "USD/XXX",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Narodowy Bank Polski", "short_name": "NBP", "url": "https://nbp.pl/en/" }
-    },
-    {
-      "code": "HUF", "name": "Hungarian forint", "region": "EMEA",
-      "countries": ["HUN"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/HUF", "quote_style": "USD/XXX",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Magyar Nemzeti Bank", "short_name": "MNB", "url": "https://www.mnb.hu/web/en" }
-    },
-    {
-      "code": "CZK", "name": "Czech koruna", "region": "EMEA",
-      "countries": ["CZE"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/CZK", "quote_style": "USD/XXX",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Czech National Bank", "short_name": "CNB", "url": "https://www.cnb.cz/en/" }
-    },
-    {
-      "code": "ILS", "name": "Israeli new shekel", "region": "EMEA",
-      "countries": ["ISR"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/ILS", "quote_style": "USD/XXX",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Bank of Israel", "short_name": "BoI", "url": "https://www.boi.org.il/en/" }
-    },
-    {
-      "code": "CNY", "name": "Chinese yuan (renminbi)", "region": "ASIA",
-      "countries": ["CHN"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/CNY", "quote_style": "USD/XXX",
+      "pair": null,
+      "quote_style": "base",
       "ndf": false,
-      "ndf_note": "Onshore CNY is restricted; offshore CNH is deliverable. Shown with its own note rather than an NDF tag.",
-      "ndf_source": "SPEC.md §3 (verify in Phase 3)",
-      "central_bank": { "name": "People's Bank of China", "short_name": "PBoC", "url": "https://www.pbc.gov.cn/en/3688006/index.html" }
+      "ndf_source": "SPEC.md §3 (USD is the base currency)",
+      "central_bank": {
+        "name": "Board of Governors of the Federal Reserve System",
+        "short_name": "Fed",
+        "url": "https://www.federalreserve.gov"
+      }
     },
     {
-      "code": "INR", "name": "Indian rupee", "region": "ASIA",
-      "countries": ["IND"],
-      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/INR", "quote_style": "USD/XXX",
-      "ndf": true, "ndf_source": "SPEC.md §3 (verify in Phase 3)",
-      "central_bank": { "name": "Reserve Bank of India", "short_name": "RBI", "url": "https://www.rbi.org.in" }
+      "code": "EUR",
+      "name": "Euro",
+      "region": "G10",
+      "countries": [
+        "AUT",
+        "BEL",
+        "BGR",
+        "HRV",
+        "CYP",
+        "EST",
+        "FIN",
+        "FRA",
+        "DEU",
+        "GRC",
+        "IRL",
+        "ITA",
+        "LVA",
+        "LTU",
+        "LUX",
+        "MLT",
+        "NLD",
+        "PRT",
+        "SVK",
+        "SVN",
+        "ESP"
+      ],
+      "countries_source": "https://www.ecb.europa.eu/euro/intro/html/index.en.html",
+      "pair": "EUR/USD",
+      "quote_style": "XXX/USD",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "central_bank": {
+        "name": "European Central Bank",
+        "short_name": "ECB",
+        "url": "https://www.ecb.europa.eu"
+      }
     },
     {
-      "code": "IDR", "name": "Indonesian rupiah", "region": "ASIA",
-      "countries": ["IDN"],
+      "code": "JPY",
+      "name": "Japanese yen",
+      "region": "G10",
+      "countries": [
+        "JPN"
+      ],
       "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/IDR", "quote_style": "USD/XXX",
-      "ndf": true, "ndf_source": "SPEC.md §3 (verify in Phase 3)",
-      "central_bank": { "name": "Bank Indonesia", "short_name": "BI", "url": "https://www.bi.go.id/en/" }
+      "pair": "USD/JPY",
+      "quote_style": "USD/XXX",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "central_bank": {
+        "name": "Bank of Japan",
+        "short_name": "BoJ",
+        "url": "https://www.boj.or.jp/en/"
+      }
     },
     {
-      "code": "KRW", "name": "South Korean won", "region": "ASIA",
-      "countries": ["KOR"],
+      "code": "GBP",
+      "name": "Pound sterling",
+      "region": "G10",
+      "countries": [
+        "GBR"
+      ],
       "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/KRW", "quote_style": "USD/XXX",
-      "ndf": true, "ndf_source": "SPEC.md §3 (verify in Phase 3)",
-      "central_bank": { "name": "Bank of Korea", "short_name": "BoK", "url": "https://www.bok.or.kr/eng/" }
+      "pair": "GBP/USD",
+      "quote_style": "XXX/USD",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "central_bank": {
+        "name": "Bank of England",
+        "short_name": "BoE",
+        "url": "https://www.bankofengland.co.uk"
+      }
     },
     {
-      "code": "TWD", "name": "New Taiwan dollar", "region": "ASIA",
-      "countries": ["TWN"],
+      "code": "CHF",
+      "name": "Swiss franc",
+      "region": "G10",
+      "countries": [
+        "CHE"
+      ],
       "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/TWD", "quote_style": "USD/XXX",
-      "ndf": true, "ndf_source": "SPEC.md §3 (verify in Phase 3)",
-      "central_bank": { "name": "Central Bank of the Republic of China (Taiwan)", "short_name": "CBC", "url": "https://www.cbc.gov.tw/en/mp-2.html" }
+      "pair": "USD/CHF",
+      "quote_style": "USD/XXX",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "central_bank": {
+        "name": "Swiss National Bank",
+        "short_name": "SNB",
+        "url": "https://www.snb.ch/en"
+      }
     },
     {
-      "code": "PHP", "name": "Philippine peso", "region": "ASIA",
-      "countries": ["PHL"],
+      "code": "CAD",
+      "name": "Canadian dollar",
+      "region": "G10",
+      "countries": [
+        "CAN"
+      ],
       "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/PHP", "quote_style": "USD/XXX",
-      "ndf": true, "ndf_source": "SPEC.md §3 (verify in Phase 3)",
-      "central_bank": { "name": "Bangko Sentral ng Pilipinas", "short_name": "BSP", "url": "https://www.bsp.gov.ph" }
+      "pair": "USD/CAD",
+      "quote_style": "USD/XXX",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "central_bank": {
+        "name": "Bank of Canada",
+        "short_name": "BoC",
+        "url": "https://www.bankofcanada.ca"
+      }
     },
     {
-      "code": "THB", "name": "Thai baht", "region": "ASIA",
-      "countries": ["THA"],
+      "code": "AUD",
+      "name": "Australian dollar",
+      "region": "G10",
+      "countries": [
+        "AUS"
+      ],
       "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/THB", "quote_style": "USD/XXX",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Bank of Thailand", "short_name": "BoT", "url": "https://www.bot.or.th/en/home.html" }
+      "pair": "AUD/USD",
+      "quote_style": "XXX/USD",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "central_bank": {
+        "name": "Reserve Bank of Australia",
+        "short_name": "RBA",
+        "url": "https://www.rba.gov.au"
+      }
     },
     {
-      "code": "MYR", "name": "Malaysian ringgit", "region": "ASIA",
-      "countries": ["MYS"],
+      "code": "NZD",
+      "name": "New Zealand dollar",
+      "region": "G10",
+      "countries": [
+        "NZL"
+      ],
       "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/MYR", "quote_style": "USD/XXX",
-      "ndf": true, "ndf_source": "SPEC.md §3 (verify in Phase 3)",
-      "central_bank": { "name": "Bank Negara Malaysia", "short_name": "BNM", "url": "https://www.bnm.gov.my" }
+      "pair": "NZD/USD",
+      "quote_style": "XXX/USD",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "central_bank": {
+        "name": "Reserve Bank of New Zealand",
+        "short_name": "RBNZ",
+        "url": "https://www.rbnz.govt.nz"
+      }
     },
     {
-      "code": "SGD", "name": "Singapore dollar", "region": "ASIA",
-      "countries": ["SGP"],
+      "code": "SEK",
+      "name": "Swedish krona",
+      "region": "G10",
+      "countries": [
+        "SWE"
+      ],
       "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
-      "pair": "USD/SGD", "quote_style": "USD/XXX",
-      "ndf": false, "ndf_source": "SPEC.md §3",
-      "central_bank": { "name": "Monetary Authority of Singapore", "short_name": "MAS", "url": "https://www.mas.gov.sg" }
+      "pair": "USD/SEK",
+      "quote_style": "USD/XXX",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "central_bank": {
+        "name": "Sveriges Riksbank",
+        "short_name": "Riksbank",
+        "url": "https://www.riksbank.se/en-gb/"
+      }
+    },
+    {
+      "code": "NOK",
+      "name": "Norwegian krone",
+      "region": "G10",
+      "countries": [
+        "NOR"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/NOK",
+      "quote_style": "USD/XXX",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "central_bank": {
+        "name": "Norges Bank",
+        "short_name": "Norges Bank",
+        "url": "https://www.norges-bank.no/en/"
+      }
+    },
+    {
+      "code": "BRL",
+      "name": "Brazilian real",
+      "region": "LATAM",
+      "countries": [
+        "BRA"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/BRL",
+      "quote_style": "USD/XXX",
+      "ndf": true,
+      "ndf_source": "Verified 2026-12-23: NDF offshore; BIS Quarterly Review, Dec 2025 https://www.bis.org/publ/qtrpdf/r_qt2512b.htm (80% of USD/BRL forwards are NDFs, BIS Triennial 2025)",
+      "central_bank": {
+        "name": "Banco Central do Brasil",
+        "short_name": "BCB",
+        "url": "https://www.bcb.gov.br/en"
+      }
+    },
+    {
+      "code": "MXN",
+      "name": "Mexican peso",
+      "region": "LATAM",
+      "countries": [
+        "MEX"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/MXN",
+      "quote_style": "USD/XXX",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "central_bank": {
+        "name": "Banco de México",
+        "short_name": "Banxico",
+        "url": "https://www.banxico.org.mx"
+      }
+    },
+    {
+      "code": "CLP",
+      "name": "Chilean peso",
+      "region": "LATAM",
+      "countries": [
+        "CHL"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/CLP",
+      "quote_style": "USD/XXX",
+      "ndf": true,
+      "ndf_source": "Verified 2026-12-23: NDF; BIS Quarterly Review https://www.bis.org/publ/qtrpdf/r_qt1612h.htm",
+      "central_bank": {
+        "name": "Central Bank of Chile",
+        "short_name": "BCCh",
+        "url": "https://www.bcentral.cl/en"
+      }
+    },
+    {
+      "code": "COP",
+      "name": "Colombian peso",
+      "region": "LATAM",
+      "countries": [
+        "COL"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/COP",
+      "quote_style": "USD/XXX",
+      "ndf": true,
+      "ndf_source": "Verified 2026-12-23: NDF; BIS Quarterly Review, Dec 2025 https://www.bis.org/publ/qtrpdf/r_qt2512b.htm",
+      "central_bank": {
+        "name": "Banco de la República (Central Bank of Colombia)",
+        "short_name": "BanRep",
+        "url": "https://www.banrep.gov.co/en"
+      }
+    },
+    {
+      "code": "PEN",
+      "name": "Peruvian sol",
+      "region": "LATAM",
+      "countries": [
+        "PER"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/PEN",
+      "quote_style": "USD/XXX",
+      "ndf": true,
+      "ndf_source": "Verified 2026-12-23: NDF; EMTA NDF documentation https://www.emta.org/documentation/emta-standard-documentation/fx-and-currency-derivatives-documentation/",
+      "central_bank": {
+        "name": "Central Reserve Bank of Peru",
+        "short_name": "BCRP",
+        "url": "https://www.bcrp.gob.pe/en"
+      }
+    },
+    {
+      "code": "ZAR",
+      "name": "South African rand",
+      "region": "EMEA",
+      "countries": [
+        "ZAF"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/ZAR",
+      "quote_style": "USD/XXX",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "central_bank": {
+        "name": "South African Reserve Bank",
+        "short_name": "SARB",
+        "url": "https://www.resbank.co.za"
+      }
+    },
+    {
+      "code": "TRY",
+      "name": "Turkish lira",
+      "region": "EMEA",
+      "countries": [
+        "TUR"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/TRY",
+      "quote_style": "USD/XXX",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable (large offshore lira swap market); https://www3.tcmb.gov.tr/yillikrapor/2017/en/m-2-3.php",
+      "central_bank": {
+        "name": "Central Bank of the Republic of Türkiye",
+        "short_name": "CBRT",
+        "url": "https://www.tcmb.gov.tr"
+      }
+    },
+    {
+      "code": "PLN",
+      "name": "Polish złoty",
+      "region": "EMEA",
+      "countries": [
+        "POL"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/PLN",
+      "quote_style": "USD/XXX",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable; BIS Triennial 2025 shows USD/PLN forwards with no NDF segment",
+      "central_bank": {
+        "name": "Narodowy Bank Polski",
+        "short_name": "NBP",
+        "url": "https://nbp.pl/en/"
+      }
+    },
+    {
+      "code": "HUF",
+      "name": "Hungarian forint",
+      "region": "EMEA",
+      "countries": [
+        "HUN"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/HUF",
+      "quote_style": "USD/XXX",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "central_bank": {
+        "name": "Magyar Nemzeti Bank",
+        "short_name": "MNB",
+        "url": "https://www.mnb.hu/web/en"
+      }
+    },
+    {
+      "code": "CZK",
+      "name": "Czech koruna",
+      "region": "EMEA",
+      "countries": [
+        "CZE"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/CZK",
+      "quote_style": "USD/XXX",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable (FX regime fully deregulated); https://www.cnb.cz/en/cnb-news/press-releases/Accounts-of-Czech-citizens-abroad-without-CNB-permission-in-future",
+      "central_bank": {
+        "name": "Czech National Bank",
+        "short_name": "CNB",
+        "url": "https://www.cnb.cz/en/"
+      }
+    },
+    {
+      "code": "ILS",
+      "name": "Israeli new shekel",
+      "region": "EMEA",
+      "countries": [
+        "ISR"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/ILS",
+      "quote_style": "USD/XXX",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "central_bank": {
+        "name": "Bank of Israel",
+        "short_name": "BoI",
+        "url": "https://www.boi.org.il/en/"
+      }
+    },
+    {
+      "code": "CNY",
+      "name": "Chinese yuan (renminbi)",
+      "region": "ASIA",
+      "countries": [
+        "CHN"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/CNY",
+      "quote_style": "USD/XXX",
+      "ndf": false,
+      "ndf_note": "Onshore CNY is restricted; offshore CNH is deliverable. USD/CNY NDFs are only about 15% of CNY forwards (BIS 2025), so it gets this note instead of an NDF tag.",
+      "ndf_source": "Verified 2026-12-23: mixed: offshore CNH is deliverable; USD/CNY NDFs are about 15% of CNY forwards (BIS Triennial 2025); https://bis.org/publ/qtrpdf/r_qt1612h.htm",
+      "central_bank": {
+        "name": "People's Bank of China",
+        "short_name": "PBoC",
+        "url": "https://www.pbc.gov.cn/en/3688006/index.html"
+      }
+    },
+    {
+      "code": "INR",
+      "name": "Indian rupee",
+      "region": "ASIA",
+      "countries": [
+        "IND"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/INR",
+      "quote_style": "USD/XXX",
+      "ndf": true,
+      "ndf_source": "Verified 2026-12-23: NDF; BIS Quarterly Review, Dec 2025 https://www.bis.org/publ/qtrpdf/r_qt2512b.htm (78% NDF, BIS Triennial 2025)",
+      "central_bank": {
+        "name": "Reserve Bank of India",
+        "short_name": "RBI",
+        "url": "https://www.rbi.org.in"
+      }
+    },
+    {
+      "code": "IDR",
+      "name": "Indonesian rupiah",
+      "region": "ASIA",
+      "countries": [
+        "IDN"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/IDR",
+      "quote_style": "USD/XXX",
+      "ndf": true,
+      "ndf_source": "Verified 2026-12-23: NDF offshore (banks barred from offshore NDFs; onshore DNDF); Bank Indonesia https://www.bi.go.id/id/fungsi-utama/moneter/pasar-keuangan/Documents/FAQ-Pengecualian-Larangan-NDF-1.pdf",
+      "central_bank": {
+        "name": "Bank Indonesia",
+        "short_name": "BI",
+        "url": "https://www.bi.go.id/en/"
+      }
+    },
+    {
+      "code": "KRW",
+      "name": "South Korean won",
+      "region": "ASIA",
+      "countries": [
+        "KOR"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/KRW",
+      "quote_style": "USD/XXX",
+      "ndf": true,
+      "ndf_source": "Verified 2026-12-23: NDF; BIS Quarterly Review, Dec 2025 https://www.bis.org/publ/qtrpdf/r_qt2512b.htm (79% NDF, BIS Triennial 2025); watch: offshore won settlement network due Jan 2027",
+      "central_bank": {
+        "name": "Bank of Korea",
+        "short_name": "BoK",
+        "url": "https://www.bok.or.kr/eng/"
+      }
+    },
+    {
+      "code": "TWD",
+      "name": "New Taiwan dollar",
+      "region": "ASIA",
+      "countries": [
+        "TWN"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/TWD",
+      "quote_style": "USD/XXX",
+      "ndf": true,
+      "ndf_source": "Verified 2026-12-23: NDF; BIS Triennial 2025 (88% of USD/TWD forwards are NDFs), BIS Quarterly Review https://www.bis.org/publ/qtrpdf/r_qt1612h.htm",
+      "central_bank": {
+        "name": "Central Bank of the Republic of China (Taiwan)",
+        "short_name": "CBC",
+        "url": "https://www.cbc.gov.tw/en/mp-2.html"
+      }
+    },
+    {
+      "code": "PHP",
+      "name": "Philippine peso",
+      "region": "ASIA",
+      "countries": [
+        "PHL"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/PHP",
+      "quote_style": "USD/XXX",
+      "ndf": true,
+      "ndf_source": "Verified 2026-12-23: NDF; Bangko Sentral ng Pilipinas Circular 1212 https://www.bsp.gov.ph/Regulations/Issuances/2025/1212.pdf",
+      "central_bank": {
+        "name": "Bangko Sentral ng Pilipinas",
+        "short_name": "BSP",
+        "url": "https://www.bsp.gov.ph"
+      }
+    },
+    {
+      "code": "THB",
+      "name": "Thai baht",
+      "region": "ASIA",
+      "countries": [
+        "THA"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/THB",
+      "quote_style": "USD/XXX",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable via non-resident baht accounts (capped); onshore NDFs with non-residents not allowed; https://www.bot.or.th/en/our-roles/financial-markets/foreign-exchange-regulations/measures-prevent-thb-speculation.html",
+      "central_bank": {
+        "name": "Bank of Thailand",
+        "short_name": "BoT",
+        "url": "https://www.bot.or.th/en/home.html"
+      }
+    },
+    {
+      "code": "MYR",
+      "name": "Malaysian ringgit",
+      "region": "ASIA",
+      "countries": [
+        "MYS"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/MYR",
+      "quote_style": "USD/XXX",
+      "ndf": true,
+      "ndf_source": "Verified 2026-12-23: NDF offshore (not recognised by Bank Negara); https://www.bis.org/review/r170117d.htm",
+      "central_bank": {
+        "name": "Bank Negara Malaysia",
+        "short_name": "BNM",
+        "url": "https://www.bnm.gov.my"
+      }
+    },
+    {
+      "code": "SGD",
+      "name": "Singapore dollar",
+      "region": "ASIA",
+      "countries": [
+        "SGP"
+      ],
+      "countries_source": "https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html",
+      "pair": "USD/SGD",
+      "quote_style": "USD/XXX",
+      "ndf": false,
+      "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "central_bank": {
+        "name": "Monetary Authority of Singapore",
+        "short_name": "MAS",
+        "url": "https://www.mas.gov.sg"
+      }
     }
   ]
 }

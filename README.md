@@ -2,11 +2,12 @@
 
 An interactive 3D globe showing how exchange rates and interest rates connect across the G10 and 20 major emerging markets. [SPEC.md](SPEC.md) is the source of truth for what the app does.
 
-**Status: Phases 1–2 are done.**
+**Status: Phases 1–3 are done.**
 - **Phase 1 (data pipeline):** `npm run fetch-data` writes one validated file, `data/snapshot.json`.
 - **Phase 2 (globe):** `npm run dev` shows the particle globe with all eight overlays, the legend, hover tooltips and the flat-map toggle.
+- **Phase 3 (country panel):** click a country, or find it with ⌘K search, to fly there and open its full panel.
 
-Still to come: the country panel (Phase 3), AI summaries (Phase 4) and $0 deployment (Phase 5).
+Still to come: AI summaries (Phase 4) and $0 deployment (Phase 5).
 
 ## Setup
 
@@ -69,7 +70,32 @@ Dates are in **UTC**, so in the US evening "today" is already tomorrow. During d
   - All were generated in OKLCH and checked for color-blind safety against the canvas (protan/deutan ΔE ≥ 8, normal-vision ΔE ≥ 15).
   - Mono is lightness-only.
 - **Performance:** about 4.7 ms per frame at 2048×1536, so 60 fps has plenty of headroom. Phones get a lighter dot density.
-- **Not yet built:** clicking a country (fly-to plus the country panel), search (⌘K) and the Overlays / Countries / Sources / About pages arrive in Phase 3 and later.
+- **Not yet built:** the Overlays / Countries / Sources / About pages.
+
+## The country panel (Phase 3)
+
+**Opening it:**
+- **Click a covered country.** The camera flies to it (on the globe or the flat map), every other country dims, and the panel opens in place of the settings panel.
+- **Or use search.** ⌘K / Ctrl+K searches every covered currency and country, including all 21 euro area members.
+- **To close it,** click empty space, the ocean or an uncovered country, or press Esc. A drag never counts as a click.
+
+**The panel follows SPEC.md §5, in order:**
+1. **Header:** country, currency, pair as quoted, and the NDF tag (CNY gets its own onshore/offshore note).
+2. **Spot:**
+   - the level and its date, plus 1D / 1M / YTD moves with +/− and an arrow;
+   - a 1-year sparkline with a hover crosshair, captioned with which way is stronger, e.g. "USD/BRL, rising line = BRL weaker".
+3. **Rates:** central bank, policy rate (with a stale tag and reason where needed), last decision with its size in bp, and next meeting.
+4. **Carry and forwards:** the rate differential vs USD, and 3M / 12M theoretical outright forwards with forward points, labelled "Theoretical, from policy rates" and with a one-line caveat.
+5. **Macro snapshot:** CPI vs target, inflation gap, real rate, GDP growth, current account and 10Y yield.
+6. **What's driving it:** a placeholder until Phase 4.
+7. **On deck:** next central bank meeting and next CPI release.
+8. **Data footer:** the source (linked) and as-of date for every number.
+
+**The CPI release calendar** is `data/static/cpi-calendar.json`, taken from official statistics-office calendars. 22 of 30 countries have dates. The rest (PLN, CLP, COP, CNY, INR, IDR, PHP, THB) say why: a 2027 calendar not published yet, a site that blocks automated reads, or a PDF-only calendar.
+
+**The NDF list** (SPEC.md §3) was verified on 2026-12-23 against BIS (Quarterly Review, Triennial Survey 2025), central bank and EMTA sources: no changes. Each currency's `ndf_source` in `data/static/currencies.json` records the evidence. Watch KRW, where an offshore won settlement network is due in Jan 2027.
+
+`lib/panel.ts` builds the panel as plain data. Tests check that all 30 currencies get a complete panel matching the snapshot.
 
 ## Data sources
 
@@ -101,13 +127,14 @@ The full test results behind these choices are in [docs/coverage-matrix.md](docs
 - **17 policy rates come only from the BIS** (JPY, NZD, MXN, CLP, COP, PEN, ZAR, TRY, HUF, CZK, ILS, CNY, INR, IDR, KRW, PHP, THB) and show as stale for about a week after each decision.
 - **CPI is 1–2 months behind** the national releases (BIS). For example, US CPI was at September on 2026-12-22 while the BLS had already published November.
 - **Some calendars are incomplete** in `meetings.json` (CNY, SGD, IDR, PHP, PEN, COP after January, INR after March). Those banks fall back to the daily staleness rule.
+- **The "What's driving it" summaries** arrive in Phase 4.
 - **Forward points use ×10,000 for every non-JPY pair,** as SPEC.md says. For high-number quotes (USD/IDR, USD/KRW, USD/CLP, USD/COP, USD/HUF) the markets quote points differently, so the point values there look large. The outright forwards are unaffected.
 
 ## Folders
 
 ```
 data/snapshot.json        every number, written by npm run fetch-data (committed)
-data/static/              hand-maintained: currencies, inflation targets, meetings, manual policy rates
+data/static/              hand-maintained: currencies, inflation targets, meetings, CPI calendar, manual policy rates
 scripts/fetch-data.ts     the pipeline
 scripts/check-data.ts     spot-check table
 scripts/sources.ts        which source serves which currency × field
@@ -116,6 +143,7 @@ scripts/lib/              env loading, polite HTTP with cache, coverage report
 lib/                      shared pure code: schemas, forwards, moves, staleness, dates,
                           overlays, color scales, themes, globe data (+ tests)
 components/Globe/         three.js scene, shaders, geometry loader, tooltip
+components/CountryPanel/  country panel and 1-year sparkline
 components/OverlayBar/    bottom legend strip (region chips + color scale)
 components/Settings/      right-hand settings panel
 components/Sidebar/       wordmark and freshness bars
@@ -129,4 +157,5 @@ app/                      Next.js page: validates the snapshot at build time, re
 
 - **After a Taiwan CBC meeting:** add the decision to `data/static/policy-rates-manual.json`, with the press release link, and update `checked`.
 - **When a central bank publishes its next calendar:** add the dates to `data/static/meetings.json`. Phase 4's `npm run summaries` will also check these.
+- **When a statistics office publishes its 2027 calendar:** add the CPI dates to `data/static/cpi-calendar.json`. The panel shows the next one on or after the snapshot date.
 - `npm test` validates every static file.
