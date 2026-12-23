@@ -1,0 +1,59 @@
+# Refreshes every number once each weekday and commits data/snapshot.json if anything changed.
+# The commit makes Vercel rebuild the site. Free: public repos don't pay for GitHub Actions.
+name: Daily data
+
+on:
+  schedule:
+    # 17:23 UTC, Monday to Friday, after the ECB publishes its rates (about 16:00 in Frankfurt).
+    # Not on the hour, because GitHub delays scheduled jobs when it is busy.
+    - cron: "23 17 * * 1-5"
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write # to commit the new snapshot
+
+concurrency:
+  group: daily-data
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Fetch the numbers
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          # Optional: official same-day USD/CLP (see .env.local.example)
+          BCCH_USER: ${{ secrets.BCCH_USER }}
+          BCCH_PASS: ${{ secrets.BCCH_PASS }}
+        run: |
+          if [ -z "$FRED_API_KEY" ]; then
+            echo "::error::FRED_API_KEY is missing. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          npm run fetch-data
+
+      # A bad snapshot never reaches the site: if a test fails, nothing is committed and GitHub sends an email.
+      - name: Check the result
+        run: npm test
+
+      - name: Commit if anything changed
+        run: |
+          # The run time always changes, so it doesn't count as a change by itself.
+          if [ -z "$(git diff -I'"generated_at_utc"' -- data/snapshot.json)" ]; then
+            echo "Nothing changed since the last refresh."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshot.json
+          git commit -m "Update numbers ($(date -u +%F))"
+          git pull --rebase origin main
+          git push origin HEAD:main

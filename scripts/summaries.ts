@@ -17,7 +17,6 @@
  * Optional settings (.env.local): MACROORBIT_SUMMARY_MODEL, MACROORBIT_SUMMARY_EFFORT,
  * MACROORBIT_SUMMARY_MAX_USAGE (stop at this share of the 5-hour limit; default 0.85).
  */
-import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
@@ -26,6 +25,7 @@ import { fmtDate } from "../lib/format";
 import { toGlobeData, type GCurrency } from "../lib/globe-data";
 import { CpiCalendarFile, CurrenciesFile, MeetingsFile, Snapshot, SummariesFile, SummaryDraft, SummaryItem, nextCpiRelease } from "../lib/schema";
 import { env, loadEnv } from "./lib/env";
+import { gitIn, hasGitHub, pullLatest, push } from "./lib/github";
 import { getText, HttpError } from "./lib/http";
 import { buildBrief } from "./summaries/brief";
 import { draftProblems, normalizeUrl } from "./summaries/checks";
@@ -52,6 +52,20 @@ const PARALLEL = 8;
 const TIMEOUT_MS = 8 * 60_000;
 const MAX_FIXES = 2;
 const today = process.env.MACROORBIT_TODAY ?? todayUtc();
+
+// ---------------------------------------------------------------------------
+// Latest numbers from GitHub, so the summaries match the live site
+// ---------------------------------------------------------------------------
+let onGitHub = false;
+try {
+  const r = pullLatest(ROOT);
+  onGitHub = r.connected;
+  if (r.connected) console.log("Up to date with GitHub: using the same numbers as the live site.");
+  if (r.replacedLocalSnapshot) console.log("  Your own unpublished data/snapshot.json was replaced (copy kept in .cache/snapshot-local.json).");
+} catch (e) {
+  console.error(`${e instanceof Error ? e.message : String(e)}\nNothing was written.`);
+  process.exit(1);
+}
 
 // ---------------------------------------------------------------------------
 // Inputs
@@ -200,7 +214,10 @@ if (!todo.length) {
   process.exit(0);
 }
 console.log(`Writing ${todo.length} ${todo.length === 1 ? "summary" : "summaries"} with your Claude Code login (${MODEL}, ${EFFORT} effort, ${PARALLEL} at a time). Numbers from ${fmtDate(snapshot.as_of_date)}.\n`);
-if (snapshot.as_of_date < today) console.log(`Note: the snapshot is from ${snapshot.as_of_date}. Run npm run fetch-data first for today's numbers.\n`);
+if (snapshot.as_of_date < today) {
+  const how = onGitHub ? "GitHub refreshes them each weekday at about 17:30 UTC" : "Run npm run fetch-data first for today's";
+  console.log(`Note: these numbers are from ${snapshot.as_of_date}. ${how}.\n`);
+}
 
 const outcomes: Outcome[] = [];
 let stop: string | null = null;
@@ -243,26 +260,26 @@ if (by("skipped").length) {
   console.log(`  Not run (${by("skipped").length}): ${codes(by("skipped"))}\n    Stopped because ${stop}. Run npm run summaries -- --resume${when}.`);
 }
 const updated = outcomes.filter((o) => o.meeting && !o.meetingNeedsLook);
-if (updated.length) console.log(`  Meeting dates updated in data/static/meetings.json:\n${updated.map((o) => `    ${o.code}: ${o.meeting}`).join("\n")}\n    The app shows new dates after the next npm run fetch-data.`);
+if (updated.length) console.log(`  Meeting dates updated in data/static/meetings.json:\n${updated.map((o) => `    ${o.code}: ${o.meeting}`).join("\n")}\n    The app shows new dates after the next data refresh.`);
 const look = outcomes.filter((o) => o.meetingNeedsLook);
 if (look.length) console.log(`  Meeting dates to check by hand:\n${look.map((o) => `    ${o.code}: ${o.meeting}`).join("\n")}`);
 
 // ---------------------------------------------------------------------------
-// Commit (only these two files), and push once GitHub is set up (Phase 5)
+// Commit (only these two files) and upload to GitHub
 // ---------------------------------------------------------------------------
 if (by("ok").length && !flags.has("--no-commit")) {
-  const git = (...a: string[]) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+  const git = gitIn(ROOT);
   const files = ["data/summaries.json", "data/static/meetings.json"];
   try {
     git("add", "--", ...files);
     git("commit", "-m", `Update AI summaries (${today}): ${codes(by("ok"))}`, "--", ...files);
     console.log(`\nSaved to git: ${git("log", "-1", "--format=%h %s")}`);
-    if (git("remote").split("\n").includes("origin")) {
-      git("push", "origin", "HEAD");
-      console.log("Pushed to GitHub.");
+    if (hasGitHub(ROOT)) {
+      push(ROOT);
+      console.log("Uploaded to GitHub. The site updates in a few minutes.");
     } else console.log("Not pushed: this project isn't on GitHub yet.");
   } catch (e) {
-    console.error(`\nThe summaries are saved in data/, but git reported a problem: ${(e as { stderr?: string }).stderr?.trim() || String(e)}`);
+    console.error(`\nThe summaries are saved in data/, but git reported a problem: ${(e as { stderr?: string }).stderr?.trim() || (e instanceof Error ? e.message : String(e))}`);
     process.exitCode = 1;
   }
 }
