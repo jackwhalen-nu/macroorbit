@@ -29,7 +29,9 @@ export default function SettingsPanel({
   settings: s,
   set,
   isPhone,
+  iconRight = 16,
 }: {
+  iconRight?: number;
   open: boolean;
   onOpenChange: (v: boolean) => void;
   settings: Settings;
@@ -42,7 +44,8 @@ export default function SettingsPanel({
         type="button"
         onClick={() => onOpenChange(true)}
         aria-label="Open settings"
-        className="absolute right-4 top-4 z-20 rounded-md border border-white/10 bg-[#0A0B0D]/70 p-2 text-[#c9ced6] backdrop-blur-md hover:border-white/25"
+        className="absolute top-4 z-20 rounded-md border border-white/10 bg-[#0A0B0D]/70 p-2 text-[#c9ced6] backdrop-blur-md hover:border-white/25"
+        style={{ right: iconRight }}
       >
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
           <path d="M2 4h7M12 4h2M2 12h2M7 12h7M9 2v4M4 10v4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />

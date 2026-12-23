@@ -85,6 +85,10 @@ export interface GlobeSceneProps {
   viewShiftPx: number;
   /** Longitude (deg) to turn toward, e.g. when a region is highlighted; null = no focus. */
   focusLon: number | null;
+  /** Opened country: its currency index, and where to fly the camera. */
+  selectedGroup: number;
+  flyTo: { lat: number; lon: number } | null;
+  onSelect: (sel: { group: number; shape: number } | null) => void;
 }
 
 export default function GlobeScene(props: GlobeSceneProps) {
@@ -94,7 +98,10 @@ export default function GlobeScene(props: GlobeSceneProps) {
       dpr={[1, 2]}
       // preserveDrawingBuffer only in development, so screenshots of the dev server capture the globe.
       gl={{ antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: process.env.NODE_ENV === "development" }}
-      onPointerMissed={() => props.onHover(null)}
+      onPointerMissed={(e) => {
+        props.onHover(null);
+        if (e.type === "click") props.onSelect(null);
+      }}
       style={{ position: "absolute", inset: 0 }}
     >
       <color attach="background" args={["#0A0B0D"]} />
@@ -178,6 +185,7 @@ function Scene(p: GlobeSceneProps) {
           uHideUncovered: { value: 0 },
           uShimmer: { value: 1 },
           uGridStep: { value: 1 },
+          uSelectedGroup: { value: -1 },
         },
       }),
     [],
@@ -368,7 +376,8 @@ function Scene(p: GlobeSceneProps) {
 
   // Camera distance per form: the globe at CAMERA_Z; the flat map backs off until the whole map
   // fits the width left of an open panel. Switching form glides the camera there.
-  const camTarget = useRef(CAMERA_Z);
+  const camPos = useRef(new THREE.Vector3(0, 0, CAMERA_Z));
+  const camLook = useRef(new THREE.Vector3());
   const camGliding = useRef(false);
   useEffect(() => {
     const cam = camera as THREE.PerspectiveCamera;
@@ -378,9 +387,39 @@ function Scene(p: GlobeSceneProps) {
     // Globe: keep the whole sphere (plus halo) inside the narrower side, e.g. a phone in portrait.
     const availAspect = (size.width - p.viewShiftPx * 2) / size.height;
     const globeZ = Math.max(CAMERA_Z, 1.3 / (Math.tan((cam.fov * DEG) / 2) * Math.min(1, availAspect)));
-    camTarget.current = s.form === "flat" ? Math.max(globeZ, fitZ) : globeZ;
+    const f = p.flyTo;
+    if (s.form === "flat") {
+      const z = Math.max(globeZ, fitZ);
+      if (f) {
+        camLook.current.set(f.lon * DEG * FLAT_K, f.lat * DEG * FLAT_K, 0);
+        camPos.current.set(camLook.current.x, camLook.current.y, z * 0.45);
+      } else {
+        camLook.current.set(0, 0, 0);
+        camPos.current.set(0, 0, z);
+      }
+    } else {
+      camLook.current.set(0, 0, 0);
+      if (f) {
+        // Fly to the country: longitude comes from spinning the globe (below), latitude from
+        // tilting the camera up/down to it, and a closer distance.
+        const lat = THREE.MathUtils.clamp(f.lat, -55, 62) * DEG;
+        const d = globeZ * 0.8;
+        camPos.current.set(0, Math.sin(lat) * d, Math.cos(lat) * d);
+      } else camPos.current.set(0, 0, globeZ);
+    }
     camGliding.current = true;
-  }, [s.form, size.width, size.height, p.viewShiftPx, camera]);
+  }, [s.form, size.width, size.height, p.viewShiftPx, p.flyTo, camera]);
+
+  // Spin the globe so the selected country's longitude faces the camera.
+  useEffect(() => {
+    if (!p.flyTo) return;
+    const st = state.current;
+    let target = -p.flyTo.lon * DEG;
+    while (target - st.spin > Math.PI) target -= 2 * Math.PI;
+    while (target - st.spin < -Math.PI) target += 2 * Math.PI;
+    st.focusSpin = target;
+    st.lastInteract = st.now;
+  }, [p.flyTo]);
 
   // Centre the globe in the space left of an open settings panel.
   useEffect(() => {
@@ -411,7 +450,8 @@ function Scene(p: GlobeSceneProps) {
     if (Math.abs(st.morph - target) < 0.001) st.morph = target;
 
     // Slow rotation; pauses on hover/drag, resumes after ~10 s idle.
-    const idle = now - st.lastInteract > 10 && !st.hovering && !st.dragging;
+    const idle = now - st.lastInteract > 10 && !st.hovering && !st.dragging && p.selectedGroup < 0;
+    u.uSelectedGroup.value = p.selectedGroup;
     if (st.focusSpin !== null) {
       st.spin = s.reducedMotion ? st.focusSpin : THREE.MathUtils.damp(st.spin, st.focusSpin, 3, dt);
       if (Math.abs(st.spin - st.focusSpin) < 0.002) st.focusSpin = null;
@@ -449,11 +489,11 @@ function Scene(p: GlobeSceneProps) {
       controls.current.enableRotate = s.form === "globe";
       controls.current.enablePan = s.form === "flat";
       if (camGliding.current) {
-        const k = s.reducedMotion ? 1 : 1 - Math.exp(-5 * dt);
-        camera.position.lerp(tmp.set(0, 0, camTarget.current), k);
-        controls.current.target.lerp(tmp.set(0, 0, 0), k);
+        const k = s.reducedMotion ? 1 : 1 - Math.exp(-4 * dt);
+        camera.position.lerp(camPos.current, k);
+        controls.current.target.lerp(camLook.current, k);
         controls.current.update();
-        if (camera.position.distanceTo(tmp.set(0, 0, camTarget.current)) < 0.002) camGliding.current = false;
+        if (camera.position.distanceTo(camPos.current) < 0.002 && controls.current.target.distanceTo(camLook.current) < 0.002) camGliding.current = false;
       }
     }
 
@@ -505,6 +545,27 @@ function Scene(p: GlobeSceneProps) {
     dotMat.uniforms.uHoverCountry.value = shape;
     p.onHover({ dot, shape, group, x: e.nativeEvent.offsetX, y: e.nativeEvent.offsetY });
   };
+  const click = (e: ThreeEvent<MouseEvent>) => {
+    if (e.delta > 4) return; // a drag, not a click
+    const st = state.current;
+    if (st.morph > 0.02 && st.morph < 0.98) return;
+    const pt = e.point;
+    let lat: number;
+    let lon: number;
+    if (st.morph < 0.5) {
+      const v = pt.clone().normalize();
+      lat = Math.asin(v.y) / DEG;
+      lon = (Math.atan2(v.x, v.z) - st.spin) / DEG;
+    } else {
+      lat = pt.y / FLAT_K / DEG;
+      lon = pt.x / FLAT_K / DEG;
+    }
+    lon = ((((lon + 180) % 360) + 360) % 360) - 180;
+    const dot = nearestDot(p.geo, lat, lon);
+    const shape = dot >= 0 ? p.geo.country[dot] : -1;
+    const group = shape >= 0 ? p.groupOfShape[shape] : -1;
+    p.onSelect(group >= 0 ? { group, shape } : null);
+  };
   const touch = () => (state.current.lastInteract = state.current.now);
   const leave = () => {
     state.current.hovering = false;
@@ -549,6 +610,7 @@ function Scene(p: GlobeSceneProps) {
       <mesh
         visible={s.form === "globe"}
         raycast={s.form === "globe" ? THREE.Mesh.prototype.raycast : () => null}
+        onClick={(e) => s.form === "globe" && click(e)}
         onPointerMove={(e) => {
           if (s.form !== "globe") return;
           state.current.hovering = true;
@@ -563,6 +625,7 @@ function Scene(p: GlobeSceneProps) {
       <mesh
         visible={s.form === "flat"}
         raycast={s.form === "flat" ? THREE.Mesh.prototype.raycast : () => null}
+        onClick={(e) => s.form === "flat" && click(e)}
         onPointerMove={(e) => {
           if (s.form !== "flat") return;
           state.current.hovering = true;

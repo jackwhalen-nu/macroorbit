@@ -1,10 +1,10 @@
 "use client";
 /**
  * Slim left sidebar (SPEC.md §10): logo, lowercase wordmark, tagline, and the two freshness bars.
- * Search (⌘K) and the Overlays / Countries / Sources / About pages arrive with Phases 3–5.
+ * Includes the ⌘K search. The Overlays / Countries / Sources / About pages arrive later.
  * On phones it collapses to a top bar.
  */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const DAY = 86_400_000;
 
@@ -38,7 +38,102 @@ export function Logo({ size = 18 }: { size?: number }) {
   );
 }
 
-export default function Sidebar({ generatedAt, asOfDate }: { generatedAt: string; asOfDate: string }) {
+export interface SearchItem {
+  key: string;
+  label: string;
+  sub: string;
+  group: number;
+  shape: number;
+  place: string;
+}
+
+/** ⌘K / Ctrl+K search: jump to any covered currency or country. */
+function Search({ items, onPick }: { items: SearchItem[]; onPick: (it: SearchItem) => void }) {
+  const [q, setQ] = useState("");
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const input = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        input.current?.focus();
+        setOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const query = q.trim().toLowerCase();
+  const results = query
+    ? items.filter((it) => it.label.toLowerCase().includes(query) || it.sub.toLowerCase().includes(query)).sort((a, b) => Number(!a.label.toLowerCase().startsWith(query)) - Number(!b.label.toLowerCase().startsWith(query))).slice(0, 8)
+    : [];
+  const pick = (it: SearchItem) => {
+    onPick(it);
+    setQ("");
+    setOpen(false);
+    input.current?.blur();
+  };
+
+  return (
+    <div className="relative mt-5">
+      <input
+        ref={input}
+        value={q}
+        onChange={(e) => {
+          setQ(e.target.value);
+          setActive(0);
+          setOpen(true);
+        }}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setTimeout(() => setOpen(false), 120)}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            setActive((a) => Math.min(a + 1, results.length - 1));
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            setActive((a) => Math.max(a - 1, 0));
+          } else if (e.key === "Enter" && results[active]) pick(results[active]);
+          else if (e.key === "Escape") {
+            setQ("");
+            input.current?.blur();
+          }
+        }}
+        placeholder="Search"
+        aria-label="Search currency or country"
+        className="w-full rounded-md border border-white/10 bg-white/[0.03] py-1.5 pl-2.5 pr-9 text-[12px] text-[#e6e9ee] placeholder:text-[#8A9099]/70 focus:border-white/25 focus:outline-none"
+      />
+      <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-white/10 px-1 font-sans text-[10px] text-[#8A9099]">⌘K</kbd>
+      {open && results.length > 0 && (
+        <ul role="listbox" className="absolute left-0 right-0 top-full z-40 mt-1 overflow-hidden rounded-md border border-white/10 bg-[#0A0B0D]/95 py-1 backdrop-blur-md">
+          {results.map((it, i) => (
+            <li
+              key={it.key}
+              role="option"
+              aria-selected={i === active}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                pick(it);
+              }}
+              onMouseEnter={() => setActive(i)}
+              className={`cursor-pointer px-2.5 py-1.5 text-[12px] ${i === active ? "bg-white/10 text-white" : "text-[#c9ced6]"}`}
+            >
+              {it.label} <span className="text-[10.5px] text-[#8A9099]">{it.sub}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {open && query && results.length === 0 && (
+        <div className="absolute left-0 right-0 top-full z-40 mt-1 rounded-md border border-white/10 bg-[#0A0B0D]/95 px-2.5 py-2 text-[11px] text-[#8A9099]">No covered currency or country matches.</div>
+      )}
+    </div>
+  );
+}
+
+export default function Sidebar({ generatedAt, asOfDate, searchItems, onPick }: { generatedAt: string; asOfDate: string; searchItems: SearchItem[]; onPick: (it: SearchItem) => void }) {
   return (
     <>
       {/* Desktop */}
@@ -49,6 +144,7 @@ export default function Sidebar({ generatedAt, asOfDate }: { generatedAt: string
             <span className="text-[15px] lowercase tracking-wide text-[#e6e9ee]">macroorbit</span>
           </div>
           <div className="mt-1 pl-[26px] text-[11px] text-[#8A9099]">FX × rates, mapped</div>
+          <Search items={searchItems} onPick={onPick} />
         </div>
         <div className="pointer-events-auto mb-28 space-y-3">
           <Freshness label="Numbers updated" iso={generatedAt} emptyNote="" />

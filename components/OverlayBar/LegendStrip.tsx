@@ -34,7 +34,8 @@ export default function LegendStrip(p: {
   asOf: string | null;
   region: RegionId | null;
   onRegion: (r: RegionId | null) => void;
-  settingsOpen: boolean;
+  /** Space to leave on the right for an open side panel (px, desktop). */
+  rightInset: number;
 }) {
   const digits = p.def.id === "policy_rate" ? 2 : 1;
   const regionSummary = (r: RegionId) => {
@@ -52,7 +53,7 @@ export default function LegendStrip(p: {
   };
 
   return (
-    <div className={`pointer-events-none absolute bottom-0 left-0 z-10 flex flex-wrap items-end gap-x-6 gap-y-3 px-4 pb-4 md:left-56 ${p.settingsOpen ? "md:right-[300px]" : "md:right-14"} right-0`}>
+    <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 flex flex-wrap items-end gap-x-6 gap-y-3 px-4 pb-4 md:left-56 md:right-[var(--legend-right)]" style={{ "--legend-right": `${p.rightInset}px` } as React.CSSProperties}>
       {/* Region chips */}
       <div className="pointer-events-auto">
         <div className="mb-1.5 text-[10px] uppercase tracking-[0.14em] text-[#8A9099]/80">By region</div>

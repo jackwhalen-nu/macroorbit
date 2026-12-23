@@ -53,6 +53,7 @@ export const dotVertex = /* glsl */ `
   uniform float uHideUncovered;
   uniform float uShimmer;
   uniform float uGridStep;   // 1 = every grid dot; 2/3 = every 2nd/3rd row and column (zoomed out)
+  uniform float uSelectedGroup; // currency index of the opened country panel, -1 = none
 
   varying vec3 vColor;
   varying float vAlpha;
@@ -81,6 +82,10 @@ export const dotVertex = /* glsl */ `
 
     // Region highlight dims covered countries outside the region.
     if (uRegion > 0.5 && covered > 0.5 && abs(aRegion - uRegion) > 0.5) alpha *= 0.22;
+    // An open country panel dims every other country (SPEC.md §10).
+    bool selected = uSelectedGroup > -0.5 && abs(aGroup - uSelectedGroup) < 0.5;
+    if (uSelectedGroup > -0.5 && !selected) alpha *= covered > 0.5 ? 0.2 : 0.55;
+    if (selected) { size *= 1.15; }
     if (hovered) { size *= 1.35; alpha = min(1.0, alpha * 1.6 + 0.25); }
 
     // Point density: thin out grid dots (small-country clusters always stay).

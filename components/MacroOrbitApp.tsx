@@ -13,8 +13,10 @@ import { type GlobeGeometry, loadGlobeGeometry } from "./Globe/geometry";
 import Tooltip from "./Globe/Tooltip";
 import LegendStrip, { REGIONS, type RegionId } from "./OverlayBar/LegendStrip";
 import SettingsPanel, { type Settings } from "./Settings/SettingsPanel";
-import Sidebar from "./Sidebar/Sidebar";
+import Sidebar, { type SearchItem } from "./Sidebar/Sidebar";
+import CountryPanel from "./CountryPanel/CountryPanel";
 import { formatValue } from "@/lib/overlays";
+import { buildPanel, type CpiRelease } from "@/lib/panel";
 
 function useMedia(query: string) {
   return useSyncExternalStore(
@@ -41,7 +43,11 @@ function webglAvailable() {
 /** Where the globe turns when a region chip is clicked (longitude facing the viewer). */
 const REGION_FOCUS_LON: Record<RegionId, number> = { G10: -25, LATAM: -65, EMEA: 22, ASIA: 112 };
 
-export default function MacroOrbitApp({ data }: { data: GlobeData }) {
+type Selection = { group: number; shape: number; place?: string };
+const PANEL_W = 316;
+const SETTINGS_W = 284;
+
+export default function MacroOrbitApp({ data, cpiCalendar = {} }: { data: GlobeData; cpiCalendar?: Record<string, CpiRelease> }) {
   const reducedMotion = useMedia("(prefers-reduced-motion: reduce)");
   const isPhone = useMedia(PHONE);
   // This component only runs in the browser (loaded with ssr: false), so these checks can run once at startup.
@@ -71,6 +77,20 @@ export default function MacroOrbitApp({ data }: { data: GlobeData }) {
   }));
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => setSettings((s) => ({ ...s, [k]: v }));
   const labelEls = useRef(new Map<string, HTMLDivElement>());
+  const [selected, setSelected] = useState<Selection | null>(null);
+  const select = (sel: Selection | null) => {
+    setSelected(sel);
+    if (sel) setSettingsOpen(false); // the country panel opens in place of the settings panel
+  };
+
+  // Esc closes the country panel.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !(e.target instanceof HTMLInputElement)) setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   useEffect(() => {
     if (!webglOk) return;
@@ -117,6 +137,46 @@ export default function MacroOrbitApp({ data }: { data: GlobeData }) {
     for (const [gi, si] of best) anchors.set(currencies[gi].code, geo.countries[si].anchor);
     return { groupOfShape: g, anchors };
   }, [geo, currencies]);
+
+  // Search (⌘K): every covered currency and country. A currency jumps to its main country (the
+  // euro to the euro area, anchored on Germany); a country opens its currency's panel.
+  const searchItems: SearchItem[] = useMemo(() => {
+    if (!geo) return [];
+    const primaryShape = (iso: string) => {
+      let best = -1;
+      geo.countries.forEach((m, i) => {
+        if (m.iso3 === iso && (best < 0 || m.dots > geo.countries[best].dots)) best = i;
+      });
+      return best;
+    };
+    const items: SearchItem[] = [];
+    currencies.forEach((c, gi) => {
+      const iso = c.code === "EUR" ? "DEU" : c.countries[0];
+      const shape = primaryShape(iso);
+      if (shape >= 0) items.push({ key: c.code, label: c.code, sub: c.name, group: gi, shape, place: c.code === "EUR" ? "Euro area" : geo.countries[shape].name });
+      if (c.countries.length > 1)
+        for (const iso3 of c.countries) {
+          const sh = primaryShape(iso3);
+          if (sh >= 0) items.push({ key: `${c.code}-${iso3}`, label: geo.countries[sh].name, sub: `${c.code} · ${c.name}`, group: gi, shape: sh, place: geo.countries[sh].name });
+        }
+      else if (shape >= 0) items.push({ key: `${c.code}-${iso}`, label: geo.countries[shape].name, sub: `${c.code} · ${c.name}`, group: gi, shape, place: geo.countries[shape].name });
+    });
+    return items;
+  }, [geo, currencies]);
+
+  const flyTo = useMemo(() => {
+    if (!selected || !geo) return null;
+    const [lat, lon] = geo.countries[selected.shape].anchor;
+    return { lat, lon };
+  }, [selected, geo]);
+
+  const panelModel = useMemo(() => {
+    if (!selected || !geo) return null;
+    const c = currencies[selected.group];
+    return buildPanel(c, { place: selected.place ?? geo.countries[selected.shape].name, today: data.asOfDate, cpiRelease: cpiCalendar[c.code] ?? null });
+  }, [selected, geo, currencies, data.asOfDate, cpiCalendar]);
+
+  const rightPanelW = isPhone ? 0 : selected ? PANEL_W : settingsOpen ? SETTINGS_W : 0;
 
   const regionOfGroup = useMemo(() => currencies.map((c) => REGIONS.findIndex((r) => r.id === c.region) + 1), [currencies]);
 
@@ -174,8 +234,11 @@ export default function MacroOrbitApp({ data }: { data: GlobeData }) {
             labels={labels}
             labelEls={labelEls}
             onHover={setHover}
-            viewShiftPx={settingsOpen && !isPhone ? 150 : 0}
+            viewShiftPx={rightPanelW ? Math.round(rightPanelW / 2) : 0}
             focusLon={settings.region ? REGION_FOCUS_LON[settings.region] : null}
+            selectedGroup={selected?.group ?? -1}
+            flyTo={flyTo}
+            onSelect={(sel) => select(sel)}
           />
         )}
         {/* Labels (positioned every frame by the scene) */}
@@ -202,7 +265,7 @@ export default function MacroOrbitApp({ data }: { data: GlobeData }) {
                   className="absolute left-0 top-0 whitespace-nowrap rounded-sm px-1 font-mono text-[10px] text-white/85 [text-shadow:0_0_4px_#0A0B0D,0_0_2px_#0A0B0D]"
                   style={{ opacity: 0 }}
                 >
-                  <span className={settings.region && currencies[i].region !== settings.region ? "opacity-30" : undefined}>{text}</span>
+                  <span className={(settings.region && currencies[i].region !== settings.region) || (selected && selected.group !== i) ? "opacity-30" : undefined}>{text}</span>
                 </div>
               );
             })}
@@ -218,9 +281,21 @@ export default function MacroOrbitApp({ data }: { data: GlobeData }) {
         )}
       </div>
 
-      <Sidebar generatedAt={data.generatedAt} asOfDate={data.asOfDate} />
+      <Sidebar generatedAt={data.generatedAt} asOfDate={data.asOfDate} searchItems={searchItems} onPick={(it) => select({ group: it.group, shape: it.shape, place: it.place })} />
 
-      <SettingsPanel open={settingsOpen} onOpenChange={setSettingsOpen} settings={settings} set={set} isPhone={isPhone} />
+      <SettingsPanel
+        open={settingsOpen && !selected}
+        onOpenChange={(v) => {
+          if (v) setSelected(null);
+          setSettingsOpen(v);
+        }}
+        settings={settings}
+        set={set}
+        isPhone={isPhone}
+        iconRight={selected && !isPhone ? PANEL_W + 24 : 16}
+      />
+
+      {panelModel && <CountryPanel model={panelModel} onClose={() => setSelected(null)} isPhone={isPhone} />}
 
       <LegendStrip
         def={def}
@@ -232,7 +307,7 @@ export default function MacroOrbitApp({ data }: { data: GlobeData }) {
         asOf={latestAsOf}
         region={settings.region}
         onRegion={(r: RegionId | null) => set("region", r)}
-        settingsOpen={settingsOpen && !isPhone}
+        rightInset={rightPanelW ? rightPanelW + 16 : 56}
       />
 
       {hovered && (
