@@ -34,6 +34,9 @@ export const CurrencyStatic = z
     ndf: z.boolean(),
     ndf_note: z.string().optional(),
     ndf_source: z.string().min(1),
+    /** Unit the market quotes forward points in (0.0001, 0.01, 1 …); null for USD. */
+    pip: z.number().positive().nullable(),
+    pip_note: z.string().optional(),
     central_bank: z.object({
       name: z.string().min(1),
       short_name: z.string().min(1),
@@ -46,6 +49,8 @@ export const CurrencyStatic = z
     if (c.pair !== expected) {
       ctx.addIssue({ code: "custom", message: `${c.code}: pair ${c.pair} does not match quote_style ${c.quote_style}` });
     }
+    const pipOk = c.quote_style === "base" ? c.pip === null : c.pip !== null && [1, 0.1, 0.01, 0.001, 0.0001].includes(c.pip);
+    if (!pipOk) ctx.addIssue({ code: "custom", message: `${c.code}: pip must be null for USD, else one of 1, 0.1, 0.01, 0.001, 0.0001` });
   });
 
 export const CurrenciesFile = z
@@ -268,6 +273,8 @@ export const Forwards = z
   .object({
     basis: z.literal("theoretical"),
     day_count: z.literal("ACT/360"),
+    /** Unit the points are quoted in (market convention for the pair). */
+    pip: z.number().positive().nullable(),
     as_of: IsoDate.nullable(),
     source: z.string(),
     stale: z.boolean(),

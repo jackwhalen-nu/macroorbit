@@ -8,7 +8,10 @@
  * Day count: ACT/360 money-market convention for EVERY currency in v1. (Some markets, e.g. GBP,
  * AUD, NZD and several EMs, use ACT/365; switching would move the numbers slightly.)
  *
- * Forward points = (F − S) × pip multiplier (10,000 for most pairs, 100 for JPY pairs).
+ * Forward points = (F − S) ÷ pip, where the pip is the unit the interbank market QUOTES forward
+ * points in for that pair (data/static/currencies.json "pip"): 0.0001 for most pairs, 0.01 for
+ * JPY, HUF and INR (paise), whole units for KRW, IDR, CLP and COP. So USD/IDR shows about +86
+ * points (rupiah), as a desk would quote it, not +860,000.
  *
  * These are "theoretical, from policy rates": real forwards trade off market rates and can differ
  * (cross-currency basis, onshore vs offshore for NDF currencies).
@@ -32,10 +35,13 @@ export function splitPair(pair: string): [base: string, quote: string] {
   return [m[1], m[2]];
 }
 
-export const pipMultiplier = (pair: string): number => (splitPair(pair).includes("JPY") ? 100 : 10_000);
+/** Points per unit of the quote currency, e.g. pip 0.0001 → 10,000. */
+export const pipMultiplier = (pip: number): number => Math.round(1 / pip);
 
-export const forwardPoints = (spot: number, forward: number, pair: string): number =>
-  (forward - spot) * pipMultiplier(pair);
+export function forwardPoints(spot: number, forward: number, pip: number): number {
+  if (!(pip > 0)) throw new Error("pip must be a positive number");
+  return (forward - spot) * pipMultiplier(pip);
+}
 
 /** Actual calendar days from asOf to the same date `months` later. */
 export const tenorDays = (asOf: string, months: number): number => daysBetween(asOf, addMonths(asOf, months));
@@ -55,6 +61,7 @@ export function forwardsForPair(
   spot: number,
   ratesPct: Record<string, number>,
   asOf: string,
+  pip: number,
 ): Record<Tenor, ForwardQuote> {
   const [base, quote] = splitPair(pair);
   const iBase = ratesPct[base];
@@ -64,7 +71,7 @@ export function forwardsForPair(
   for (const [tenor, months] of Object.entries(TENORS) as [Tenor, number][]) {
     const days = tenorDays(asOf, months);
     const outright = theoreticalForward(spot, iBase, iQuote, yearFraction(days));
-    out[tenor] = { days, outright, points: forwardPoints(spot, outright, pair) };
+    out[tenor] = { days, outright, points: forwardPoints(spot, outright, pip) };
   }
   return out;
 }

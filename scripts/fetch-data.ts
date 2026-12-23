@@ -59,11 +59,26 @@ const currencies = CurrenciesFile.parse(readJson("data/static/currencies.json"))
 const targets = new Map(InflationTargetsFile.parse(readJson("data/static/inflation-targets.json")).targets.map((t) => [t.currency, t]));
 const meetings = new Map(MeetingsFile.parse(readJson("data/static/meetings.json")).meetings.map((m) => [m.currency, m]));
 
+/**
+ * Bring an older snapshot up to the current shape before it is used for fallbacks, so a schema change
+ * never silently switches fallbacks off. Add a step here whenever the snapshot shape changes.
+ */
+function migrate(raw: { currencies?: { code: string; forwards?: Record<string, unknown> }[] }) {
+  for (const c of raw.currencies ?? []) {
+    // 2026-12-23: forwards.pip added (market forward-point convention).
+    if (c.forwards && !("pip" in c.forwards)) c.forwards.pip = currencies.find((x) => x.code === c.code)?.pip ?? null;
+  }
+  return raw;
+}
+
 let previous: Snapshot | null = null;
 if (existsSync(SNAPSHOT_PATH)) {
-  const p = Snapshot.safeParse(JSON.parse(readFileSync(SNAPSHOT_PATH, "utf8")));
+  const p = Snapshot.safeParse(migrate(JSON.parse(readFileSync(SNAPSHOT_PATH, "utf8"))));
   previous = p.success ? p.data : null;
-  if (!p.success) console.log("Note: existing data/snapshot.json is not valid; it won't be used for fallbacks.");
+  if (!p.success) {
+    console.log("⚠ The existing data/snapshot.json doesn't validate, so it can't be used for fallbacks:");
+    for (const i of p.error.issues.slice(0, 5)) console.log(`   - ${i.path.join(".")}: ${i.message}`);
+  }
 }
 const prevOf = (code: string) => previous?.currencies.find((c) => c.code === code);
 
@@ -260,21 +275,21 @@ const entries: SnapshotCurrency[] = currencies.map((c) => {
 
   // Forwards from policy rates.
   let forwards: SnapshotCurrency["forwards"];
-  const fBase = { basis: "theoretical" as const, day_count: "ACT/360" as const, source: "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360" };
+  const fBase = { basis: "theoretical" as const, day_count: "ACT/360" as const, pip: c.pip, source: "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360" };
   if (!c.pair) forwards = { ...fBase, as_of: null, stale: false, missing_reason: "USD is the base currency", not_applicable: true, "3m": null, "12m": null };
   else if (policy.not_applicable) forwards = { ...fBase, as_of: null, stale: false, missing_reason: policy.missing_reason, not_applicable: true, "3m": null, "12m": null };
   else if (spot.value === null || policy.value === null || usPolicy.value === null)
     forwards = { ...fBase, as_of: null, stale: false, missing_reason: `input missing: ${[spot, policy, usPolicy].find((x) => x.value === null)!.missing_reason}`, "3m": null, "12m": null };
   else {
-    const fw = forwardsForPair(c.pair, spot.value, { USD: usPolicy.value, [c.code]: policy.value }, spot.as_of!);
+    const fw = forwardsForPair(c.pair, spot.value, { USD: usPolicy.value, [c.code]: policy.value }, spot.as_of!, c.pip!);
     const staleIn = [spot, policy, usPolicy].filter((x) => x.stale);
     forwards = {
       ...fBase,
       as_of: spot.as_of,
       stale: staleIn.length > 0,
       ...(staleIn.length ? { stale_reason: `uses a stale input: ${staleIn.map((x) => x.stale_reason).join("; ")}` } : {}),
-      "3m": { days: fw["3m"].days, outright: sig6(fw["3m"].outright), points: r2(fw["3m"].points) },
-      "12m": { days: fw["12m"].days, outright: sig6(fw["12m"].outright), points: r2(fw["12m"].points) },
+      "3m": { days: fw["3m"].days, outright: sig6(fw["3m"].outright), points: r3(fw["3m"].points) },
+      "12m": { days: fw["12m"].days, outright: sig6(fw["12m"].outright), points: r3(fw["12m"].points) },
     };
   }
 
@@ -322,6 +337,22 @@ if (!check.success) {
   console.error("\n✗ Snapshot failed validation, so data/snapshot.json was NOT changed (last good snapshot kept):");
   for (const i of check.error.issues.slice(0, 25)) console.error(`  - ${i.path.join(".")}: ${i.message}`);
   process.exit(1);
+}
+
+// Safety brake: a valid snapshot can still be much worse than the last one (e.g. a source outage
+// with fallbacks unavailable). Don't publish it unless --force.
+const MISSING_FIELDS = ["spot", "policy_rate", "cpi_yoy", "gdp_growth", "current_account_pct_gdp", "yield_10y"] as const;
+const countMissing = (s: Snapshot) =>
+  s.currencies.reduce((n, c) => n + MISSING_FIELDS.filter((f) => c[f].value === null && !c[f].not_applicable).length, 0);
+if (previous && !process.argv.includes("--force")) {
+  const before = countMissing(previous);
+  const after = countMissing(check.data);
+  if (after > before + 8) {
+    console.error(`\n✗ This run has ${after} missing values vs ${before} in the last good snapshot, so data/snapshot.json was NOT changed.`);
+    console.error("  Likely a source outage. Re-run later, or use --force to write it anyway.");
+    printCoverage(check.data, got);
+    process.exit(1);
+  }
 }
 
 // Keep [date, value] pairs on one line so the file stays readable in a diff.

@@ -40,6 +40,8 @@ export interface GCurrency {
   forwards: {
     asOf: string | null;
     source: string;
+    /** Unit the points are quoted in (market convention), e.g. 0.0001; null for USD. */
+    pip: number | null;
     stale?: string;
     missing?: string;
     na?: true;
@@ -121,6 +123,7 @@ export function toGlobeData(s: Snapshot): GlobeData {
       forwards: {
         asOf: c.forwards.as_of,
         source: c.forwards.source,
+        pip: c.forwards.pip,
         ...(c.forwards.stale && c.forwards.stale_reason ? { stale: c.forwards.stale_reason } : {}),
         ...(c.forwards.missing_reason ? { missing: c.forwards.missing_reason } : {}),
         ...(c.forwards.not_applicable ? { na: true as const } : {}),

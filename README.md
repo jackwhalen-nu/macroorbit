@@ -28,6 +28,7 @@ Optional: for official same-day USD/CLP, register a free account with the [Banco
 | --- | --- |
 | `npm run fetch-data` | Fetches everything, computes the derived numbers, validates with zod and writes `data/snapshot.json`. If validation fails, the last good snapshot is kept. Ends with a coverage report listing every stale and missing field. Takes about 1–5 minutes. |
 | `npm run fetch-data -- --fresh` | Same, but ignores the local response cache. |
+| `npm run fetch-data -- --force` | Writes the snapshot even if the safety brake trips (see below). |
 | `npm run check-data` | Prints a compact table (currency, spot, 1D %, policy rate, real rate, carry, 3M forward) to spot-check against a public source. |
 | `npm run check-data -- BRL` | Every field for one currency, with its source link and as-of date. |
 | `npm test` | Forward math, sign conventions, staleness rules, parsers, and schema checks on all data files. |
@@ -42,13 +43,14 @@ Dates are in **UTC**, so in the US evening "today" is already tomorrow. During d
 - **Every number has a value, an as-of date and a source,** or is `null` with a `missing_reason`. Nothing is made up or estimated.
 - **Sign convention:** a positive move means the currency strengthened against USD. For USD/XXX pairs a rising quote is a negative move. EUR, GBP, AUD and NZD are quoted XXX/USD.
 - **Real rate** = policy rate − latest CPI year-over-year. **Carry vs USD** = policy rate − US policy rate.
-- **Theoretical forwards** (3M, 12M): `F = S × (1 + i_quote·t) / (1 + i_base·t)`, using policy rates, `t = days/360` (ACT/360 for every currency in v1). Forward points = (F − S) × 10,000 (× 100 for JPY pairs). Real forwards trade off market rates and can differ (cross-currency basis, onshore vs offshore for NDF currencies).
+- **Theoretical forwards** (3M, 12M): `F = S × (1 + i_quote·t) / (1 + i_base·t)`, using policy rates, `t = days/360` (ACT/360 for every currency in v1). Forward points = (F − S) ÷ the pair's pip, the unit the market quotes points in: 0.0001 for most pairs; 0.001 for CZK, TWD and PHP; 0.01 for JPY, HUF, INR (paise) and THB; whole units for KRW, IDR, CLP and COP. So USD/IDR shows about +85 points (rupiah) rather than +850,000. The pips and their sources are in `data/static/currencies.json`. Real forwards trade off market rates and can differ (cross-currency basis, onshore vs offshore for NDF currencies).
 - **Staleness** (SPEC.md §6, with limits counted from each source's normal publishing delay):
   - Daily data stays valid for the source's normal delay + 5 business days.
   - Monthly data stays valid for its delay + 2 months.
   - Annual data stays valid until one release is missed.
   - Policy rates stay valid until the next scheduled decision. If a decision in `meetings.json` has passed but the source hasn't caught up, the rate is marked **stale**. If two have passed, it's dropped.
   - If a fetch fails, the last good value is kept and labelled stale until it passes its limit.
+- **Safety brake:** if a run would leave clearly more gaps than the last good snapshot (more than 8 extra missing values, e.g. during a source outage), `fetch-data` doesn't overwrite it and exits with an error. Older snapshots are upgraded to the current shape before being used for fallbacks, so a schema change can't switch fallbacks off.
 
 ## The globe (Phase 2)
 
@@ -128,7 +130,13 @@ The full test results behind these choices are in [docs/coverage-matrix.md](docs
 - **CPI is 1–2 months behind** the national releases (BIS). For example, US CPI was at September on 2026-12-22 while the BLS had already published November.
 - **Some calendars are incomplete** in `meetings.json` (CNY, SGD, IDR, PHP, PEN, COP after January, INR after March). Those banks fall back to the daily staleness rule.
 - **The "What's driving it" summaries** arrive in Phase 4.
-- **Forward points use ×10,000 for every non-JPY pair,** as SPEC.md says. For high-number quotes (USD/IDR, USD/KRW, USD/CLP, USD/COP, USD/HUF) the markets quote points differently, so the point values there look large. The outright forwards are unaffected.
+- **Some forward-point pips are less certain.**
+  - **Confirmed** against a trading venue's published spec: CZK, THB, JPY, HUF and TRY.
+  - **Market convention, not yet checked against a published source:** KRW, IDR, CLP, COP and INR.
+  - **Medium-low confidence:** TWD (0.001).
+  - **Unconfirmed:** PHP (0.001; dealers may also quote in centavos).
+
+  A desk can confirm these. Changing one is a one-line edit in `data/static/currencies.json`, then `npm run fetch-data`.
 
 ## Folders
 

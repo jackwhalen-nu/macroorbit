@@ -14,6 +14,7 @@
       "quote_style": "base",
       "ndf": false,
       "ndf_source": "SPEC.md §3 (USD is the base currency)",
+      "pip": null,
       "central_bank": {
         "name": "Board of Governors of the Federal Reserve System",
         "short_name": "Fed",
@@ -52,6 +53,8 @@
       "quote_style": "XXX/USD",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001 (standard for this pair).",
       "central_bank": {
         "name": "European Central Bank",
         "short_name": "ECB",
@@ -70,6 +73,8 @@
       "quote_style": "USD/XXX",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "pip": 0.01,
+      "pip_note": "Forward points quoted in 0.01 yen. Source: Currenex supported pairs spec (https://www.currenex.com/support/documentation/currenex/cx_supported_ccypairs_tenors.pdf).",
       "central_bank": {
         "name": "Bank of Japan",
         "short_name": "BoJ",
@@ -88,6 +93,8 @@
       "quote_style": "XXX/USD",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001 (standard for this pair).",
       "central_bank": {
         "name": "Bank of England",
         "short_name": "BoE",
@@ -106,6 +113,8 @@
       "quote_style": "USD/XXX",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001 (standard for this pair).",
       "central_bank": {
         "name": "Swiss National Bank",
         "short_name": "SNB",
@@ -124,6 +133,8 @@
       "quote_style": "USD/XXX",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001 (standard for this pair).",
       "central_bank": {
         "name": "Bank of Canada",
         "short_name": "BoC",
@@ -142,6 +153,8 @@
       "quote_style": "XXX/USD",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001 (standard for this pair).",
       "central_bank": {
         "name": "Reserve Bank of Australia",
         "short_name": "RBA",
@@ -160,6 +173,8 @@
       "quote_style": "XXX/USD",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001 (standard for this pair).",
       "central_bank": {
         "name": "Reserve Bank of New Zealand",
         "short_name": "RBNZ",
@@ -178,6 +193,8 @@
       "quote_style": "USD/XXX",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001 (standard for this pair).",
       "central_bank": {
         "name": "Sveriges Riksbank",
         "short_name": "Riksbank",
@@ -196,6 +213,8 @@
       "quote_style": "USD/XXX",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001 (standard for this pair).",
       "central_bank": {
         "name": "Norges Bank",
         "short_name": "Norges Bank",
@@ -214,6 +233,8 @@
       "quote_style": "USD/XXX",
       "ndf": true,
       "ndf_source": "Verified 2026-12-23: NDF offshore; BIS Quarterly Review, Dec 2025 https://www.bis.org/publ/qtrpdf/r_qt2512b.htm (80% of USD/BRL forwards are NDFs, BIS Triennial 2025)",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001 (standard for this pair).",
       "central_bank": {
         "name": "Banco Central do Brasil",
         "short_name": "BCB",
@@ -232,6 +253,8 @@
       "quote_style": "USD/XXX",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001. Source: Currenex supported pairs spec (https://www.currenex.com/support/documentation/currenex/cx_supported_ccypairs_tenors.pdf).",
       "central_bank": {
         "name": "Banco de México",
         "short_name": "Banxico",
@@ -250,6 +273,8 @@
       "quote_style": "USD/XXX",
       "ndf": true,
       "ndf_source": "Verified 2026-12-23: NDF; BIS Quarterly Review https://www.bis.org/publ/qtrpdf/r_qt1612h.htm",
+      "pip": 1,
+      "pip_note": "Forward points quoted in whole pesos (with decimals). General market convention; not yet checked against a published source.",
       "central_bank": {
         "name": "Central Bank of Chile",
         "short_name": "BCCh",
@@ -268,6 +293,8 @@
       "quote_style": "USD/XXX",
       "ndf": true,
       "ndf_source": "Verified 2026-12-23: NDF; BIS Quarterly Review, Dec 2025 https://www.bis.org/publ/qtrpdf/r_qt2512b.htm",
+      "pip": 1,
+      "pip_note": "Forward points quoted in whole pesos (with decimals). General market convention; not yet checked against a published source.",
       "central_bank": {
         "name": "Banco de la República (Central Bank of Colombia)",
         "short_name": "BanRep",
@@ -286,6 +313,8 @@
       "quote_style": "USD/XXX",
       "ndf": true,
       "ndf_source": "Verified 2026-12-23: NDF; EMTA NDF documentation https://www.emta.org/documentation/emta-standard-documentation/fx-and-currency-derivatives-documentation/",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001 (standard for this pair).",
       "central_bank": {
         "name": "Central Reserve Bank of Peru",
         "short_name": "BCRP",
@@ -304,6 +333,8 @@
       "quote_style": "USD/XXX",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001. Source: Currenex supported pairs spec (https://www.currenex.com/support/documentation/currenex/cx_supported_ccypairs_tenors.pdf).",
       "central_bank": {
         "name": "South African Reserve Bank",
         "short_name": "SARB",
@@ -322,6 +353,8 @@
       "quote_style": "USD/XXX",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable (large offshore lira swap market); https://www3.tcmb.gov.tr/yillikrapor/2017/en/m-2-3.php",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001. Source: Currenex supported pairs spec (https://www.currenex.com/support/documentation/currenex/cx_supported_ccypairs_tenors.pdf) (spot pip).",
       "central_bank": {
         "name": "Central Bank of the Republic of Türkiye",
         "short_name": "CBRT",
@@ -340,6 +373,8 @@
       "quote_style": "USD/XXX",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable; BIS Triennial 2025 shows USD/PLN forwards with no NDF segment",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001. Source: Currenex supported pairs spec (https://www.currenex.com/support/documentation/currenex/cx_supported_ccypairs_tenors.pdf).",
       "central_bank": {
         "name": "Narodowy Bank Polski",
         "short_name": "NBP",
@@ -358,6 +393,8 @@
       "quote_style": "USD/XXX",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "pip": 0.01,
+      "pip_note": "Forward points quoted in 0.01 forint. Source: Currenex supported pairs spec (https://www.currenex.com/support/documentation/currenex/cx_supported_ccypairs_tenors.pdf) (spot pip).",
       "central_bank": {
         "name": "Magyar Nemzeti Bank",
         "short_name": "MNB",
@@ -376,6 +413,8 @@
       "quote_style": "USD/XXX",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable (FX regime fully deregulated); https://www.cnb.cz/en/cnb-news/press-releases/Accounts-of-Czech-citizens-abroad-without-CNB-permission-in-future",
+      "pip": 0.001,
+      "pip_note": "Forward points quoted in 0.001 koruna. Source: Currenex supported pairs spec (https://www.currenex.com/support/documentation/currenex/cx_supported_ccypairs_tenors.pdf); cross-checked against EUR/CZK and EUR/USD points (checked 2026-12-23).",
       "central_bank": {
         "name": "Czech National Bank",
         "short_name": "CNB",
@@ -394,6 +433,8 @@
       "quote_style": "USD/XXX",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001. Source: Currenex supported pairs spec (https://www.currenex.com/support/documentation/currenex/cx_supported_ccypairs_tenors.pdf).",
       "central_bank": {
         "name": "Bank of Israel",
         "short_name": "BoI",
@@ -413,6 +454,8 @@
       "ndf": false,
       "ndf_note": "Onshore CNY is restricted; offshore CNH is deliverable. USD/CNY NDFs are only about 15% of CNY forwards (BIS 2025), so it gets this note instead of an NDF tag.",
       "ndf_source": "Verified 2026-12-23: mixed: offshore CNH is deliverable; USD/CNY NDFs are about 15% of CNY forwards (BIS Triennial 2025); https://bis.org/publ/qtrpdf/r_qt1612h.htm",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001. Source: Currenex supported pairs spec (https://www.currenex.com/support/documentation/currenex/cx_supported_ccypairs_tenors.pdf).",
       "central_bank": {
         "name": "People's Bank of China",
         "short_name": "PBoC",
@@ -431,6 +474,8 @@
       "quote_style": "USD/XXX",
       "ndf": true,
       "ndf_source": "Verified 2026-12-23: NDF; BIS Quarterly Review, Dec 2025 https://www.bis.org/publ/qtrpdf/r_qt2512b.htm (78% NDF, BIS Triennial 2025)",
+      "pip": 0.01,
+      "pip_note": "Forward premia quoted in paise (0.01 rupee). General market convention; not yet checked against a published source.",
       "central_bank": {
         "name": "Reserve Bank of India",
         "short_name": "RBI",
@@ -449,6 +494,8 @@
       "quote_style": "USD/XXX",
       "ndf": true,
       "ndf_source": "Verified 2026-12-23: NDF offshore (banks barred from offshore NDFs; onshore DNDF); Bank Indonesia https://www.bi.go.id/id/fungsi-utama/moneter/pasar-keuangan/Documents/FAQ-Pengecualian-Larangan-NDF-1.pdf",
+      "pip": 1,
+      "pip_note": "Forward points quoted in whole rupiah. General market convention; not yet checked against a published source.",
       "central_bank": {
         "name": "Bank Indonesia",
         "short_name": "BI",
@@ -467,6 +514,8 @@
       "quote_style": "USD/XXX",
       "ndf": true,
       "ndf_source": "Verified 2026-12-23: NDF; BIS Quarterly Review, Dec 2025 https://www.bis.org/publ/qtrpdf/r_qt2512b.htm (79% NDF, BIS Triennial 2025); watch: offshore won settlement network due Jan 2027",
+      "pip": 1,
+      "pip_note": "Forward points quoted in whole won (with decimals). General market convention; not yet checked against a published source.",
       "central_bank": {
         "name": "Bank of Korea",
         "short_name": "BoK",
@@ -485,6 +534,8 @@
       "quote_style": "USD/XXX",
       "ndf": true,
       "ndf_source": "Verified 2026-12-23: NDF; BIS Triennial 2025 (88% of USD/TWD forwards are NDFs), BIS Quarterly Review https://www.bis.org/publ/qtrpdf/r_qt1612h.htm",
+      "pip": 0.001,
+      "pip_note": "Forward points quoted in 0.001 TWD (medium-low confidence: some screens show TWD points directly in TWD to 3 decimals, which is the same unit). Checked 2026-12-23; confirm with a desk.",
       "central_bank": {
         "name": "Central Bank of the Republic of China (Taiwan)",
         "short_name": "CBC",
@@ -503,6 +554,8 @@
       "quote_style": "USD/XXX",
       "ndf": true,
       "ndf_source": "Verified 2026-12-23: NDF; Bangko Sentral ng Pilipinas Circular 1212 https://www.bsp.gov.ph/Regulations/Issuances/2025/1212.pdf",
+      "pip": 0.001,
+      "pip_note": "Forward points assumed in 0.001 peso (UNCONFIRMED: dealers also quote in centavos, 0.01). Checked 2026-12-23; confirm with a desk.",
       "central_bank": {
         "name": "Bangko Sentral ng Pilipinas",
         "short_name": "BSP",
@@ -521,6 +574,8 @@
       "quote_style": "USD/XXX",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable via non-resident baht accounts (capped); onshore NDFs with non-residents not allowed; https://www.bot.or.th/en/our-roles/financial-markets/foreign-exchange-regulations/measures-prevent-thb-speculation.html",
+      "pip": 0.01,
+      "pip_note": "Forward points quoted in satang (0.01 baht). Source: Currenex supported pairs spec (https://www.currenex.com/support/documentation/currenex/cx_supported_ccypairs_tenors.pdf); implied rate differential cross-checked (checked 2026-12-23).",
       "central_bank": {
         "name": "Bank of Thailand",
         "short_name": "BoT",
@@ -539,6 +594,8 @@
       "quote_style": "USD/XXX",
       "ndf": true,
       "ndf_source": "Verified 2026-12-23: NDF offshore (not recognised by Bank Negara); https://www.bis.org/review/r170117d.htm",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001 (standard for this pair).",
       "central_bank": {
         "name": "Bank Negara Malaysia",
         "short_name": "BNM",
@@ -557,6 +614,8 @@
       "quote_style": "USD/XXX",
       "ndf": false,
       "ndf_source": "Verified 2026-12-23: deliverable; settled in CLS https://cls-group.com/products/settlement/clssettlement/currencies",
+      "pip": 0.0001,
+      "pip_note": "Forward points quoted in pips of 0.0001. Source: Currenex supported pairs spec (https://www.currenex.com/support/documentation/currenex/cx_supported_ccypairs_tenors.pdf).",
       "central_bank": {
         "name": "Monetary Authority of Singapore",
         "short_name": "MAS",

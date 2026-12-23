@@ -116,19 +116,27 @@ export function buildPanel(c: GCurrency, opts: { place: string; today: string; c
   // 4. Carry and forwards
   const differential = cite(fieldRow("Rate differential vs USD", c.carry, signedPp(), { ...(c.carry.v !== null ? { sign: signOf(c.carry.v) } : {}) }));
   if (c.carry.na && p.na) differential.sub = "no policy rate to compare with the US";
+  // Derived rows: point back to the stale input instead of repeating its full reason.
+  const SEE_ABOVE = "uses a stale input (see the stale note above)";
+  if (differential.stale) differential.stale = SEE_ABOVE;
   const fw = c.forwards;
   const fwRow = (label: string, q: { days: number; outright: number; points: number } | null): PanelRow =>
     q
-      ? { label, value: fmtSpot(q.outright), sub: `${fmtSigned(q.points, Math.abs(q.points) >= 1000 ? 0 : 1)} pts · ${q.days} days`, asOf: fw.asOf, source: fw.source, ...(fw.stale ? { stale: fw.stale } : {}) }
+      ? { label, value: fmtSpot(q.outright), sub: `${fmtSigned(q.points, pointDigits(q.points))} pts · ${q.days} days`, asOf: fw.asOf, source: fw.source, ...(fw.stale ? { stale: SEE_ABOVE } : {}) }
       : { label, value: fw.na ? "n/a" : "No data", sub: fw.na && p.na ? "needs a policy rate" : (fw.missing ?? "no forward"), missing: true };
+  // Points in the pair's market convention (data/static/currencies.json "pip").
+  const pointDigits = (pts: number) => (fw.pip !== null && fw.pip >= 1 ? 2 : Math.abs(pts) >= 1000 ? 0 : 1);
   const forwards = [cite(fwRow("3-month outright", fw.m3)), fwRow("12-month outright", fw.m12)];
+  const quoteCcy = c.pair ? c.pair.split("/")[1] : null;
+  const pipNote = fw.pip !== null && quoteCcy ? ` Points are in the market's convention: 1 point = ${fw.pip} ${quoteCcy}.` : "";
   const carry = {
     differential,
     forwards,
     label: "Theoretical, from policy rates",
-    note: c.ndf
-      ? "Real forwards trade off market rates and can differ: cross-currency basis, and for NDF currencies offshore pricing can diverge from onshore."
-      : "Real forwards trade off market rates and can differ (for example, cross-currency basis).",
+    note:
+      (c.ndf
+        ? "Real forwards trade off market rates and can differ: cross-currency basis, and for NDF currencies offshore pricing can diverge from onshore."
+        : "Real forwards trade off market rates and can differ (for example, cross-currency basis).") + pipNote,
   };
 
   // 5. Macro snapshot
