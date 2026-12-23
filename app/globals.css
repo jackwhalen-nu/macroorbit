@@ -1,1 +1,25 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html,
+body {
+  margin: 0;
+  background: #0a0b0d;
+  color: #8a9099;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* Every number in JetBrains Mono (SPEC.md §10) uses tabular figures so columns line up. */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  height: 14px;
+}

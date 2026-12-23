@@ -45,3 +45,6 @@ next-env.d.ts
 
 # MacroOrbit: raw API responses cached during development
 /.cache/
+
+# Claude Code: local settings stay out of git (launch.json is shared)
+/.claude/settings.local.json

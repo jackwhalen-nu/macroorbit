@@ -1,0 +1,255 @@
+"use client";
+/**
+ * MacroOrbit's main screen: particle globe + sidebar + settings panel + legend strip + tooltip.
+ * All state lives here; the scene only receives colors and settings.
+ */
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import type { GlobeData } from "@/lib/globe-data";
+import { type MoveWindow, type OverlayId, hasValue, overlayDef, overlayValue } from "@/lib/overlays";
+import { buildScale, hexToRgb01 } from "@/lib/scales";
+import { NEUTRAL, THEMES, type ThemeId } from "@/lib/themes";
+import GlobeScene, { type ArcSpec, type HoverInfo, type LabelSpec } from "./Globe/GlobeScene";
+import { type GlobeGeometry, loadGlobeGeometry } from "./Globe/geometry";
+import Tooltip from "./Globe/Tooltip";
+import LegendStrip, { REGIONS, type RegionId } from "./OverlayBar/LegendStrip";
+import SettingsPanel, { type Settings } from "./Settings/SettingsPanel";
+import Sidebar from "./Sidebar/Sidebar";
+import { formatValue } from "@/lib/overlays";
+
+function useMedia(query: string) {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(query);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
+const PHONE = "(max-width: 767px)";
+
+function webglAvailable() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+/** Where the globe turns when a region chip is clicked (longitude facing the viewer). */
+const REGION_FOCUS_LON: Record<RegionId, number> = { G10: -25, LATAM: -65, EMEA: 22, ASIA: 112 };
+
+export default function MacroOrbitApp({ data }: { data: GlobeData }) {
+  const reducedMotion = useMedia("(prefers-reduced-motion: reduce)");
+  const isPhone = useMedia(PHONE);
+  // This component only runs in the browser (loaded with ssr: false), so these checks can run once at startup.
+  const [startedOnPhone] = useState(() => window.matchMedia(PHONE).matches);
+  const [webglOk] = useState(webglAvailable);
+  const [geo, setGeo] = useState<GlobeGeometry | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const error = webglOk ? loadError : "Your browser can't draw 3D graphics (WebGL is off or unsupported), so the globe can't be shown here.";
+  const [hover, setHover] = useState<HoverInfo | null>(null);
+  // Phones: lighter globe and a closed settings sheet by default (SPEC.md §10).
+  const [settingsOpen, setSettingsOpen] = useState(!startedOnPhone);
+  const [settings, setSettings] = useState<Settings>(() => ({
+    theme: "default",
+    overlay: "policy_rate",
+    moveWindow: "1d",
+    form: "globe",
+    labels: "codes",
+    region: null,
+    hideUncovered: false,
+    rotate: true,
+    speed: 0.35,
+    arcs: true,
+    borders: false,
+    atmosphere: true,
+    pointSize: startedOnPhone ? 2.6 : 3.2,
+    density: startedOnPhone ? 0.55 : 1,
+  }));
+  const set = <K extends keyof Settings>(k: K, v: Settings[K]) => setSettings((s) => ({ ...s, [k]: v }));
+  const labelEls = useRef(new Map<string, HTMLDivElement>());
+
+  useEffect(() => {
+    if (!webglOk) return;
+    loadGlobeGeometry()
+      .then(setGeo)
+      .catch(() => setLoadError("The globe's map data didn't load. Please refresh the page."));
+  }, [webglOk]);
+
+  const currencies = data.currencies;
+  const def = overlayDef(settings.overlay);
+  const theme = THEMES[settings.theme];
+
+  // Overlay values and the color scale.
+  const values = useMemo(() => currencies.map((c) => overlayValue(c, settings.overlay, settings.moveWindow)), [currencies, settings.overlay, settings.moveWindow]);
+  const scale = useMemo(() => {
+    const nums = values.map((v, i) => ({ code: currencies[i].code, v: v.v })).filter((x): x is { code: string; v: number } => x.v !== null);
+    return buildScale(def, nums, settings.theme);
+  }, [values, currencies, def, settings.theme]);
+
+  const { groupColor, groupStyle, colorHex } = useMemo(() => {
+    const colorHex = values.map((v) => (!hasValue(v) ? NEUTRAL.noData : def.kind === "categorical" ? scale.categoryColor(v.direction!) : scale.color(v.v!)));
+    return { colorHex, groupColor: colorHex.map(hexToRgb01), groupStyle: values.map((v) => (hasValue(v) ? 1 : 2)) };
+  }, [values, scale, def.kind]);
+
+  // Country shapes ↔ currencies.
+  const { groupOfShape, anchors } = useMemo(() => {
+    const g = new Int16Array(geo?.countries.length ?? 0).fill(-1);
+    const anchors = new Map<string, [number, number]>();
+    if (!geo) return { groupOfShape: g, anchors };
+    const byIso = new Map<string, number>();
+    currencies.forEach((c, i) => c.countries.forEach((iso) => byIso.set(iso, i)));
+    let best = new Map<number, number>();
+    geo.countries.forEach((m, si) => {
+      if (!m.iso3) return;
+      const gi = byIso.get(m.iso3);
+      if (gi === undefined) return;
+      g[si] = gi;
+      if (!best.has(gi) || m.dots > geo.countries[best.get(gi)!].dots) best.set(gi, si);
+    });
+    // The euro area's label and arc anchor sit on Germany.
+    const deu = geo.countries.findIndex((m) => m.iso3 === "DEU");
+    const eur = currencies.findIndex((c) => c.code === "EUR");
+    if (deu >= 0 && eur >= 0) best = new Map(best).set(eur, deu);
+    for (const [gi, si] of best) anchors.set(currencies[gi].code, geo.countries[si].anchor);
+    return { groupOfShape: g, anchors };
+  }, [geo, currencies]);
+
+  const regionOfGroup = useMemo(() => currencies.map((c) => REGIONS.findIndex((r) => r.id === c.region) + 1), [currencies]);
+
+  // Carry arcs: US → the five highest-carry currencies, brighter for bigger differentials.
+  const arcs: ArcSpec[] = useMemo(() => {
+    const us = anchors.get("USD");
+    if (!us) return [];
+    const top = currencies
+      .map((c) => ({ code: c.code, v: c.carry.v }))
+      .filter((x): x is { code: string; v: number } => x.v !== null && x.v > 0 && x.code !== "USD")
+      .sort((a, b) => b.v - a.v)
+      .slice(0, 5);
+    const max = top[0]?.v ?? 1;
+    return top.filter((t) => anchors.has(t.code)).map((t) => ({ from: us, to: anchors.get(t.code)!, strength: Math.min(1, t.v / max) }));
+  }, [currencies, anchors]);
+
+  const labels: LabelSpec[] = useMemo(() => [...anchors].map(([key, [lat, lon]]) => ({ key, lat, lon })), [anchors]);
+
+  const latestAsOf = useMemo(() => values.map((v) => v.asOf).filter((x): x is string => !!x).sort().at(-1) ?? null, [values]);
+
+  const sceneSettings = {
+    form: settings.form,
+    rotate: settings.rotate,
+    speed: settings.speed,
+    pointSize: settings.pointSize,
+    density: settings.density,
+    borders: settings.borders,
+    atmosphere: settings.atmosphere,
+    arcs: settings.arcs,
+    region: settings.region ? REGIONS.findIndex((r) => r.id === settings.region) + 1 : 0,
+    hideUncovered: settings.hideUncovered,
+    reducedMotion,
+  };
+
+  const hovered = hover && geo ? { info: hover, shape: geo.countries[hover.shape], currency: hover.group >= 0 ? currencies[hover.group] : null } : null;
+
+  return (
+    <div className="relative h-dvh w-full overflow-hidden bg-[#0A0B0D] font-sans text-[#8A9099]">
+      {/* Globe */}
+      <div className="absolute inset-0" onPointerLeave={() => setHover(null)}>
+        {geo && !error && (
+          <GlobeScene
+            geo={geo}
+            groupOfShape={groupOfShape}
+            regionOfGroup={regionOfGroup}
+            groupColor={groupColor}
+            groupStyle={groupStyle}
+            uncoveredColor={hexToRgb01(NEUTRAL.uncovered)}
+            oceanColor={hexToRgb01(NEUTRAL.ocean)}
+            accentColor={hexToRgb01(theme.div[6])}
+            atmosphereColor={hexToRgb01(theme.seq[3])}
+            borderColor={hexToRgb01("#8A9099")}
+            settings={sceneSettings}
+            arcs={arcs}
+            labels={labels}
+            labelEls={labelEls}
+            onHover={setHover}
+            viewShiftPx={settingsOpen && !isPhone ? 150 : 0}
+            focusLon={settings.region ? REGION_FOCUS_LON[settings.region] : null}
+          />
+        )}
+        {/* Labels (positioned every frame by the scene) */}
+        {settings.labels !== "off" && (
+          <div className="pointer-events-none absolute inset-0" aria-hidden>
+            {labels.map((l) => {
+              const i = currencies.findIndex((c) => c.code === l.key);
+              const v = values[i];
+              const text =
+                settings.labels === "codes"
+                  ? l.key
+                  : !hasValue(v)
+                    ? `${l.key} —`
+                    : def.kind === "categorical"
+                      ? `${l.key} ${v.direction}`
+                      : `${l.key} ${formatValue(v.v!, def, def.unit === "%" && !def.signed ? 2 : 1)}`;
+              return (
+                <div
+                  key={l.key}
+                  ref={(el) => {
+                    if (el) labelEls.current.set(l.key, el);
+                    else labelEls.current.delete(l.key);
+                  }}
+                  className="absolute left-0 top-0 whitespace-nowrap rounded-sm px-1 font-mono text-[10px] text-white/85 [text-shadow:0_0_4px_#0A0B0D,0_0_2px_#0A0B0D]"
+                  style={{ opacity: 0 }}
+                >
+                  <span className={settings.region && currencies[i].region !== settings.region ? "opacity-30" : undefined}>{text}</span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+        {!geo && !error && (
+          <div className="absolute inset-0 flex items-center justify-center text-[12px] tracking-wide text-[#8A9099]">Loading the globe…</div>
+        )}
+        {error && (
+          <div className="absolute inset-0 flex items-center justify-center p-8">
+            <p className="max-w-sm text-center text-[13px] leading-relaxed text-[#c9ced6]">{error}</p>
+          </div>
+        )}
+      </div>
+
+      <Sidebar generatedAt={data.generatedAt} asOfDate={data.asOfDate} />
+
+      <SettingsPanel open={settingsOpen} onOpenChange={setSettingsOpen} settings={settings} set={set} isPhone={isPhone} />
+
+      <LegendStrip
+        def={def}
+        scale={scale}
+        currencies={currencies}
+        values={values}
+        colorHex={colorHex}
+        moveWindow={settings.moveWindow}
+        asOf={latestAsOf}
+        region={settings.region}
+        onRegion={(r: RegionId | null) => set("region", r)}
+        settingsOpen={settingsOpen && !isPhone}
+      />
+
+      {hovered && (
+        <Tooltip
+          x={hovered.info.x}
+          y={hovered.info.y}
+          countryName={hovered.shape.name}
+          currency={hovered.currency}
+          def={def}
+          value={hovered.info.group >= 0 ? values[hovered.info.group] : null}
+          color={hovered.info.group >= 0 ? colorHex[hovered.info.group] : null}
+          beyondScale={hovered.currency ? scale.beyond.some((b) => b.code === hovered.currency!.code) : false}
+          moveWindow={settings.moveWindow as MoveWindow}
+        />
+      )}
+    </div>
+  );
+}
+
+export type { OverlayId, ThemeId };

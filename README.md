@@ -2,7 +2,11 @@
 
 An interactive 3D globe showing how exchange rates and interest rates connect across the G10 and 20 major emerging markets. [SPEC.md](SPEC.md) is the source of truth for what the app does.
 
-**Status: Phase 1 (data pipeline) is done.** `npm run fetch-data` pulls every number for the 30 currencies and writes one validated file, `data/snapshot.json`. The globe (Phase 2), country panel (Phase 3), AI summaries (Phase 4) and $0 deployment (Phase 5) come next.
+**Status: Phases 1–2 are done.**
+- **Phase 1 (data pipeline):** `npm run fetch-data` writes one validated file, `data/snapshot.json`.
+- **Phase 2 (globe):** `npm run dev` shows the particle globe with all eight overlays, the legend, hover tooltips and the flat-map toggle.
+
+Still to come: the country panel (Phase 3), AI summaries (Phase 4) and $0 deployment (Phase 5).
 
 ## Setup
 
@@ -26,7 +30,9 @@ Optional: for official same-day USD/CLP, register a free account with the [Banco
 | `npm run check-data` | Prints a compact table (currency, spot, 1D %, policy rate, real rate, carry, 3M forward) to spot-check against a public source. |
 | `npm run check-data -- BRL` | Every field for one currency, with its source link and as-of date. |
 | `npm test` | Forward math, sign conventions, staleness rules, parsers, and schema checks on all data files. |
-| `npm run dev` / `npm run build` | Next.js dev server / static build into `out/` (placeholder page until Phase 2). |
+| `npm run dev` | The site on http://localhost:3000 (the globe). |
+| `npm run build` | Static build into `out/`: plain HTML/JS plus the globe files, ready for any static host. |
+| `npm run build-globe` | Rebuilds the globe's dot grid from Natural Earth shapes into `public/globe/`. Only needed if the grid or shapes change; the output is committed. |
 
 Dates are in **UTC**, so in the US evening "today" is already tomorrow. During development, raw API responses are cached in `.cache/` for 6 hours (set `MACROORBIT_CACHE_HOURS=0` to turn this off). The cache is always off in CI.
 
@@ -42,6 +48,28 @@ Dates are in **UTC**, so in the US evening "today" is already tomorrow. During d
   - Annual data stays valid until one release is missed.
   - Policy rates stay valid until the next scheduled decision. If a decision in `meetings.json` has passed but the source hasn't caught up, the rate is marked **stale**. If two have passed, it's dropped.
   - If a fetch fails, the last good value is kept and labelled stale until it passes its limit.
+
+## The globe (Phase 2)
+
+- **Particle globe:** about 47,000 land dots on a 0.5° grid, plus faint ocean dots, all drawn in one GPU pass with custom shaders (soft additive glow).
+  - The dots assemble on load, rotate slowly, and pause on hover or drag; rotation resumes after 10 s idle.
+  - It morphs smoothly into an equirectangular flat map.
+  - Small covered countries (Singapore, Malta, Luxembourg, Cyprus…) get a minimum 14-dot cluster.
+  - Reduced-motion settings turn off the assembly, rotation and morphing.
+- **Eight overlays** (SPEC.md §4). Color meaning is the same on every overlay:
+  - the theme's **positive pole** = good for the currency (stronger, more carry, higher real rate, surplus, a hike);
+  - the **negative pole** = bad for it (weaker, inflation above target, a cut);
+  - **gray** = about zero or a hold.
+- **Scales** are capped at the 90th percentile, so outliers like TRY's 36% policy rate don't wash out everyone else. The legend lists the capped currencies, and the tooltip always shows the raw value.
+- **No data vs not covered:**
+  - A covered country with no value shows hollow rings, so it's never confused with zero.
+  - Countries MacroOrbit doesn't cover are dim gray dots.
+- **Seven color themes:**
+  - Each has a single-hue sequential ramp and a two-hue diverging ramp with a gray midpoint.
+  - All were generated in OKLCH and checked for color-blind safety against the canvas (protan/deutan ΔE ≥ 8, normal-vision ΔE ≥ 15).
+  - Mono is lightness-only.
+- **Performance:** about 4.7 ms per frame at 2048×1536, so 60 fps has plenty of headroom. Phones get a lighter dot density.
+- **Not yet built:** clicking a country (fly-to plus the country panel), search (⌘K) and the Overlays / Countries / Sources / About pages arrive in Phase 3 and later.
 
 ## Data sources
 
@@ -85,9 +113,16 @@ scripts/check-data.ts     spot-check table
 scripts/sources.ts        which source serves which currency × field
 scripts/providers/        one adapter per data source (DataProvider interface)
 scripts/lib/              env loading, polite HTTP with cache, coverage report
-lib/                      shared pure code: schemas, forwards, moves, staleness, dates (+ tests)
+lib/                      shared pure code: schemas, forwards, moves, staleness, dates,
+                          overlays, color scales, themes, globe data (+ tests)
+components/Globe/         three.js scene, shaders, geometry loader, tooltip
+components/OverlayBar/    bottom legend strip (region chips + color scale)
+components/Settings/      right-hand settings panel
+components/Sidebar/       wordmark and freshness bars
+public/globe/             prebuilt dot grid, country list and borders (npm run build-globe)
+scripts/build-globe.ts    builds public/globe from Natural Earth (public domain)
 docs/                     coverage matrix from the Phase 1 source tests
-app/, components/         Next.js site (placeholder until Phase 2)
+app/                      Next.js page: validates the snapshot at build time, renders the globe
 ```
 
 ## Keeping the hand-maintained files current
