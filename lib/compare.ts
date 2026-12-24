@@ -9,7 +9,7 @@
 import { addMonths } from "./dates";
 import { fmtSigned, fmtSpot } from "./format";
 import { type Tenor, TENORS, splitPair, tenorDays, theoreticalForward, yearFraction } from "./forwards";
-import { type GCurrency, type GField, expandHistory } from "./globe-data";
+import { type GCurrency, type GField, expandCompact } from "./globe-data";
 import { type History, lastOnOrBefore } from "./moves";
 import { type PanelRow, buildPanel } from "./panel";
 
@@ -75,7 +75,7 @@ export interface Performance {
 
 /** Both currencies against the dollar, from the first to the last day that both have. */
 export function performance(a: GCurrency, b: GCurrency): Performance | null {
-  const own = [a, b].filter((c) => c.pair !== null).map((c) => ({ c, h: expandHistory(c.history) as History }));
+  const own = [a, b].filter((c) => c.pair !== null).map((c) => ({ c, h: expandCompact(c.history) as History }));
   if (!own.length || own.some((x) => x.h.length < 2)) return null;
   const start = own.map((x) => x.h[0][0]).sort().at(-1)!;
   const end = own.map((x) => x.h.at(-1)![0]).sort()[0];

@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { GlobeData } from "@/lib/globe-data";
 import { type MoveWindow, type OverlayId, hasValue, overlayDef, overlayValue } from "@/lib/overlays";
+import { currenciesOn, hasPast, pastDates, weekLater, yearOfValues } from "@/lib/past";
 import { buildScale, hexToRgb01 } from "@/lib/scales";
 import { NEUTRAL, THEMES, type ThemeId } from "@/lib/themes";
 import GlobeScene, { type ArcSpec, type HoverInfo, type LabelSpec } from "./Globe/GlobeScene";
@@ -15,6 +16,7 @@ import Tooltip from "./Globe/Tooltip";
 import LegendStrip, { REGIONS, type RegionId } from "./OverlayBar/LegendStrip";
 import SettingsPanel, { type Settings } from "./Settings/SettingsPanel";
 import Sidebar, { type SearchItem } from "./Sidebar/Sidebar";
+import TimeSlider from "./TimeSlider/TimeSlider";
 import CountryPanel, { PHONE_PANEL_HEIGHT } from "./CountryPanel/CountryPanel";
 import { formatValue } from "@/lib/overlays";
 import { buildPanel, type CpiRelease } from "@/lib/panel";
@@ -50,6 +52,8 @@ const REGION_FOCUS_LON: Record<RegionId, number> = { G10: -25, LATAM: -65, EMEA:
 type Selection = { group: number; shape: number; place?: string };
 const PANEL_W = 316;
 const SETTINGS_W = 284;
+/** Time slider: pause between the weekly steps while playing (about 18 seconds for the year). */
+const PLAY_STEP_MS = 340;
 
 export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { data: GlobeData; cpiCalendar?: Record<string, CpiRelease>; summaries: SummariesFile }) {
   const [now] = useState(() => Date.now()); // for the "may be out of date" label: when the page is viewed, not built
@@ -109,14 +113,45 @@ export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { d
 
   const currencies = data.currencies;
   const def = overlayDef(settings.overlay);
+
+  // Time slider: `shown` is every currency as it stood on the chosen day. The last stop is the live
+  // snapshot, and so is everything on an overlay without a saved history.
+  const dates = useMemo(() => pastDates(data), [data]);
+  const lastDay = dates.length - 1;
+  const [timeOn, setTimeOn] = useState(false);
+  const [day, setDay] = useState(lastDay);
+  const [playing, setPlaying] = useState(false);
+  const timeMoves = timeOn && hasPast(settings.overlay);
+  const pastDate = timeMoves && day < lastDay ? dates[day] : null;
+  const shown = useMemo(() => (pastDate ? currenciesOn(data, pastDate) : data.currencies), [data, pastDate]);
+  useEffect(() => {
+    if (!playing || !timeMoves) return;
+    const t = setTimeout(() => {
+      const next = weekLater(dates, day);
+      setDay(next);
+      if (next >= lastDay) setPlaying(false);
+    }, PLAY_STEP_MS);
+    return () => clearTimeout(t);
+  }, [playing, timeMoves, dates, day, lastDay]);
+  const toggleTime = () => {
+    setTimeOn(!timeOn);
+    setPlaying(false);
+    setDay(lastDay);
+  };
+  const play = (on: boolean) => {
+    if (on && day >= lastDay) setDay(0); // from the end, play starts over
+    setPlaying(on);
+  };
   const theme = THEMES[settings.theme];
 
   // Overlay values and the color scale.
-  const values = useMemo(() => currencies.map((c) => overlayValue(c, settings.overlay, settings.moveWindow)), [currencies, settings.overlay, settings.moveWindow]);
+  const values = useMemo(() => shown.map((c) => overlayValue(c, settings.overlay, settings.moveWindow)), [shown, settings.overlay, settings.moveWindow]);
+  // With the slider on, the color scale fits the whole year, so a color means the same on every date.
+  const yearValues = useMemo(() => (timeMoves ? yearOfValues(data, settings.overlay, settings.moveWindow) : undefined), [timeMoves, data, settings.overlay, settings.moveWindow]);
   const scale = useMemo(() => {
     const nums = values.map((v, i) => ({ code: currencies[i].code, v: v.v })).filter((x): x is { code: string; v: number } => x.v !== null);
-    return buildScale(def, nums, settings.theme);
-  }, [values, currencies, def, settings.theme]);
+    return buildScale(def, nums, settings.theme, yearValues);
+  }, [values, currencies, def, settings.theme, yearValues]);
 
   const { groupColor, groupStyle, colorHex } = useMemo(() => {
     const colorHex = values.map((v) => (!hasValue(v) ? NEUTRAL.noData : def.kind === "categorical" ? scale.categoryColor(v.direction!) : scale.color(v.v!)));
@@ -210,14 +245,14 @@ export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { d
   const arcs: ArcSpec[] = useMemo(() => {
     const us = anchors.get("USD");
     if (!us) return [];
-    const top = currencies
+    const top = shown
       .map((c) => ({ code: c.code, v: c.carry.v }))
       .filter((x): x is { code: string; v: number } => x.v !== null && x.v > 0 && x.code !== "USD")
       .sort((a, b) => b.v - a.v)
       .slice(0, 5);
     const max = top[0]?.v ?? 1;
     return top.filter((t) => anchors.has(t.code)).map((t) => ({ from: us, to: anchors.get(t.code)!, strength: Math.min(1, t.v / max) }));
-  }, [currencies, anchors]);
+  }, [shown, anchors]);
 
   const labels: LabelSpec[] = useMemo(() => [...anchors].map(([key, [lat, lon]]) => ({ key, lat, lon })), [anchors]);
 
@@ -237,7 +272,7 @@ export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { d
     reducedMotion,
   };
 
-  const hovered = hover && geo ? { info: hover, shape: geo.countries[hover.shape], currency: hover.group >= 0 ? currencies[hover.group] : null } : null;
+  const hovered = hover && geo ? { info: hover, shape: geo.countries[hover.shape], currency: hover.group >= 0 ? shown[hover.group] : null } : null;
 
   return (
     <div className="relative h-dvh w-full overflow-hidden bg-[#0A0B0D] font-sans text-[#8A9099]">
@@ -262,6 +297,7 @@ export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { d
             onHover={setHover}
             viewShiftPx={rightPanelW ? Math.round(rightPanelW / 2) : 0}
             coveredBottom={isPhone && selected ? PHONE_PANEL_HEIGHT : 0}
+            liftPx={timeOn ? (isPhone ? 90 : 40) : 0}
             focusLon={settings.region ? REGION_FOCUS_LON[settings.region] : null}
             selectedGroup={selected?.group ?? -1}
             flyTo={flyTo}
@@ -322,7 +358,7 @@ export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { d
         iconRight={selected && !isPhone ? PANEL_W + 24 : 16}
       />
 
-      {panelModel && <CountryPanel model={panelModel} path={path} onClose={() => setSelected(null)} isPhone={isPhone} />}
+      {panelModel && <CountryPanel model={panelModel} path={path} onClose={() => setSelected(null)} isPhone={isPhone} globeDate={pastDate} />}
 
       <LegendStrip
         def={def}
@@ -335,6 +371,24 @@ export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { d
         region={settings.region}
         onRegion={(r: RegionId | null) => set("region", r)}
         rightInset={rightPanelW ? rightPanelW + 16 : 56}
+        onTimeSlider={toggleTime}
+        timeSlider={
+          timeOn && (
+            <TimeSlider
+              dates={dates}
+              index={day}
+              onIndex={(i) => {
+                setPlaying(false);
+                setDay(i);
+              }}
+              playing={playing && timeMoves}
+              onPlay={play}
+              overlay={settings.overlay}
+              onOverlay={(id) => set("overlay", id)}
+              onClose={toggleTime}
+            />
+          )
+        }
       />
 
       {/* On phones the open country panel already says it all, so the info box stays out of the way. */}

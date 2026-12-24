@@ -47,11 +47,12 @@ const toHex = (c: string): string => {
   return m ? "#" + [m[1], m[2], m[3]].map((x) => Number(x).toString(16).padStart(2, "0")).join("") : c;
 };
 
-export function buildScale(def: OverlayDef, values: { code: string; v: number }[], theme: ThemeId): OverlayScale {
+/** `fitTo`: the numbers the scale's range is fitted to, when that isn't just the values shown (the time slider). */
+export function buildScale(def: OverlayDef, values: { code: string; v: number }[], theme: ThemeId, fitTo?: number[]): OverlayScale {
   const t = THEMES[theme];
   const div = def.polarity === -1 ? [...t.div].reverse() : [...t.div];
   const categoryColor = (d: Direction) => (d === "hike" ? t.div[t.div.length - 1] : d === "cut" ? t.div[0] : t.div[3]);
-  const nums = values.map((x) => x.v);
+  const nums = fitTo ?? values.map((x) => x.v);
   const N = 24;
 
   if (def.kind === "categorical") {

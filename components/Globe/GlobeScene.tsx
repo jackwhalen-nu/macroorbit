@@ -86,6 +86,8 @@ export interface GlobeSceneProps {
   viewShiftPx: number;
   /** Share of the screen height a panel covers from the bottom (phones); the globe moves up to clear it. */
   coveredBottom: number;
+  /** Moves the globe up a little to make room for the time slider (px). */
+  liftPx: number;
   /** Longitude (deg) to turn toward, e.g. when a region is highlighted; null = no focus. */
   focusLon: number | null;
   /** Opened country: its currency index, and where to fly the camera. */
@@ -315,6 +317,14 @@ function Scene(p: GlobeSceneProps) {
     streamGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 6);
     return { arcGeo, streamGeo };
   }, [p.arcs]);
+  // Free the old arcs when new ones replace them (the time slider can do this many times).
+  useEffect(
+    () => () => {
+      arcGeo.dispose();
+      streamGeo.dispose();
+    },
+    [arcGeo, streamGeo],
+  );
   const arcMat = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -429,8 +439,8 @@ function Scene(p: GlobeSceneProps) {
   const shift = useRef({ x: 0, y: 0, at: null as { x: number; y: number; w: number; h: number } | null });
   useEffect(() => {
     shift.current.x = p.viewShiftPx;
-    shift.current.y = p.coveredBottom ? Math.max(0, (p.coveredBottom * size.height - PHONE_TOP_BAR) / 2) : 0;
-  }, [p.viewShiftPx, p.coveredBottom, size.height]);
+    shift.current.y = p.coveredBottom ? Math.max(0, (p.coveredBottom * size.height - PHONE_TOP_BAR) / 2) : p.liftPx;
+  }, [p.viewShiftPx, p.coveredBottom, p.liftPx, size.height]);
 
   const tmp = useMemo(() => new THREE.Vector3(), []);
   const tmp2 = useMemo(() => new THREE.Vector3(), []);

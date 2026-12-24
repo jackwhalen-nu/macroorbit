@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "note": "Hand-maintained policy rates for central banks with no free machine-readable source. Update after each scheduled decision (see meetings.json); until then the pipeline marks the value stale. Each entry needs the official press release as its source.",
   "rates": [
     {
@@ -7,10 +7,23 @@
       "central_bank": "CBC",
       "rate_name": "Discount rate",
       "history": [
+        { "decision_date": "2025-12-18", "effective": "2025-12-18", "value": 2.0, "previous": 2.0,
+          "source_url": "https://www.cbc.gov.tw/en/cp-448-189518-553d0-2.html" },
+        { "decision_date": "2026-03-19", "effective": "2026-03-19", "value": 2.0, "previous": 2.0,
+          "source_url": "https://www.cbc.gov.tw/en/cp-448-190973-c2e5d-2.html" },
+        { "decision_date": "2026-06-18", "effective": "2026-06-18", "value": 2.0, "previous": 2.0,
+          "source_url": "https://www.cbc.gov.tw/en/cp-448-192435-024f3-2.html" },
+        { "decision_date": "2026-09-17", "effective": "2026-09-17", "value": 2.0, "previous": 2.0,
+          "source_url": "https://www.cbc.gov.tw/en/cp-448-192883-c5fa1-2.html" },
         { "decision_date": "2026-12-17", "effective": "2026-12-18", "value": 2.125, "previous": 2.0,
           "source_url": "https://www.cbc.gov.tw/en/cp-448-197377-c4caa-2.html" }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-24"
     }
+  ],
+  "corrections": [
+    { "currency": "HUF", "from": "2026-06-25", "to": "2026-06-30", "value": 6.0,
+      "reason": "The BIS shows 6.25% on these days. Hungary's central bank cut to 6.00% from June 24, 2026 and next changed it on July 22.",
+      "source_url": "https://www.mnb.hu/root/BaseRate/BaseRateExcel/alapkamat.xlsx" }
   ]
 }

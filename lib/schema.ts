@@ -205,6 +205,10 @@ export const ManualPolicyRatesFile = z.object({
       checked: IsoDate,
     }),
   ),
+  /** Known slips in a source's past rates, each fixed from the central bank's own record. */
+  corrections: z
+    .array(z.object({ currency: Ccy, from: IsoDate, to: IsoDate, value: z.number(), reason: z.string().min(10), source_url: Url }))
+    .default([]),
 });
 
 // ---------------------------------------------------------------------------
@@ -310,6 +314,11 @@ export const PolicyRate = z
     no_change_since: IsoDate.optional(),
     last_decision: z.object({ date: IsoDate, direction: z.enum(["hike", "hold", "cut"]) }).nullable(),
     next_meeting: IsoDate.nullable(),
+    /**
+     * The past year of the rate, for the time slider: [date, rate] from the day each rate took effect.
+     * The first entry is the rate at the start of the year (or of the source's history, if later).
+     */
+    history_1y: z.array(z.tuple([IsoDate, z.number()])),
   })
   .superRefine(checkPoint);
 
@@ -357,6 +366,10 @@ export const SnapshotCurrency = z.object({
   spot: DataPoint,
   moves_pct: Moves,
   history_1y: z.array(z.tuple([IsoDate, z.number().positive()])),
+  /** The weeks just before history_1y, so the time slider can show 1-month moves from its first day. */
+  history_prior: z.array(z.tuple([IsoDate, z.number().positive()])),
+  /** Last quote of each past calendar year ("2025": 5.47), for year-to-date moves on past dates. */
+  year_end_quotes: z.record(z.string().regex(/^\d{4}$/), z.number().positive()),
   policy_rate: PolicyRate,
   cpi_yoy: DataPoint,
   inflation_target: z.object({

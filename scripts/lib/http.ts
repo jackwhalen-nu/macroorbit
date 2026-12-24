@@ -53,12 +53,12 @@ export interface HttpResult {
   cached: boolean;
 }
 
-export async function getText(url: string, opts: GetOptions = {}): Promise<HttpResult> {
+async function download(url: string, opts: GetOptions): Promise<{ bytes: Buffer; cached: boolean }> {
   const key = createHash("sha256").update(opts.cacheKey ?? url).digest("hex").slice(0, 32);
   const file = join(CACHE_DIR, `${key}.txt`);
   if (!opts.noCache && httpConfig.cacheHours > 0 && existsSync(file)) {
     const ageH = (Date.now() - statSync(file).mtimeMs) / 3_600_000;
-    if (ageH < httpConfig.cacheHours) return { text: readFileSync(file, "utf8"), cached: true };
+    if (ageH < httpConfig.cacheHours) return { bytes: readFileSync(file), cached: true };
   }
 
   const host = new URL(url).host;
@@ -72,12 +72,12 @@ export async function getText(url: string, opts: GetOptions = {}): Promise<HttpR
         signal: AbortSignal.timeout(httpConfig.timeoutMs),
       });
       lastHit.set(host, Date.now());
-      const text = await res.text();
+      const bytes = Buffer.from(await res.arrayBuffer());
       if (res.status === 429 || res.status >= 500) throw new HttpError(`HTTP ${res.status} from ${host}`, res.status);
-      if (!res.ok) throw new HttpError(`HTTP ${res.status} from ${host}: ${text.slice(0, 120)}`, res.status);
+      if (!res.ok) throw new HttpError(`HTTP ${res.status} from ${host}: ${bytes.toString("utf8").slice(0, 120)}`, res.status);
       mkdirSync(CACHE_DIR, { recursive: true });
-      writeFileSync(file, text);
-      return { text, cached: false };
+      writeFileSync(file, bytes);
+      return { bytes, cached: false };
     } catch (e) {
       lastErr = e;
       lastHit.set(host, Date.now());
@@ -89,6 +89,16 @@ export async function getText(url: string, opts: GetOptions = {}): Promise<HttpR
   throw lastErr instanceof HttpError ? lastErr : new HttpError(`request to ${host} failed: ${String(lastErr)}`, 0);
 }
 
+export async function getText(url: string, opts: GetOptions = {}): Promise<HttpResult> {
+  const { bytes, cached } = await download(url, opts);
+  return { text: new TextDecoder().decode(bytes), cached };
+}
+
+/** For files that aren't text, such as a zip. */
+export async function getBytes(url: string, opts: GetOptions = {}): Promise<Buffer> {
+  return (await download(url, opts)).bytes;
+}
+
 export async function getJson<T = unknown>(url: string, opts: GetOptions = {}): Promise<T> {
   const { text } = await getText(url, { accept: "application/json", ...opts });
   try {
@@ -98,8 +108,8 @@ export async function getJson<T = unknown>(url: string, opts: GetOptions = {}): 
   }
 }
 
-/** Minimal CSV parser with quoted fields; `sep` defaults to comma. Returns rows of objects. */
-export function parseCsv(text: string, sep = ","): Record<string, string>[] {
+/** Minimal CSV parser with quoted fields; `sep` defaults to comma. Returns rows of cells, header first. */
+export function parseCsvRows(text: string, sep = ","): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
   let cell = "";
@@ -128,8 +138,12 @@ export function parseCsv(text: string, sep = ","): Record<string, string>[] {
     row.push(cell);
     rows.push(row);
   }
-  const nonEmpty = rows.filter((r) => r.length > 1 || r[0]);
-  const [head, ...rest] = nonEmpty;
+  return rows.filter((r) => r.length > 1 || r[0]);
+}
+
+/** The same, as one object per row, keyed by the header. */
+export function parseCsv(text: string, sep = ","): Record<string, string>[] {
+  const [head, ...rest] = parseCsvRows(text, sep);
   if (!head) return [];
   return rest.map((r) => Object.fromEntries(head.map((h, i) => [h.trim(), (r[i] ?? "").trim()])));
 }

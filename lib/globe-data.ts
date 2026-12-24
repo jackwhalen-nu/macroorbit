@@ -15,6 +15,13 @@ export interface GField {
   na?: true;
 }
 
+/** [date, value] pairs, compact: day offsets from `start` and values. */
+export interface CompactHistory {
+  start: string | null;
+  days: number[];
+  values: number[];
+}
+
 export interface GCurrency {
   code: string;
   name: string;
@@ -35,8 +42,10 @@ export interface GCurrency {
     nextMeeting: string | null;
     effectiveFrom?: string;
   };
-  /** 1-year spot history, as quoted, compact: day offsets from `start` and values. */
-  history: { start: string | null; days: number[]; values: number[] };
+  /** 1-year spot history, as quoted. */
+  history: CompactHistory;
+  /** What the time slider needs on top: quotes from just before `history`, year-end quotes, and [date, policy rate] changes. */
+  past: { prior: CompactHistory; yearEnds: Record<string, number>; rates: [string, number][] };
   forwards: {
     asOf: string | null;
     source: string;
@@ -75,14 +84,14 @@ const field = (p: DataPoint | PolicyRate): GField => ({
 });
 
 const DAY = 86_400_000;
-function compactHistory(h: [string, number][]): GCurrency["history"] {
+function compactHistory(h: [string, number][]): CompactHistory {
   if (!h.length) return { start: null, days: [], values: [] };
   const t0 = Date.parse(`${h[0][0]}T00:00:00Z`);
   return { start: h[0][0], days: h.map(([d]) => Math.round((Date.parse(`${d}T00:00:00Z`) - t0) / DAY)), values: h.map(([, v]) => v) };
 }
 
 /** Expand compact history back to [date, value] pairs. */
-export function expandHistory(h: GCurrency["history"]): [string, number][] {
+export function expandCompact(h: CompactHistory): [string, number][] {
   if (!h.start) return [];
   const t0 = Date.parse(`${h.start}T00:00:00Z`);
   return h.days.map((d, i) => [new Date(t0 + d * DAY).toISOString().slice(0, 10), h.values[i]]);
@@ -120,6 +129,7 @@ export function toGlobeData(s: Snapshot): GlobeData {
         ...(c.policy_rate.effective_from ? { effectiveFrom: c.policy_rate.effective_from } : {}),
       },
       history: compactHistory(c.history_1y),
+      past: { prior: compactHistory(c.history_prior), yearEnds: c.year_end_quotes, rates: c.policy_rate.history_1y },
       forwards: {
         asOf: c.forwards.as_of,
         source: c.forwards.source,

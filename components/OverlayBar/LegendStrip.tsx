@@ -3,6 +3,7 @@
  * Bottom legend strip (SPEC.md §10): "BY REGION" chips (count + the region's range on the current
  * overlay; click to highlight) and, at the right end, the overlay's color scale, units and as-of.
  */
+import type { ReactNode } from "react";
 import type { GCurrency } from "@/lib/globe-data";
 import { DIRECTION_LABEL, type Direction, type MoveWindow, type OverlayDef, type OverlayValue, formatValue } from "@/lib/overlays";
 import type { OverlayScale } from "@/lib/scales";
@@ -36,6 +37,9 @@ export default function LegendStrip(p: {
   onRegion: (r: RegionId | null) => void;
   /** Space to leave on the right for an open side panel (px, desktop). */
   rightInset: number;
+  /** The time slider, when it's on: a full-width row above the chips. */
+  timeSlider: ReactNode;
+  onTimeSlider: () => void;
 }) {
   const digits = p.def.id === "policy_rate" ? 2 : 1;
   const regionSummary = (r: RegionId) => {
@@ -54,9 +58,25 @@ export default function LegendStrip(p: {
 
   return (
     <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 flex flex-wrap items-end gap-x-6 gap-y-3 px-4 pb-4 md:left-56 md:right-[var(--legend-right)]" style={{ "--legend-right": `${p.rightInset}px` } as React.CSSProperties}>
+      {p.timeSlider}
+
       {/* Region chips */}
       <div className="pointer-events-auto">
-        <div className="mb-1.5 text-[10px] uppercase tracking-[0.14em] text-[#8A9099]/80">By region</div>
+        <div className="mb-1.5 flex items-center gap-3">
+          <span className="text-[10px] uppercase tracking-[0.14em] text-[#8A9099]/80">By region</span>
+          <button
+            type="button"
+            aria-pressed={!!p.timeSlider}
+            onClick={p.onTimeSlider}
+            className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] transition-colors ${p.timeSlider ? "border-white/30 bg-white/10 text-white" : "border-white/15 bg-[#0A0B0D]/60 text-[#c9ced6] hover:border-white/35"}`}
+          >
+            <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" aria-hidden>
+              <circle cx="6" cy="6" r="5" />
+              <path d="M6 3.2V6l2 1.3" />
+            </svg>
+            Past year
+          </button>
+        </div>
         <div className="flex flex-wrap gap-1.5">
           {REGIONS.map((r) => {
             const s = regionSummary(r.id);

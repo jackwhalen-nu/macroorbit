@@ -102,7 +102,7 @@ function Section({ children }: { children: React.ReactNode }) {
   return <section className="border-t border-white/[0.07] px-4 py-3">{children}</section>;
 }
 
-export default function CountryPanel({ model: m, path, onClose, isPhone }: { model: PanelModel; path: string; onClose: () => void; isPhone: boolean }) {
+export default function CountryPanel({ model: m, path, onClose, isPhone, globeDate }: { model: PanelModel; path: string; onClose: () => void; isPhone: boolean; /** The past date the globe is showing (time slider), if any. */ globeDate: string | null }) {
   const h = m.header;
   return (
     <aside
@@ -137,6 +137,9 @@ export default function CountryPanel({ model: m, path, onClose, isPhone }: { mod
             </button>
           </div>
         </div>
+        {globeDate && (
+          <p className="mt-2.5 rounded-sm border border-white/15 bg-white/[0.04] px-2 py-1 text-[10.5px] leading-snug text-[#c9ced6]">The globe is showing {fmtDate(globeDate)}. This panel always has the latest numbers.</p>
+        )}
       </header>
 
       {/* 2. Spot */}

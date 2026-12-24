@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { parsePolicyFile } from "./bis";
 import { parseDgbasCpiYoy } from "./dgbas";
 import { ecbToUsdCrosses } from "./ecb";
 
@@ -29,5 +30,20 @@ describe("DGBAS (Taiwan) CPI XML", () => {
   </DataSet>`;
   test("reads only the headline index's year-on-year change, skipping blanks", () => {
     expect(parseDgbasCpiYoy(xml)).toEqual([["2026-10", 2.41], ["2026-11", 2.53]]);
+  });
+});
+
+describe("BIS policy-rate download file", () => {
+  const csv = [
+    "FREQ,Frequency,REF_AREA,Reference area,TITLE,2026-11,2022-12-31,2026-12-17,2026-12-18,2026-12-19",
+    'D,Daily,JP,Japan,"Policy rate, daily",,0.1,1.25,NaN,1.5',
+    "M,Monthly,JP,Japan,Policy rate,1.25,,,,",
+    "D,Daily,HR,Croatia,Policy rate,,0,,,",
+  ].join("\n");
+  test("keeps the daily rows from the start date, and skips blanks and countries with nothing recent", () => {
+    expect([...parsePolicyFile(csv, "2023-01-01")]).toEqual([["JP", [["2026-12-17", 1.25], ["2026-12-19", 1.5]]]]);
+  });
+  test("fails loudly if the layout changes", () => {
+    expect(() => parsePolicyFile("a,b\n1,2", "2023-01-01")).toThrow("unexpected layout");
   });
 });

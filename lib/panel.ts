@@ -5,7 +5,7 @@
  */
 import { DIRECTION_LABEL } from "./overlays";
 import { daysUntil, fmtDate, fmtSigned, fmtSpot } from "./format";
-import { expandHistory, type GCurrency, type GField } from "./globe-data";
+import { expandCompact, type GCurrency, type GField } from "./globe-data";
 import type { SummaryItem } from "./schema";
 import { DESK_VIEW, isSummaryOutdated } from "./summaries";
 
@@ -200,7 +200,7 @@ export function buildPanel(c: GCurrency, opts: { place: string; today: string; c
 
   return {
     header,
-    spot: { level, moves, history: expandHistory(c.history), pairLabel: c.pair },
+    spot: { level, moves, history: expandCompact(c.history), pairLabel: c.pair },
     rates,
     carry,
     macro,

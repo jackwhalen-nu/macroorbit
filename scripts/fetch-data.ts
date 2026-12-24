@@ -13,10 +13,11 @@ import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { addDays, addMonths, todayUtc } from "../lib/dates";
 import { forwardsForPair } from "../lib/forwards";
-import { computeMoves, pairQuoteFromXxxPerUsd, type PairStyle } from "../lib/moves";
+import { computeMoves, lastOnOrBefore, pairQuoteFromXxxPerUsd, type PairStyle } from "../lib/moves";
 import {
   CurrenciesFile,
   InflationTargetsFile,
+  ManualPolicyRatesFile,
   MeetingsFile,
   nextDecision,
   Snapshot,
@@ -43,7 +44,7 @@ if (process.argv.includes("--fresh")) httpConfig.cacheHours = 0;
 const today = process.env.MACROORBIT_TODAY ?? todayUtc();
 const ctx: FetchContext = {
   today,
-  historyStart: addDays(addMonths(today, -12), -21),
+  historyStart: addDays(addMonths(today, -13), -10), // a year, plus a month for 1-month moves on its first day
   log: (m) => console.log(scrub(m)),
 };
 
@@ -63,10 +64,14 @@ const meetings = new Map(MeetingsFile.parse(readJson("data/static/meetings.json"
  * Bring an older snapshot up to the current shape before it is used for fallbacks, so a schema change
  * never silently switches fallbacks off. Add a step here whenever the snapshot shape changes.
  */
-function migrate(raw: { currencies?: { code: string; forwards?: Record<string, unknown> }[] }) {
+function migrate(raw: { currencies?: { code: string; forwards?: Record<string, unknown>; policy_rate?: Record<string, unknown>; [k: string]: unknown }[] }) {
   for (const c of raw.currencies ?? []) {
     // 2026-12-23: forwards.pip added (market forward-point convention).
     if (c.forwards && !("pip" in c.forwards)) c.forwards.pip = currencies.find((x) => x.code === c.code)?.pip ?? null;
+    // 2026-12-24: history for the time slider added.
+    c.history_prior ??= [];
+    c.year_end_quotes ??= {};
+    if (c.policy_rate) c.policy_rate.history_1y ??= [];
   }
   return raw;
 }
@@ -131,6 +136,12 @@ for (const field of FIELDS) {
   }
 }
 
+// Known slips in a source's past rates, fixed from the central bank's own record.
+for (const fix of ManualPolicyRatesFile.parse(readJson("data/static/policy-rates-manual.json")).corrections) {
+  const s = got.policy_rate.get(fix.currency)?.series;
+  if (s) s.points = s.points.map(([d, v]) => [d, d >= fix.from && d <= fix.to ? fix.value : v]);
+}
+
 // ---------------------------------------------------------------------------
 // 3. Build each currency's entry
 // ---------------------------------------------------------------------------
@@ -178,14 +189,35 @@ function spotField(c: CurrencyStatic): { spot: DataPoint; history: [string, numb
   const why = g.errors.join(" | ");
   if (prev?.spot.value != null && prev.spot.as_of) {
     const f = assessFreshness({ asOf: prev.spot.as_of, lag: { kind: "daily", businessDays: 2 }, today, carriedOver: true, carriedReason: why });
-    return { spot: point(prev.spot.value, prev.spot.as_of, prev.spot.source, prev.spot.source_url, f), history: f.status === "missing" ? [] : prev.history_1y };
+    return { spot: point(prev.spot.value, prev.spot.as_of, prev.spot.source, prev.spot.source_url, f), history: f.status === "missing" ? [] : [...prev.history_prior, ...prev.history_1y] };
   }
   return { spot: missing(`could not fetch: ${why}`), history: [] };
 }
 
+/** The past year of a daily rate series, as the days it changed (see PolicyRate.history_1y). */
+function yearOfChanges(points: [string, number][]): [string, number][] {
+  const from = addMonths(today, -12);
+  const start = lastOnOrBefore(points, from);
+  const out: [string, number][] = start ? [[from, r4(start[1])]] : [];
+  for (const [d, v] of points) if (d > from && d <= today && r4(v) !== out.at(-1)?.[1]) out.push([d, r4(v)]);
+  return out;
+}
+
+/** Last quote of each past year still needed on the time slider; older runs supply what this one can't reach. */
+function yearEndQuotes(code: string, history: [string, number][]): Record<string, number> {
+  const out: Record<string, number> = {};
+  const thisYear = Number(today.slice(0, 4));
+  for (const y of [thisYear - 2, thisYear - 1].map(String)) {
+    const p = lastOnOrBefore(history, `${y}-12-31`);
+    const v = p && p[0] >= `${y}-12-20` ? p[1] : prevOf(code)?.year_end_quotes[y];
+    if (v) out[y] = v;
+  }
+  return out;
+}
+
 function policyField(code: string, m: MeetingSchedule | undefined): PolicyRate {
   const rateName = RATE_NAMES[code] ?? "Policy rate";
-  const base = { rate_name: rateName, last_change: null, last_decision: null, next_meeting: m ? nextDecision(m, today) : null };
+  const base = { rate_name: rateName, last_change: null, last_decision: null, next_meeting: m ? nextDecision(m, today) : null, history_1y: [] as [string, number][] };
   const na = NOT_APPLICABLE.policy_rate?.[code];
   if (na) return { ...notApplicable(na), ...base };
   const g = got.policy_rate.get(code);
@@ -197,7 +229,7 @@ function policyField(code: string, m: MeetingSchedule | undefined): PolicyRate {
     const why = g?.errors.join(" | ") ?? "no source";
     if (prev?.value != null && prev.as_of) {
       const f = assessFreshness({ asOf: prev.as_of, lag: { kind: "daily", businessDays: 7 }, today, carriedOver: true, carriedReason: why, policy: policyCtx(prev.source) });
-      return { ...point(prev.value, prev.as_of, prev.source, prev.source_url, f), ...base, last_change: prev.last_change, last_decision: prev.last_decision, rate_name: prev.rate_name };
+      return { ...point(prev.value, prev.as_of, prev.source, prev.source_url, f), ...base, last_change: prev.last_change, last_decision: prev.last_decision, rate_name: prev.rate_name, history_1y: yearOfChanges(prev.history_1y) };
     }
     return { ...missing(`could not fetch: ${why}`), ...base };
   }
@@ -236,6 +268,7 @@ function policyField(code: string, m: MeetingSchedule | undefined): PolicyRate {
     ...(lastChange ? {} : { no_change_since: pts[0][0] }),
     last_decision: lastDecision,
     next_meeting: base.next_meeting,
+    history_1y: yearOfChanges(pts),
   };
 }
 
@@ -271,7 +304,9 @@ const entries: SnapshotCurrency[] = currencies.map((c) => {
   const moves = mv
     ? { "1d": mv["1d"] === null ? null : r3(mv["1d"]), "1m": mv["1m"] === null ? null : r3(mv["1m"]), ytd: mv.ytd === null ? null : r3(mv.ytd), from: mv.from }
     : { "1d": null, "1m": null, ytd: null, from: { "1d": null, "1m": null, ytd: null }, missing_reason: c.code === "USD" ? "USD is the base currency" : `no spot history: ${spot.missing_reason ?? "too few observations"}` };
-  const history1y = usable ? history.filter(([d]) => d >= addMonths(spot.as_of!, -12)) : [];
+  const yearStart = usable ? addMonths(spot.as_of!, -12) : "";
+  const history1y = usable ? history.filter(([d]) => d >= yearStart) : [];
+  const historyPrior = usable ? history.filter(([d]) => d < yearStart && d >= addDays(addMonths(yearStart, -1), -10)) : [];
 
   // Forwards from policy rates.
   let forwards: SnapshotCurrency["forwards"];
@@ -306,6 +341,8 @@ const entries: SnapshotCurrency[] = currencies.map((c) => {
     spot,
     moves_pct: moves,
     history_1y: history1y,
+    history_prior: historyPrior,
+    year_end_quotes: usable ? yearEndQuotes(c.code, history) : {},
     policy_rate: policy,
     cpi_yoy: cpi,
     inflation_target: { value: t.midpoint, type: t.type, band_low: t.band_low, band_high: t.band_high, index: t.index, source: t.source_url, ...(t.midpoint === null ? { missing_reason: "No formal numeric inflation target" } : {}) },
