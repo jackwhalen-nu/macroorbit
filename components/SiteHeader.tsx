@@ -4,6 +4,7 @@ import Logo from "./Logo";
 
 export const PAGES = [
   { href: "/", label: "Globe" },
+  { href: "/compare", label: "Compare" },
   { href: "/calculator", label: "Calculator" },
   { href: "/about", label: "About" },
 ] as const;

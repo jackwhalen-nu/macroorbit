@@ -187,11 +187,16 @@ export default function CountryPanel({ model: m, path, onClose, isPhone }: { mod
           <Row key={r.label} r={r} />
         ))}
         <p className="mt-1.5 text-[10.5px] leading-snug text-[#8A9099]">{m.carry.note}</p>
-        {h.pair && (
-          <Link href={`/calculator?pair=${h.code}`} className="mt-2 inline-block py-0.5 text-[11.5px] text-[#dfe3e8] underline decoration-white/25 underline-offset-2 hover:text-white">
-            Change the spot or rates in the calculator
+        <div className="mt-2 space-y-1 text-[11.5px]">
+          {h.pair && (
+            <Link href={`/calculator?pair=${h.code}`} className="block w-fit py-0.5 text-[#dfe3e8] underline decoration-white/25 underline-offset-2 hover:text-white">
+              Change the spot or rates in the calculator
+            </Link>
+          )}
+          <Link href={`/compare?a=${h.code}`} className="block w-fit py-0.5 text-[#dfe3e8] underline decoration-white/25 underline-offset-2 hover:text-white">
+            Compare {h.code} with another currency
           </Link>
-        )}
+        </div>
       </Section>
 
       {/* 5. Macro snapshot */}

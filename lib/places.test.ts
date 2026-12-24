@@ -18,7 +18,7 @@ describe("country links", () => {
   });
 
   it("never clashes with the site's other pages", () => {
-    for (const page of ["about", "calculator", "overlays", "countries", "sources", "globe"]) expect(slugs).not.toContain(page);
+    for (const page of ["about", "calculator", "compare", "overlays", "countries", "sources", "globe"]) expect(slugs).not.toContain(page);
   });
 
   it("has a page for every shape on the globe that can be clicked", () => {

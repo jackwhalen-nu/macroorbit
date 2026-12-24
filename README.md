@@ -140,6 +140,16 @@ Dates are in **UTC**, so in the US evening "today" is already tomorrow. During d
 - **Stale inputs stay labelled** until they are replaced. Singapore has no policy rate, so the visitor types one.
 - **Links:** `/calculator?pair=JPY` opens a pair directly. Each country panel links to its own.
 
+## Comparing two currencies (Phase 6)
+
+`/compare` puts any two of the 30 currencies side by side.
+
+- **It shows** the exchange rate between them with 3M and 12M theoretical forwards, four plain-English points (rate gap, rate after inflation, break-even, past year), both currencies against the dollar over the past year, and a table with the gap between them.
+- **Same numbers as the country panel.** The table is built from `lib/panel.ts`. The rate between the two goes through the dollar (`lib/compare.ts`), and tests check that against the dollar it gives the panel's own forwards, and that every pair tells the same story from both sides.
+- **The past year** runs from the first to the last day both currencies have, so a currency with an older rate (CLP) shortens the chart rather than skewing it.
+- **Small rates** are shown per 100, 1,000 or 10,000 units, such as "10,000 IDR = 0.4253 GBP".
+- **Links:** `/compare?a=BRL&b=MXN` opens a pair. With only one currency, it is paired with the first other currency of its region. Each country panel links to its own.
+
 ## Country links (Phase 6)
 
 Every covered country, and the euro area, has its own address: `/brazil`, `/germany`, `/euro-area`. Opening one starts the globe on that country with its panel open.
@@ -225,12 +235,13 @@ components/CountryPanel/  country panel and 1-year sparkline
 components/OverlayBar/    bottom legend strip (region chips + color scale)
 components/Settings/      right-hand settings panel
 components/Calculator/    forward calculator and its chart
+components/Compare/       two-currency comparison and its chart
 components/Sidebar/       wordmark, search, page links and freshness bars (a top bar on phones)
 public/globe/             prebuilt dot grid, country list and borders (npm run build-globe)
 scripts/build-globe.ts    builds public/globe from Natural Earth (public domain)
 scripts/build-images.ts   draws the tab icon and the link preview picture
 docs/                     coverage matrix from the Phase 1 source tests
-app/                      Next.js pages: the globe, app/[country]/ (the same globe, opened on a country), app/calculator/ and app/about/. All validate the snapshot and summaries at build time
+app/                      Next.js pages: the globe, app/[country]/ (the same globe, opened on a country), app/compare/, app/calculator/ and app/about/. All validate the snapshot and summaries at build time
 ```
 
 ## Keeping the hand-maintained files current
