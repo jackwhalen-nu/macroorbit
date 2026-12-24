@@ -169,7 +169,7 @@ export default function About() {
             MacroOrbit covers the G10 currencies and 20 emerging markets. When interest rates differ between two countries, the gap sets what you earn for holding one currency over the other and where the forward price sits. The globe lets you see that gap everywhere at once.
           </p>
           <p className="mt-3">
-            Color the map by any of {OVERLAYS.length} measures, such as policy rate, real rate, carry or currency move. Click a country for its spot rate, last central bank decision, theoretical forwards, key economic figures and a short note on what’s driving the currency.
+            Color the map by any of {OVERLAYS.length} measures, such as policy rate, real rate, carry or currency move. Click a country for its spot rate, last central bank decision, theoretical forwards, key economic figures and a short note on what’s driving the currency. Press “Past year” to replay how policy rates, carry and exchange rates moved over the last 12 months.
           </p>
           <Link href="/" className="mt-6 inline-block rounded-md border border-white/15 px-3.5 py-2 text-[13px] text-[#e6e9ee] hover:border-white/40 hover:text-white">
             Open the globe

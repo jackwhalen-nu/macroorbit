@@ -6,12 +6,14 @@ An interactive 3D globe showing how exchange rates and interest rates connect ac
 
 Mentions of "SPEC.md §…" here and in the code refer to the project's design spec, which isn't part of this repository.
 
-**Status: Phases 1–5 are done.**
+**Status: Phases 1–7 are done.**
 - **Phase 1 (data pipeline):** `npm run fetch-data` writes one validated file, `data/snapshot.json`.
 - **Phase 2 (globe):** `npm run dev` shows the particle globe with all eight overlays, the legend, hover tooltips and the flat-map toggle.
 - **Phase 3 (country panel):** click a country, or find it with ⌘K search, to fly there and open its full panel.
 - **Phase 4 (AI summaries):** `npm run summaries` writes each currency's sourced "What's driving it" with your own Claude Code login.
 - **Phase 5 (hosting):** the site is on Vercel's free plan, and a GitHub Actions job refreshes the numbers every weekday.
+- **Phase 6 (extras):** a forward calculator, a two-currency comparison, and a shareable address for every country.
+- **Phase 7 (time slider):** **Past year** on the globe replays the last 12 months.
 
 ## Setup
 
@@ -159,6 +161,18 @@ Every covered country, and the euro area, has its own address: `/brazil`, `/germ
 - **Near misses work.** `/BRL`, `/Brazil` and `/usa` go to the right country. Anything else gets a "no page here" screen (`app/not-found.tsx`).
 - **How it is built:** `lib/places.ts` turns each country's name on the map into its address, and `app/[country]/page.tsx` builds one page per place. A new country in `data/static/currencies.json` gets its page automatically.
 
+## The time slider (Phase 7)
+
+**Past year**, above the region chips, opens a slider over the last 12 months. Drag it to any trading day, or press play to step through the year a week at a time (about 20 seconds).
+
+- **Three overlays move:** policy rate, carry vs USD, and currency move (1D, 1M or YTD as of that day). The others don't have a year of history on file, so they stay on the latest numbers, and the bar says so.
+- **Everything on the globe follows the date:** colors, value labels, hover boxes, region ranges and the carry arcs. An open country panel keeps the latest numbers and says which date the globe is showing.
+- **One color scale for the whole year,** so a color means the same rate or move on every date.
+- **Gaps stay gaps.** With no rate on file for a date, or no quote in the 10 days before it, the country shows "No data" and the reason. Policy rates count from the day they took effect.
+- **The last stop is the live snapshot.** A test checks that rebuilding the last day from the saved history gives the live numbers for every currency.
+- **How it works:** `lib/past.ts` rebuilds each currency for a date. The history is in `data/snapshot.json`: a year of daily rates (`history_1y`, plus the few weeks before it in `history_prior`), last year-end's quotes (`year_end_quotes`), and each policy-rate change (`policy_rate.history_1y`).
+- **Known correction:** the BIS shows Hungary's June 2026 cut to 6.00% a few days late. `corrections` in `data/static/policy-rates-manual.json` fixes those days, with the central bank's own file as the source.
+
 ## The About page
 
 `/about` explains what MacroOrbit is, how the theoretical forwards are calculated, where the numbers come from and what to watch for. It is built from `data/snapshot.json` each time the site is built, so the worked example and the source list always match the numbers on the globe (`lib/about.ts`, tested in `lib/about.test.ts`). The author's links are at the top of [app/about/page.tsx](app/about/page.tsx).
@@ -187,8 +201,8 @@ Every covered country, and the euro area, has its own address: `/brazil`, `/germ
 | CLP spot | [BCCh API](https://si3.bcentral.cl/Siete/en/Siete/API) if configured, else [BIS](https://data.bis.org) | Same day / ~1 week | BCCh needs a free account |
 | Spot fallback (all) | [BIS US dollar exchange rates](https://data.bis.org/topics/XRU) | ~1 week behind | Free, cite the BIS |
 | Policy rates (fresh) | Fed via FRED, ECB, BoE, BoC, RBA, Riksbank, Norges Bank, SNB, BCB, NBP, BNM | Daily / at each decision | Each bank's own free API |
-| Policy rates (others) | [BIS central bank policy rates](https://data.bis.org/topics/CBPOL) | ~1 week behind; India was 2 months behind on 2026-12-22 | China = 1-year Loan Prime Rate |
-| Taiwan policy rate | Hand-maintained in `data/static/policy-rates-manual.json` from the CBC press release | Updated after each quarterly meeting | |
+| Policy rates (others) | [BIS central bank policy rates](https://data.bis.org/topics/CBPOL) | A few days to a week behind; India was 2 months behind on 2026-12-24 | China = 1-year Loan Prime Rate. When the BIS API is down, the same data comes from its [download file](https://data.bis.org/bulkdownload) |
+| Taiwan policy rate | Hand-maintained in `data/static/policy-rates-manual.json` from the CBC press releases | Updated after each quarterly meeting | |
 | CPI YoY (29) | [BIS consumer prices](https://data.bis.org/topics/CPI) | Monthly, 1–2 months behind national releases | |
 | CPI YoY (Taiwan) | [DGBAS via data.gov.tw](https://data.gov.tw/en/datasets/6019) | Monthly | |
 | GDP growth, current account | [IMF World Economic Outlook](https://www.imf.org/external/datamapper) | Annual (WEO in Apr and Oct); latest full year, may be IMF estimates | |
@@ -203,7 +217,7 @@ The full test results behind these choices are in [docs/coverage-matrix.md](docs
 - **Singapore has no policy rate.** MAS steers the exchange rate, so its policy rate, carry and forwards are n/a.
 - **No numeric inflation target** for Taiwan, Malaysia and Singapore, so "inflation vs target" shows "No target".
 - **CLP spot is about a week behind** until the BCCh credentials are added.
-- **17 policy rates come only from the BIS** (JPY, NZD, MXN, CLP, COP, PEN, ZAR, TRY, HUF, CZK, ILS, CNY, INR, IDR, KRW, PHP, THB) and show as stale for about a week after each decision.
+- **17 policy rates come only from the BIS** (JPY, NZD, MXN, CLP, COP, PEN, ZAR, TRY, HUF, CZK, ILS, CNY, INR, IDR, KRW, PHP, THB) and can show as stale for up to about a week after each decision.
 - **CPI is 1–2 months behind** the national releases (BIS). For example, US CPI was at September on 2026-12-22 while the BLS had already published November.
 - **Some calendars are incomplete** in `meetings.json` (CNY, SGD, PHP, PEN, COP after January, INR after March). Those banks fall back to the daily staleness rule.
 - **AI summaries can still be wrong.** The checks catch invented numbers and fake links, and the fact-check catches most claims that go beyond their source, but that second reader is an AI too. The panel says so, and links every driver so readers can check.
@@ -226,13 +240,14 @@ scripts/check-data.ts     spot-check table
 scripts/summaries.ts      the AI summaries command; scripts/summaries/ has its prompt, checks and CLI runner
 scripts/sources.ts        which source serves which currency × field
 scripts/providers/        one adapter per data source (DataProvider interface)
-scripts/lib/              env loading, polite HTTP with cache, coverage report, GitHub sync
+scripts/lib/              env loading, polite HTTP with cache, zip reader, coverage report, GitHub sync
 .github/workflows/        the weekday data refresh
 lib/                      shared pure code: schemas, forwards, moves, staleness, dates,
                           overlays, color scales, themes, globe data (+ tests)
 components/Globe/         three.js scene, shaders, geometry loader, tooltip
 components/CountryPanel/  country panel and 1-year sparkline
 components/OverlayBar/    bottom legend strip (region chips + color scale)
+components/TimeSlider/    the "Past year" slider
 components/Settings/      right-hand settings panel
 components/Calculator/    forward calculator and its chart
 components/Compare/       two-currency comparison and its chart
@@ -246,7 +261,7 @@ app/                      Next.js pages: the globe, app/[country]/ (the same glo
 
 ## Keeping the hand-maintained files current
 
-- **After a Taiwan CBC meeting:** add the decision to `data/static/policy-rates-manual.json`, with the press release link, and update `checked`.
+- **After a Taiwan CBC meeting:** add the decision to `data/static/policy-rates-manual.json`, with the press release link, and update `checked`. Keep the past year's decisions: the time slider uses them.
 - **When a central bank publishes its next calendar:** add the dates to `data/static/meetings.json`. `npm run summaries` checks the next date for each bank and tells you what changed.
 - **When a statistics office publishes its 2027 calendar:** add the CPI dates to `data/static/cpi-calendar.json`. The panel shows the next one on or after the snapshot date.
 - `npm test` validates every static file.
