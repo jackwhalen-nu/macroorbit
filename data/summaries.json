@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-23T20:15:22.167Z",
+ "generated_at_utc": "2026-12-24T06:52:43.488Z",
  "engine": "claude-cli",
  "items": [
   {
@@ -1481,16 +1481,16 @@
   },
   {
    "code": "PHP",
-   "as_of": "2026-12-23",
-   "data_as_of": "2026-12-23",
-   "summary": "The peso is stuck near its record low, at about 64.24 per dollar, mostly because the dollar itself is strong. The US Federal Reserve raised rates in December and investors expect more, which pulls money toward dollars. The Philippines also spends more abroad than it earns, so it constantly needs foreign currency. Its central bank, the BSP, has hiked again since the 5.5% policy rate shown here, but inflation was 7.78% in October and, though cooler in November, remains far above target. That leaves the peso down 0.59% over the past month and 8.23% this year.",
+   "as_of": "2026-12-24",
+   "data_as_of": "2026-12-24",
+   "summary": "The peso is ending 2026 pinned near record lows, at about 64.24 per dollar on December 23 and down roughly 8% this year. The main culprit is a strong US dollar, lifted by Federal Reserve rate hikes and demand for safe places to park money. The Philippines' own import habit adds pressure, because paying foreign suppliers means selling pesos for dollars. The central bank, the BSP, hiked again on December 17, to 5.75%, but that hasn't turned the peso around. Inflation is cooling yet still far above target, so rates remain below inflation, which is a weak reward for holding pesos.",
    "drivers": [
     {
-     "text": "The Fed hiked on December 9 and investors expect more in 2027. Better US returns draw cash out of emerging markets, weakening the peso. BSP Governor Eli Remolona blames dollar strength for most of this year's slide.",
+     "text": "The dollar is doing most of the damage. BSP Governor Eli Remolona blames broad dollar strength for the bulk of the peso's 2026 fall, with safe-haven demand (money seeking shelter) pulling cash toward the US.",
      "sources": [
       {
-       "title": "Federal Reserve issues FOMC statement",
-       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+       "title": "BSP's Remolona sees 2027 recovery; says rate pause hinged on inflation",
+       "url": "https://newswav.com/article/bsp-s-remolona-sees-2027-recovery-says-rate-pause-hinged-on-inflation-A2612_V8rZtF"
       },
       {
        "title": "Peso at record P64.237 low per dollar; prices may rise",
@@ -1499,44 +1499,40 @@
      ]
     },
     {
-     "text": "More money has left the Philippines than entered this year, reflecting a goods trade gap and foreign investors pulling out. That weighs on the peso, although November brought a record monthly surplus, helped by cheaper oil and a dollar bond sale.",
+     "text": "The Fed raised rates on December 9 and projected more hikes in 2027. Higher US rates shrink the peso's carry, the extra interest you earn for holding a higher-yielding currency, now just 1.63 percentage points.",
      "sources": [
       {
-       "title": "BOP swings to record-high $4.24 billion surplus in November",
-       "url": "https://www.philstar.com/headlines/2026/12/19/2577715/bop-swings-record-high-424-billion-surplus-november"
+       "title": "Fed delivers 25bp hike at final meeting of 2026",
+       "url": "https://www.centralbanking.com/node/7978186"
       }
      ]
     },
     {
-     "text": "The BSP raised rates for a fifth straight time on December 17. That supports the peso by lifting carry, the extra interest earned for holding a higher-yielding currency, but Remolona said a pause in early 2027 is possible.",
+     "text": "More dollars are going out than coming in. The current account deficit, the shortfall on trade and other income with the world, widened in the first nine months of 2026, keeping dollar demand high and the peso heavy.",
      "sources": [
       {
-       "title": "Bangko Sentral ends year with 25-point rate hike",
-       "url": "https://www.philstar.com/headlines/2026/12/17/2577470/bangko-sentral-ends-year-25-point-rate-hike-575"
-      },
-      {
-       "title": "BSP raises key interest rate by 25 basis points to curb inflation",
-       "url": "https://interaksyon.philstar.com/politics-issues/2026/12/17/323649/bsp-raises-key-interest-rate-by-25-basis-points-curb-inflation/"
+       "title": "PSEi, peso gain ahead of Christmas break",
+       "url": "https://tribune.net.ph/2026/12/23/psei-peso-gain-ahead-of-christmas-break"
       }
      ]
     },
     {
-     "text": "Inflation cooled in November as transport and food costs rose more slowly. That's welcome, but prices are still climbing faster than the policy rate, so peso savers lose buying power even after the hikes.",
+     "text": "The BSP's December 17 hike was its fifth in a row, which should support the peso. But it was smaller than October's, and Remolona says a pause is possible in early 2027 if inflation keeps falling, limiting that support.",
      "sources": [
       {
-       "title": "Inflation eases to 7.4% in November 2026",
-       "url": "https://www.gmanetwork.com/news/money/economy/1011639/inflation-eases-to-7-4-in-november-2026/story/"
+       "title": "Philippine Central Bank Raises Rate to 5.75% as Core Inflation Stays High",
+       "url": "https://asiadaily.org/news/23197/"
       },
       {
-       "title": "Bangko Sentral ends year with 25-point rate hike",
-       "url": "https://www.philstar.com/headlines/2026/12/17/2577470/bangko-sentral-ends-year-25-point-rate-hike-575"
+       "title": "BSP's Remolona sees 2027 recovery; says rate pause hinged on inflation",
+       "url": "https://newswav.com/article/bsp-s-remolona-sees-2027-recovery-says-rate-pause-hinged-on-inflation-A2612_V8rZtF"
       }
      ]
     }
    ],
-   "watch_next": "December inflation, normally published early in the new month, is the next big test: another cooldown would strengthen the case for a BSP pause, while a rebound would revive talk of more hikes.",
+   "watch_next": "December inflation data, due in early January, will shape the odds of a BSP pause. Then comes the Fed's January 27 decision, where another hike could squeeze the peso's rate advantage further.",
    "no_fresh_news": false,
-   "desk_view": "Carry of +1.38 percentage points, before the BSP's latest hike, is a thin cushion for a currency down 8.23% this year. The key risk is more Fed hikes while the BSP pauses; cheaper oil would help the peso."
+   "desk_view": "Carry is thin for a currency with inflation this high and an external deficit. The key risk is more dollar strength; softer US rates, cheaper oil or BSP intervention to calm sharp swings could bring relief."
   },
   {
    "code": "THB",
