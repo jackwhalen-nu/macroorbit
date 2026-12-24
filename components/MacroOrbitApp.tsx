@@ -3,6 +3,7 @@
  * MacroOrbit's main screen: particle globe + sidebar + settings panel + legend strip + tooltip.
  * All state lives here; the scene only receives colors and settings.
  */
+import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { GlobeData } from "@/lib/globe-data";
 import { type MoveWindow, type OverlayId, hasValue, overlayDef, overlayValue } from "@/lib/overlays";
@@ -14,9 +15,10 @@ import Tooltip from "./Globe/Tooltip";
 import LegendStrip, { REGIONS, type RegionId } from "./OverlayBar/LegendStrip";
 import SettingsPanel, { type Settings } from "./Settings/SettingsPanel";
 import Sidebar, { type SearchItem } from "./Sidebar/Sidebar";
-import CountryPanel from "./CountryPanel/CountryPanel";
+import CountryPanel, { PHONE_PANEL_HEIGHT } from "./CountryPanel/CountryPanel";
 import { formatValue } from "@/lib/overlays";
 import { buildPanel, type CpiRelease } from "@/lib/panel";
+import { EURO_AREA, mainShapes, pageTitle, placeSlug } from "@/lib/places";
 import type { SummariesFile } from "@/lib/schema";
 import { isSummaryOutdated } from "@/lib/summaries";
 
@@ -61,7 +63,10 @@ export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { d
   const error = webglOk ? loadError : "Your browser can't draw 3D graphics (WebGL is off or unsupported), so the globe can't be shown here.";
   const [hover, setHover] = useState<HoverInfo | null>(null);
   // Phones: lighter globe and a closed settings sheet by default (SPEC.md §10).
-  const [settingsOpen, setSettingsOpen] = useState(!startedOnPhone);
+  // The country in the web address (/brazil) opens first.
+  const pathname = usePathname();
+  const [askedSlug] = useState(pathname.slice(1));
+  const [settingsOpen, setSettingsOpen] = useState(!startedOnPhone && !askedSlug);
   const [settings, setSettings] = useState<Settings>(() => ({
     theme: "default",
     overlay: "policy_rate",
@@ -80,7 +85,7 @@ export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { d
   }));
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => setSettings((s) => ({ ...s, [k]: v }));
   const labelEls = useRef(new Map<string, HTMLDivElement>());
-  const [selected, setSelected] = useState<Selection | null>(null);
+  const [picked, setSelected] = useState<Selection | null | undefined>(undefined); // undefined = nothing clicked yet
   const select = (sel: Selection | null) => {
     setSelected(sel);
     if (sel) setSettingsOpen(false); // the country panel opens in place of the settings panel
@@ -141,22 +146,18 @@ export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { d
     return { groupOfShape: g, anchors };
   }, [geo, currencies]);
 
+  const shapeOf = useMemo(() => mainShapes(geo?.countries ?? []), [geo]);
+
   // Search (⌘K): every covered currency and country. A currency jumps to its main country (the
   // euro to the euro area, anchored on Germany); a country opens its currency's panel.
   const searchItems: SearchItem[] = useMemo(() => {
     if (!geo) return [];
-    const primaryShape = (iso: string) => {
-      let best = -1;
-      geo.countries.forEach((m, i) => {
-        if (m.iso3 === iso && (best < 0 || m.dots > geo.countries[best].dots)) best = i;
-      });
-      return best;
-    };
+    const primaryShape = (iso: string) => shapeOf.get(iso) ?? -1;
     const items: SearchItem[] = [];
     currencies.forEach((c, gi) => {
       const iso = c.code === "EUR" ? "DEU" : c.countries[0];
       const shape = primaryShape(iso);
-      if (shape >= 0) items.push({ key: c.code, label: c.code, sub: c.name, group: gi, shape, place: c.code === "EUR" ? "Euro area" : geo.countries[shape].name });
+      if (shape >= 0) items.push({ key: c.code, label: c.code, sub: c.name, group: gi, shape, place: c.code === "EUR" ? EURO_AREA : geo.countries[shape].name });
       if (c.countries.length > 1)
         for (const iso3 of c.countries) {
           const sh = primaryShape(iso3);
@@ -165,7 +166,22 @@ export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { d
       else if (shape >= 0) items.push({ key: `${c.code}-${iso}`, label: geo.countries[shape].name, sub: `${c.code} · ${c.name}`, group: gi, shape, place: geo.countries[shape].name });
     });
     return items;
-  }, [geo, currencies]);
+  }, [geo, shapeOf, currencies]);
+
+  // Until something is clicked, the open country is the one in the web address.
+  const asked = useMemo<Selection | null>(() => searchItems.find((it) => placeSlug(it.place) === askedSlug) ?? null, [searchItems, askedSlug]);
+  const selected = picked === undefined ? asked : picked;
+  // A click on a small island (its own shape on the map) still counts as its country.
+  const place = selected && geo ? (selected.place ?? geo.countries[shapeOf.get(geo.countries[selected.shape].iso3 ?? "") ?? selected.shape].name) : null;
+  const path = place ? `/${placeSlug(place)}` : "/";
+
+  // Keep the web address and the tab title in step with the open country, so the address can be
+  // shared as it is. It replaces the entry rather than adding one: Back leaves the globe in one step.
+  useEffect(() => {
+    if (!geo) return;
+    if (window.location.pathname !== path) window.history.replaceState(null, "", path);
+    document.title = pageTitle(place);
+  }, [geo, path, place]);
 
   const flyTo = useMemo(() => {
     if (!selected || !geo) return null;
@@ -174,10 +190,10 @@ export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { d
   }, [selected, geo]);
 
   const panelModel = useMemo(() => {
-    if (!selected || !geo) return null;
+    if (!selected || !place) return null;
     const c = currencies[selected.group];
-    return buildPanel(c, { place: selected.place ?? geo.countries[selected.shape].name, today: data.asOfDate, cpiRelease: cpiCalendar[c.code] ?? null, summary: summaries.items.find((s) => s.code === c.code) ?? null, nowMs: now });
-  }, [selected, geo, currencies, data.asOfDate, cpiCalendar, summaries, now]);
+    return buildPanel(c, { place, today: data.asOfDate, cpiRelease: cpiCalendar[c.code] ?? null, summary: summaries.items.find((s) => s.code === c.code) ?? null, nowMs: now });
+  }, [selected, place, currencies, data.asOfDate, cpiCalendar, summaries, now]);
 
   const outdatedCount = summaries.items.filter((s) => isSummaryOutdated(s.as_of, now)).length;
   const summariesNote = outdatedCount
@@ -245,6 +261,7 @@ export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { d
             labelEls={labelEls}
             onHover={setHover}
             viewShiftPx={rightPanelW ? Math.round(rightPanelW / 2) : 0}
+            coveredBottom={isPhone && selected ? PHONE_PANEL_HEIGHT : 0}
             focusLon={settings.region ? REGION_FOCUS_LON[settings.region] : null}
             selectedGroup={selected?.group ?? -1}
             flyTo={flyTo}
@@ -305,7 +322,7 @@ export default function MacroOrbitApp({ data, cpiCalendar = {}, summaries }: { d
         iconRight={selected && !isPhone ? PANEL_W + 24 : 16}
       />
 
-      {panelModel && <CountryPanel model={panelModel} onClose={() => setSelected(null)} isPhone={isPhone} />}
+      {panelModel && <CountryPanel model={panelModel} path={path} onClose={() => setSelected(null)} isPhone={isPhone} />}
 
       <LegendStrip
         def={def}

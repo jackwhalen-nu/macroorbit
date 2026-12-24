@@ -8,7 +8,7 @@ export const PAGES = [
   { href: "/about", label: "About" },
 ] as const;
 
-export default function SiteHeader({ current, width }: { current: (typeof PAGES)[number]["href"]; width: string }) {
+export default function SiteHeader({ current, width }: { current: (typeof PAGES)[number]["href"] | null; width: string }) {
   return (
     <header className={`mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-5 ${width}`}>
       <Link href="/" className="flex items-center gap-2" aria-label="MacroOrbit: open the globe">

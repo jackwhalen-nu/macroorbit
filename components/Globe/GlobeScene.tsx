@@ -27,6 +27,7 @@ import {
 
 const DEG = Math.PI / 180;
 const CAMERA_Z = 3.9;
+const PHONE_TOP_BAR = 100; // px: the logo and page links at the top of a phone screen
 
 export interface ArcSpec {
   from: [number, number]; // lat, lon (deg)
@@ -83,6 +84,8 @@ export interface GlobeSceneProps {
   onHover: (h: HoverInfo | null) => void;
   /** Shift the globe's centre left by this many CSS px (to clear an open side panel). */
   viewShiftPx: number;
+  /** Share of the screen height a panel covers from the bottom (phones); the globe moves up to clear it. */
+  coveredBottom: number;
   /** Longitude (deg) to turn toward, e.g. when a region is highlighted; null = no focus. */
   focusLon: number | null;
   /** Opened country: its currency index, and where to fly the camera. */
@@ -421,13 +424,13 @@ function Scene(p: GlobeSceneProps) {
     st.lastInteract = st.now;
   }, [p.flyTo]);
 
-  // Centre the globe in the space left of an open settings panel.
+  // Centre the globe in the space an open panel leaves: to its left, or above it on phones (below
+  // the top bar). The globe glides there (in useFrame); `at` is null until the first frame.
+  const shift = useRef({ x: 0, y: 0, at: null as { x: number; y: number; w: number; h: number } | null });
   useEffect(() => {
-    const cam = camera as THREE.PerspectiveCamera;
-    if (p.viewShiftPx) cam.setViewOffset(size.width, size.height, p.viewShiftPx, 0, size.width, size.height);
-    else cam.clearViewOffset();
-    cam.updateProjectionMatrix();
-  }, [p.viewShiftPx, size.width, size.height, camera]);
+    shift.current.x = p.viewShiftPx;
+    shift.current.y = p.coveredBottom ? Math.max(0, (p.coveredBottom * size.height - PHONE_TOP_BAR) / 2) : 0;
+  }, [p.viewShiftPx, p.coveredBottom, size.height]);
 
   const tmp = useMemo(() => new THREE.Vector3(), []);
   const tmp2 = useMemo(() => new THREE.Vector3(), []);
@@ -436,6 +439,16 @@ function Scene(p: GlobeSceneProps) {
     const st = state.current;
     const now = three.clock.elapsedTime;
     st.now = now;
+
+    // Make room for an open panel.
+    const sh = shift.current;
+    const { width: w, height: h } = size;
+    if (!sh.at || sh.at.x !== sh.x || sh.at.y !== sh.y || sh.at.w !== w || sh.at.h !== h) {
+      const glide = (from: number | undefined, to: number) => (from === undefined || s.reducedMotion || Math.abs(from - to) < 0.5 ? to : THREE.MathUtils.damp(from, to, 6, dt));
+      sh.at = { x: glide(sh.at?.x, sh.x), y: glide(sh.at?.y, sh.y), w, h };
+      (three.camera as THREE.PerspectiveCamera).setViewOffset(w, h, sh.at.x, sh.at.y, w, h); // also updates the camera
+    }
+
     if (st.start < 0) st.start = now;
     const u = dotMat.uniforms;
 

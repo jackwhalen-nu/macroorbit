@@ -6,7 +6,11 @@
 import Link from "next/link";
 import { fmtDate } from "@/lib/format";
 import type { Driving, PanelModel, PanelRow } from "@/lib/panel";
+import CopyLink from "./CopyLink";
 import Sparkline from "./Sparkline";
+
+/** On phones the panel covers the bottom of the screen, up to this share of its height. */
+export const PHONE_PANEL_HEIGHT = 0.6;
 
 const ARROW = { 1: "▲", [-1]: "▼", 0: "■" } as const;
 
@@ -98,14 +102,15 @@ function Section({ children }: { children: React.ReactNode }) {
   return <section className="border-t border-white/[0.07] px-4 py-3">{children}</section>;
 }
 
-export default function CountryPanel({ model: m, onClose, isPhone }: { model: PanelModel; onClose: () => void; isPhone: boolean }) {
+export default function CountryPanel({ model: m, path, onClose, isPhone }: { model: PanelModel; path: string; onClose: () => void; isPhone: boolean }) {
   const h = m.header;
   return (
     <aside
       aria-label={`${h.place}: ${h.currency}`}
+      style={isPhone ? { maxHeight: `${PHONE_PANEL_HEIGHT * 100}dvh` } : undefined}
       className={
         isPhone
-          ? "absolute inset-x-0 bottom-0 z-30 max-h-[75dvh] overflow-y-auto rounded-t-xl border-t border-white/10 bg-[#0A0B0D]/90 backdrop-blur-md"
+          ? "absolute inset-x-0 bottom-0 z-30 overflow-y-auto rounded-t-xl border-t border-white/10 bg-[#0A0B0D]/90 backdrop-blur-md"
           : "absolute bottom-3 right-3 top-3 z-20 w-[316px] overflow-y-auto rounded-lg border border-white/10 bg-[#0A0B0D]/70 backdrop-blur-md"
       }
     >
@@ -125,9 +130,12 @@ export default function CountryPanel({ model: m, onClose, isPhone }: { model: Pa
             </div>
             {h.ndfNote && <div className="mt-1 text-[10.5px] leading-snug text-[#8A9099]">{h.ndfNote}</div>}
           </div>
-          <button type="button" onClick={onClose} aria-label="Close country panel" className="rounded px-1 text-[18px] leading-none text-[#8A9099] hover:text-white">
-            ×
-          </button>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <CopyLink key={path} path={path} />
+            <button type="button" onClick={onClose} aria-label="Close country panel" className="rounded px-1 text-[18px] leading-none text-[#8A9099] hover:text-white">
+              ×
+            </button>
+          </div>
         </div>
       </header>
 

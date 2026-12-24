@@ -140,6 +140,15 @@ Dates are in **UTC**, so in the US evening "today" is already tomorrow. During d
 - **Stale inputs stay labelled** until they are replaced. Singapore has no policy rate, so the visitor types one.
 - **Links:** `/calculator?pair=JPY` opens a pair directly. Each country panel links to its own.
 
+## Country links (Phase 6)
+
+Every covered country, and the euro area, has its own address: `/brazil`, `/germany`, `/euro-area`. Opening one starts the globe on that country with its panel open.
+
+- **The address follows the globe.** Opening or closing a country changes the address and the tab title, so the address bar can always be shared. The panel's **Copy link** button copies it. Browsing countries adds no history entries, so Back leaves the globe in one step.
+- **Link previews name the country** but show no figures, because other sites keep old previews for days.
+- **Near misses work.** `/BRL`, `/Brazil` and `/usa` go to the right country. Anything else gets a "no page here" screen (`app/not-found.tsx`).
+- **How it is built:** `lib/places.ts` turns each country's name on the map into its address, and `app/[country]/page.tsx` builds one page per place. A new country in `data/static/currencies.json` gets its page automatically.
+
 ## The About page
 
 `/about` explains what MacroOrbit is, how the theoretical forwards are calculated, where the numbers come from and what to watch for. It is built from `data/snapshot.json` each time the site is built, so the worked example and the source list always match the numbers on the globe (`lib/about.ts`, tested in `lib/about.test.ts`). The author's links are at the top of [app/about/page.tsx](app/about/page.tsx).
@@ -221,7 +230,7 @@ public/globe/             prebuilt dot grid, country list and borders (npm run b
 scripts/build-globe.ts    builds public/globe from Natural Earth (public domain)
 scripts/build-images.ts   draws the tab icon and the link preview picture
 docs/                     coverage matrix from the Phase 1 source tests
-app/                      Next.js pages: the globe, app/calculator/ and app/about/. All validate the snapshot and summaries at build time
+app/                      Next.js pages: the globe, app/[country]/ (the same globe, opened on a country), app/calculator/ and app/about/. All validate the snapshot and summaries at build time
 ```
 
 ## Keeping the hand-maintained files current
