@@ -131,6 +131,15 @@ Dates are in **UTC**, so in the US evening "today" is already tomorrow. During d
 
 **Settings** (optional, in `.env.local`): the model, the effort level and the usage cap. `NEXT_PUBLIC_DESK_VIEW=0` hides the "Desk view" line. The prompt is in `scripts/summaries/prompt.ts`; raw logs of the last run are in `.cache/summaries/`.
 
+## The forward calculator (Phase 6)
+
+`/calculator` works out a theoretical forward for any of the 29 pairs. It starts from the snapshot's spot and policy rates, and the visitor can change the spot, either interest rate, the date (up to a year out) and each side's day count (360 or 365).
+
+- **Same math as the country panel.** `lib/calculator.ts` extends `lib/forwards.ts`, and a test checks that with nothing changed it gives the panel's 3M and 12M forwards for every pair.
+- **It shows** the forward, points in the market's convention, the gap from spot (also per year), a chart and table out to 12 months, the break-even and the working. Once something is changed, it compares the result with the site's own numbers.
+- **Stale inputs stay labelled** until they are replaced. Singapore has no policy rate, so the visitor types one.
+- **Links:** `/calculator?pair=JPY` opens a pair directly. Each country panel links to its own.
+
 ## The About page
 
 `/about` explains what MacroOrbit is, how the theoretical forwards are calculated, where the numbers come from and what to watch for. It is built from `data/snapshot.json` each time the site is built, so the worked example and the source list always match the numbers on the globe (`lib/about.ts`, tested in `lib/about.test.ts`). The author's links are at the top of [app/about/page.tsx](app/about/page.tsx).
@@ -206,12 +215,13 @@ components/Globe/         three.js scene, shaders, geometry loader, tooltip
 components/CountryPanel/  country panel and 1-year sparkline
 components/OverlayBar/    bottom legend strip (region chips + color scale)
 components/Settings/      right-hand settings panel
+components/Calculator/    forward calculator and its chart
 components/Sidebar/       wordmark, search, page links and freshness bars (a top bar on phones)
 public/globe/             prebuilt dot grid, country list and borders (npm run build-globe)
 scripts/build-globe.ts    builds public/globe from Natural Earth (public domain)
 scripts/build-images.ts   draws the tab icon and the link preview picture
 docs/                     coverage matrix from the Phase 1 source tests
-app/                      Next.js pages: the globe, and app/about/. Both validate the snapshot and summaries at build time
+app/                      Next.js pages: the globe, app/calculator/ and app/about/. All validate the snapshot and summaries at build time
 ```
 
 ## Keeping the hand-maintained files current

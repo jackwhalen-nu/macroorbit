@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import Logo from "@/components/Logo";
+import SiteHeader from "@/components/SiteHeader";
 import snapshotJson from "@/data/snapshot.json";
 import summariesJson from "@/data/summaries.json";
 import { type ForwardLine, forwardLine, sourceGroups, workedExample } from "@/lib/about";
@@ -160,20 +160,7 @@ export default function About() {
 
   return (
     <div className="min-h-dvh bg-[#0A0B0D] text-[14px] leading-relaxed text-[#aab0b9]">
-      <header className="mx-auto flex max-w-[720px] items-center justify-between px-5 py-5">
-        <Link href="/" className="flex items-center gap-2" aria-label="MacroOrbit: open the globe">
-          <Logo />
-          <span className="text-[15px] lowercase tracking-wide text-[#e6e9ee]">macroorbit</span>
-        </Link>
-        <nav aria-label="Pages" className="flex gap-5 text-[13px]">
-          <Link href="/" className="py-1 text-[#8A9099] hover:text-white">
-            Globe
-          </Link>
-          <span aria-current="page" className="py-1 text-[#e6e9ee]">
-            About
-          </span>
-        </nav>
-      </header>
+      <SiteHeader current="/about" width="max-w-[720px]" />
 
       <main className="mx-auto max-w-[720px] px-5 pb-16">
         <div className="pb-9 pt-10 sm:pt-14">
@@ -213,6 +200,11 @@ export default function About() {
               <Pairs lines={pairs} />
             </>
           )}
+          <p>
+            <Link href="/calculator" className="text-[#dfe3e8] underline decoration-white/25 underline-offset-[3px] hover:text-white hover:decoration-white/60">
+              Try your own numbers in the forward calculator
+            </Link>
+          </p>
           <h3 className="pt-3 text-[14px] text-[#e6e9ee]">Why a real quote would differ</h3>
           <ul className="list-disc space-y-1.5 pl-4 marker:text-white/25">
             <li>Real forwards trade off market interest rates for the exact period, which already price in expected hikes and cuts. Policy rates don’t.</li>

@@ -3,6 +3,7 @@
  * Country panel (SPEC.md §5, look per §10): opens on the right in place of the settings panel, in
  * the same translucent glass style. Renders lib/panel.ts's model, section by section, in order.
  */
+import Link from "next/link";
 import { fmtDate } from "@/lib/format";
 import type { Driving, PanelModel, PanelRow } from "@/lib/panel";
 import Sparkline from "./Sparkline";
@@ -178,6 +179,11 @@ export default function CountryPanel({ model: m, onClose, isPhone }: { model: Pa
           <Row key={r.label} r={r} />
         ))}
         <p className="mt-1.5 text-[10.5px] leading-snug text-[#8A9099]">{m.carry.note}</p>
+        {h.pair && (
+          <Link href={`/calculator?pair=${h.code}`} className="mt-2 inline-block py-0.5 text-[11.5px] text-[#dfe3e8] underline decoration-white/25 underline-offset-2 hover:text-white">
+            Change the spot or rates in the calculator
+          </Link>
+        )}
       </Section>
 
       {/* 5. Macro snapshot */}

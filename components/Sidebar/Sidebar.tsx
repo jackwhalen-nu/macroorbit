@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Logo from "../Logo";
+import { PAGES } from "../SiteHeader";
 
 const DAY = 86_400_000;
 
@@ -150,6 +151,7 @@ export default function Sidebar({ generatedAt, summariesAt, summariesNote, asOfD
     return () => window.removeEventListener("keydown", onKey);
   }, [isPhone]);
 
+  const otherPages = PAGES.filter((p) => p.href !== "/");
   const freshness = (
     <>
       <Freshness label="Numbers updated" iso={generatedAt} />
@@ -170,18 +172,23 @@ export default function Sidebar({ generatedAt, summariesAt, summariesNote, asOfD
             </div>
             <div className="pl-6 text-[11px] text-[#8A9099]">FX × rates, mapped</div>
           </div>
-          <div className="flex items-center gap-2">
-            <Link href="/about" className="px-2 py-2 text-[12px] leading-[18px] text-[#c9ced6]">
-              About
-            </Link>
-            <button type="button" onClick={() => setSearching(true)} aria-label="Search" className="rounded-md border border-white/10 bg-[#0A0B0D]/70 p-2 text-[#c9ced6] backdrop-blur-md">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
-                <circle cx="7" cy="7" r="4.4" stroke="currentColor" strokeWidth="1.3" />
-                <path d="m10.4 10.4 3.4 3.4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-              </svg>
-            </button>
-          </div>
+          <button type="button" onClick={() => setSearching(true)} aria-label="Search" className="rounded-md border border-white/10 bg-[#0A0B0D]/70 p-2 text-[#c9ced6] backdrop-blur-md">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+              <circle cx="7" cy="7" r="4.4" stroke="currentColor" strokeWidth="1.3" />
+              <path d="m10.4 10.4 3.4 3.4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+            </svg>
+          </button>
         </div>
+        <nav aria-label="Pages" className="absolute left-2 top-[62px] z-10 flex text-[13px]">
+          <span aria-current="page" className="px-2 py-2 text-[#e6e9ee]">
+            Globe
+          </span>
+          {otherPages.map((p) => (
+            <Link key={p.href} href={p.href} className="px-2 py-2 text-[#9aa0a9]">
+              {p.label}
+            </Link>
+          ))}
+        </nav>
         {searching && (
           <div role="dialog" aria-label="Search" className="absolute inset-x-0 top-0 z-40 max-h-dvh overflow-y-auto rounded-b-xl border-b border-white/10 bg-[#0A0B0D]/95 p-4 backdrop-blur-md">
             <div className="flex items-start gap-2">
@@ -218,9 +225,11 @@ export default function Sidebar({ generatedAt, summariesAt, summariesNote, asOfD
           <span aria-current="page" className="block rounded-md bg-white/[0.06] px-2.5 py-1.5 text-[#e6e9ee]">
             Globe
           </span>
-          <Link href="/about" className="mt-0.5 block rounded-md px-2.5 py-1.5 text-[#9aa0a9] hover:bg-white/[0.04] hover:text-[#e6e9ee]">
-            About
-          </Link>
+          {otherPages.map((p) => (
+            <Link key={p.href} href={p.href} className="mt-0.5 block rounded-md px-2.5 py-1.5 text-[#9aa0a9] hover:bg-white/[0.04] hover:text-[#e6e9ee]">
+              {p.label}
+            </Link>
+          ))}
         </nav>
       </div>
       <div className="pointer-events-auto mb-28 space-y-3">{freshness}</div>
