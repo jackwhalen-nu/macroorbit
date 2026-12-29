@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { parsePolicyFile } from "./bis";
+import { parseBisFile } from "./bis";
 import { parseDgbasCpiYoy } from "./dgbas";
 import { ecbToUsdCrosses } from "./ecb";
 
@@ -33,17 +33,44 @@ describe("DGBAS (Taiwan) CPI XML", () => {
   });
 });
 
-describe("BIS policy-rate download file", () => {
-  const csv = [
+describe("BIS download files", () => {
+  const rates = [
     "FREQ,Frequency,REF_AREA,Reference area,TITLE,2026-11,2022-12-31,2026-12-17,2026-12-18,2026-12-19",
     'D,Daily,JP,Japan,"Policy rate, daily",,0.1,1.25,NaN,1.5',
     "M,Monthly,JP,Japan,Policy rate,1.25,,,,",
     "D,Daily,HR,Croatia,Policy rate,,0,,,",
+    "D,Daily,US,United States,Policy rate,,4,4,4,4",
   ].join("\n");
-  test("keeps the daily rows from the start date, and skips blanks and countries with nothing recent", () => {
-    expect([...parsePolicyFile(csv, "2023-01-01")]).toEqual([["JP", [["2026-12-17", 1.25], ["2026-12-19", 1.5]]]]);
+  const q = { freq: "D", areas: ["JP", "HR"], keyCol: "REF_AREA", start: "2023-01-01" } as const;
+
+  test("policy rates: daily rows from the start date, skipping blanks and countries not asked for", () => {
+    expect([...parseBisFile(rates, { ...q, areas: [...q.areas] })]).toEqual([["JP", [["2026-12-17", 1.25], ["2026-12-19", 1.5]]]]);
   });
+
+  test("inflation: the monthly year-on-year rows, not the index or the annual ones", () => {
+    const cpi = [
+      "FREQ,Frequency,REF_AREA,Reference area,UNIT_MEASURE,Unit of measure,2025,2025-12,2026-10,2026-11",
+      'M,Monthly,CL,Chile,628,"Index, 2010 = 100",,190,195.4,196.5',
+      'A,Annual,CL,Chile,771,"Year-on-year changes, in per cent",4.2,,,',
+      'M,Monthly,CL,Chile,771,"Year-on-year changes, in per cent",,3.9,4.52,4.84',
+    ].join("\r\n");
+    const out = parseBisFile(cpi, { freq: "M", areas: ["CL"], where: { UNIT_MEASURE: "771" }, keyCol: "REF_AREA", start: "2026-01" });
+    expect([...out]).toEqual([["CL", [["2026-10", 4.52], ["2026-11", 4.84]]]]);
+  });
+
+  test("exchange rates: daily averages, named by currency", () => {
+    const fx = [
+      "FREQ,REF_AREA,CURRENCY,COLLECTION,2026-11,2026-12-18,2026-12-21",
+      "D,CL,CLP,A,,1012.7,1013.92",
+      "D,CL,CLP,E,,1,1",
+      "M,CL,CLP,A,999.2,,",
+    ].join("\n");
+    const out = parseBisFile(fx, { freq: "D", areas: ["CL"], where: { COLLECTION: "A" }, keyCol: "CURRENCY", start: "2025-12-01" });
+    expect([...out]).toEqual([["CLP", [["2026-12-18", 1012.7], ["2026-12-21", 1013.92]]]]);
+  });
+
   test("fails loudly if the layout changes", () => {
-    expect(() => parsePolicyFile("a,b\n1,2", "2023-01-01")).toThrow("unexpected layout");
+    expect(() => parseBisFile("a,b\n1,2", { ...q, areas: [...q.areas] })).toThrow("unexpected layout");
+    expect(() => parseBisFile("FREQ,REF_AREA,2026-12-18\nD,JP", { ...q, areas: [...q.areas] })).toThrow("uneven rows");
   });
 });

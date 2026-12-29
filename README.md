@@ -201,13 +201,15 @@ Every covered country, and the euro area, has its own address: `/brazil`, `/germ
 | CLP spot | [BCCh API](https://si3.bcentral.cl/Siete/en/Siete/API) if configured, else [BIS](https://data.bis.org) | Same day / ~1 week | BCCh needs a free account |
 | Spot fallback (all) | [BIS US dollar exchange rates](https://data.bis.org/topics/XRU) | ~1 week behind | Free, cite the BIS |
 | Policy rates (fresh) | Fed via FRED, ECB, BoE, BoC, RBA, Riksbank, Norges Bank, SNB, BCB, NBP, BNM | Daily / at each decision | Each bank's own free API |
-| Policy rates (others) | [BIS central bank policy rates](https://data.bis.org/topics/CBPOL) | A few days to a week behind; India was 2 months behind on 2026-12-24 | China = 1-year Loan Prime Rate. When the BIS API is down, the same data comes from its [download file](https://data.bis.org/bulkdownload) |
+| Policy rates (others) | [BIS central bank policy rates](https://data.bis.org/topics/CBPOL) | A few days to a week behind; India was 2 months behind on 2026-12-24 | China = 1-year Loan Prime Rate. |
 | Taiwan policy rate | Hand-maintained in `data/static/policy-rates-manual.json` from the CBC press releases | Updated after each quarterly meeting | |
 | CPI YoY (29) | [BIS consumer prices](https://data.bis.org/topics/CPI) | Monthly, 1–2 months behind national releases | |
 | CPI YoY (Taiwan) | [DGBAS via data.gov.tw](https://data.gov.tw/en/datasets/6019) | Monthly | |
 | GDP growth, current account | [IMF World Economic Outlook](https://www.imf.org/external/datamapper) | Annual (WEO in Apr and Oct); latest full year, may be IMF estimates | |
 | 10Y yields | [FRED DGS10](https://fred.stlouisfed.org/series/DGS10) (US, daily), [ECB yield curve](https://data.ecb.europa.eu/data/datasets/YC) (euro area, daily), [OECD via FRED](https://fred.stlouisfed.org) (16 others, monthly) | | |
 | Inflation targets, meeting dates, NDF flags | Hand-maintained in `data/static/` with official source links | Rarely | |
+
+**When the BIS API is down,** policy rates, exchange rates and inflation come from its [download files](https://data.bis.org/bulkdownload) instead: the same data on a different server. The files can be a few days older than the API. On 2026-12-28 they matched the numbers the API had given earlier: all 29 inflation figures and all 251 shared days of USD/CLP.
 
 The full test results behind these choices are in [docs/coverage-matrix.md](docs/coverage-matrix.md). To change a source, edit [scripts/sources.ts](scripts/sources.ts).
 
@@ -218,7 +220,7 @@ The full test results behind these choices are in [docs/coverage-matrix.md](docs
 - **No numeric inflation target** for Taiwan, Malaysia and Singapore, so "inflation vs target" shows "No target".
 - **CLP spot is about a week behind** until the BCCh credentials are added.
 - **17 policy rates come only from the BIS** (JPY, NZD, MXN, CLP, COP, PEN, ZAR, TRY, HUF, CZK, ILS, CNY, INR, IDR, KRW, PHP, THB) and can show as stale for up to about a week after each decision.
-- **CPI is 1–2 months behind** the national releases (BIS). For example, US CPI was at September on 2026-12-22 while the BLS had already published November.
+- **CPI is 1–2 months behind** the national releases (BIS). How far behind varies by country.
 - **Some calendars are incomplete** in `meetings.json` (CNY, SGD, PHP, PEN, COP after January, INR after March). Those banks fall back to the daily staleness rule.
 - **AI summaries can still be wrong.** The checks catch invented numbers and fake links, and the fact-check catches most claims that go beyond their source, but that second reader is an AI too. The panel says so, and links every driver so readers can check.
 - **Some forward-point pips are less certain.**
