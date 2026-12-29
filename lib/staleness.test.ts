@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { addBusinessDays, businessDaysBetween } from "./dates";
-import { assessFreshness, decisionsSince, withinLimit } from "./staleness";
+import { assessFreshness, decisionsSince, keptSpotLag, withinLimit } from "./staleness";
 
 describe("business days", () => {
   test("Fri → Mon is one business day", () => {
@@ -66,5 +66,18 @@ describe("values carried over after a failed fetch", () => {
   });
   test("are dropped once past the limit", () => {
     expect(assessFreshness({ asOf: "2026-11-01", lag: { kind: "daily", businessDays: 1 }, today: "2026-12-22", carriedOver: true }).status).toBe("missing");
+  });
+});
+
+describe("an exchange rate kept after its source fails", () => {
+  const kept = (source: string, today: string) => assessFreshness({ asOf: "2026-12-15", lag: keptSpotLag(source), today, carriedOver: true, carriedReason: "HTTP 503" }).status;
+  test("BIS rates (about 7 business days behind) stay, marked stale, for 12 business days", () => {
+    expect(kept("BIS US dollar exchange rates (daily)", "2026-12-25")).toBe("stale"); // USD/CLP was dropped on this day
+    expect(kept("BIS US dollar exchange rates (daily)", "2026-12-31")).toBe("stale");
+    expect(kept("BIS US dollar exchange rates (daily)", "2027-01-04")).toBe("missing");
+  });
+  test("same-day sources keep the shorter limit", () => {
+    expect(kept("ECB euro reference rates (cross via EUR/USD)", "2026-12-24")).toBe("stale");
+    expect(kept("ECB euro reference rates (cross via EUR/USD)", "2026-12-25")).toBe("missing");
   });
 });

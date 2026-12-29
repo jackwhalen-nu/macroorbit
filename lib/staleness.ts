@@ -21,6 +21,14 @@ export type Lag =
   | { kind: "monthly"; months: number }
   | { kind: "annual" };
 
+/**
+ * The normal delay behind an exchange rate kept from an earlier run, from the source saved with it.
+ * The BIS and the Fed's weekly H.10 run about a week behind, so their last values stay valid longer.
+ */
+export function keptSpotLag(source: string): Lag {
+  return { kind: "daily", businessDays: source.startsWith("BIS ") ? 7 : source.startsWith("Federal Reserve H.10") ? 6 : 2 };
+}
+
 export const LIMITS = { dailyBusinessDays: 5, monthlyMonths: 2 } as const;
 
 export type Status = "ok" | "stale" | "missing";

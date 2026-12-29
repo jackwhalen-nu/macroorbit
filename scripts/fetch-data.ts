@@ -27,7 +27,7 @@ import {
   type PolicyRate,
   type SnapshotCurrency,
 } from "../lib/schema";
-import { assessFreshness, type Lag } from "../lib/staleness";
+import { assessFreshness, keptSpotLag, type Lag } from "../lib/staleness";
 import { loadEnv } from "./lib/env";
 import { httpConfig, scrub } from "./lib/http";
 import { FIELDS, type FetchContext, type Field, type Series } from "./providers/types";
@@ -188,7 +188,7 @@ function spotField(c: CurrencyStatic): { spot: DataPoint; history: [string, numb
   const prev = prevOf(c.code);
   const why = g.errors.join(" | ");
   if (prev?.spot.value != null && prev.spot.as_of) {
-    const f = assessFreshness({ asOf: prev.spot.as_of, lag: { kind: "daily", businessDays: 2 }, today, carriedOver: true, carriedReason: why });
+    const f = assessFreshness({ asOf: prev.spot.as_of, lag: keptSpotLag(prev.spot.source), today, carriedOver: true, carriedReason: why });
     return { spot: point(prev.spot.value, prev.spot.as_of, prev.spot.source, prev.spot.source_url, f), history: f.status === "missing" ? [] : [...prev.history_prior, ...prev.history_1y] };
   }
   return { spot: missing(`could not fetch: ${why}`), history: [] };
