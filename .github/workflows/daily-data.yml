@@ -1,4 +1,4 @@
-# Refreshes every number once each weekday and commits data/snapshot.json if anything changed.
+# Refreshes every number each weekday and commits data/snapshot.json if anything changed.
 # The commit makes Vercel rebuild the site. Free: public repos don't pay for GitHub Actions.
 name: Daily data
 
@@ -7,6 +7,11 @@ on:
     # 17:23 UTC, Monday to Friday, after the ECB publishes its rates (about 16:00 in Frankfurt).
     # Not on the hour, because GitHub delays scheduled jobs when it is busy.
     - cron: "23 17 * * 1-5"
+    # Backups: GitHub can start a scheduled job hours late or skip it (on 2026-12-28 it was almost
+    # 8 hours late). A run that finds nothing new commits nothing.
+    - cron: "47 19 * * 1-5"
+    - cron: "37 21 * * 1-5"
+    - cron: "11 23 * * 1-5"
   workflow_dispatch: # adds a "Run workflow" button on the Actions tab
     inputs:
       always_save:
@@ -26,6 +31,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main # the newest version, even if this run waited behind another one
       - uses: actions/setup-node@v7
         with:
           node-version: 24

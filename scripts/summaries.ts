@@ -215,7 +215,7 @@ if (!todo.length) {
 }
 console.log(`Writing ${todo.length} ${todo.length === 1 ? "summary" : "summaries"} with your Claude Code login (${MODEL}, ${EFFORT} effort, ${PARALLEL} at a time). Numbers from ${fmtDate(snapshot.as_of_date)}.\n`);
 if (snapshot.as_of_date < today) {
-  const how = onGitHub ? "GitHub refreshes them each weekday at about 17:30 UTC" : "Run npm run fetch-data first for today's";
+  const how = onGitHub ? "GitHub refreshes them each weekday, usually by late evening UTC" : "Run npm run fetch-data first for today's";
   console.log(`Note: these numbers are from ${snapshot.as_of_date}. ${how}.\n`);
 }
 

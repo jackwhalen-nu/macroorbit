@@ -181,7 +181,7 @@ Every covered country, and the euro area, has its own address: `/brazil`, `/germ
 
 | What | How | When |
 | --- | --- | --- |
-| **Numbers** | GitHub Actions runs [`.github/workflows/daily-data.yml`](.github/workflows/daily-data.yml): `npm run fetch-data`, then the tests, then a commit if anything changed. | Automatic, Monday to Friday around 17:30 UTC. GitHub can start it late when it's busy. |
+| **Numbers** | GitHub Actions runs [`.github/workflows/daily-data.yml`](.github/workflows/daily-data.yml): `npm run fetch-data`, then the tests, then a commit if anything changed. | Automatic, Monday to Friday. Scheduled for 17:23 UTC, with backups at 19:47, 21:37 and 23:11, because GitHub can start a job hours late or skip it. |
 | **Site** | Vercel's free Hobby plan rebuilds the static site after every commit. | Automatic, a few minutes after each commit |
 | **AI summaries** | `npm run summaries` on the author's computer | By hand, about twice a week |
 
