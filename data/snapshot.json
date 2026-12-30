@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-30T00:59:37Z",
+  "generated_at_utc": "2026-12-30T22:52:13Z",
   "as_of_date": "2026-12-30",
   "base": "USD",
   "sources": [
@@ -99,7 +99,7 @@
       "year_end_quotes": {},
       "policy_rate": {
         "value": 4.125,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "FRED: FOMC target range (DFEDTARU/DFEDTARL), midpoint",
         "source_url": "https://fred.stlouisfed.org/series/DFEDTARU",
         "stale": false,
@@ -144,13 +144,13 @@
       },
       "real_rate": {
         "value": 0.445,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-11)",
         "stale": false
       },
       "carry_vs_usd": {
         "value": 0,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: policy_rate − US policy_rate",
         "stale": false
       },
@@ -181,8 +181,8 @@
         "stale": false
       },
       "yield_10y": {
-        "value": 5.04,
-        "as_of": "2026-12-28",
+        "value": 5.07,
+        "as_of": "2026-12-29",
         "source": "FRED: 10-year Treasury constant maturity (DGS10)",
         "source_url": "https://fred.stlouisfed.org/series/DGS10",
         "stale": false
@@ -224,24 +224,23 @@
         "url": "https://www.ecb.europa.eu"
       },
       "spot": {
-        "value": 1.0662,
-        "as_of": "2026-12-29",
+        "value": 1.0597,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": -0.14,
-        "1m": -2.692,
-        "ytd": -9.26,
+        "1d": -0.61,
+        "1m": -2.726,
+        "ytd": -9.813,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 1.1766],
         ["2025-12-30", 1.1757],
         ["2025-12-31", 1.175],
         ["2026-01-02", 1.1721],
@@ -497,7 +496,8 @@
         ["2026-12-23", 1.0678],
         ["2026-12-24", 1.0695],
         ["2026-12-28", 1.0677],
-        ["2026-12-29", 1.0662]
+        ["2026-12-29", 1.0662],
+        ["2026-12-30", 1.0597]
       ],
       "history_prior": [
         ["2025-11-20", 1.1514],
@@ -524,7 +524,8 @@
         ["2025-12-19", 1.1712],
         ["2025-12-22", 1.1745],
         ["2025-12-23", 1.1786],
-        ["2025-12-24", 1.1787]
+        ["2025-12-24", 1.1787],
+        ["2025-12-29", 1.1766]
       ],
       "year_end_quotes": {
         "2025": 1.175
@@ -591,18 +592,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 1.06984,
-          "points": 36.4
+          "outright": 1.06332,
+          "points": 36.178
         },
         "12m": {
           "days": 365,
-          "outright": 1.08066,
-          "points": 144.607
+          "outright": 1.07407,
+          "points": 143.725
         }
       },
       "gdp_growth": {
@@ -620,8 +621,8 @@
         "stale": false
       },
       "yield_10y": {
-        "value": 3.918,
-        "as_of": "2026-12-28",
+        "value": 3.951,
+        "as_of": "2026-12-29",
         "source": "ECB euro area yield curve, 10Y spot rate (all euro area government bonds)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_C.SV_C_YM.SR_10Y",
         "stale": false
@@ -643,24 +644,23 @@
         "url": "https://www.boj.or.jp/en/"
       },
       "spot": {
-        "value": 162.793,
-        "as_of": "2026-12-29",
+        "value": 162.527,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": -0.135,
-        "1m": -1.997,
-        "ytd": -3.76,
+        "1d": 0.164,
+        "1m": -1.778,
+        "ytd": -3.602,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 156.357],
         ["2025-12-30", 156.06],
         ["2025-12-31", 156.672],
         ["2026-01-02", 156.932],
@@ -916,7 +916,8 @@
         ["2026-12-23", 161.763],
         ["2026-12-24", 161.954],
         ["2026-12-28", 162.574],
-        ["2026-12-29", 162.793]
+        ["2026-12-29", 162.793],
+        ["2026-12-30", 162.527]
       ],
       "history_prior": [
         ["2025-11-20", 157.608],
@@ -943,7 +944,8 @@
         ["2025-12-19", 157.232],
         ["2025-12-22", 157.318],
         ["2025-12-23", 156.024],
-        ["2025-12-24", 155.96]
+        ["2025-12-24", 155.96],
+        ["2025-12-29", 156.357]
       ],
       "year_end_quotes": {
         "2025": 156.672
@@ -1010,18 +1012,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.01,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 161.736,
-          "points": -105.742
+          "outright": 161.471,
+          "points": -105.57
         },
         "12m": {
           "days": 365,
-          "outright": 158.634,
-          "points": -415.874
+          "outright": 158.375,
+          "points": -415.194
         }
       },
       "gdp_growth": {
@@ -1062,24 +1064,23 @@
         "url": "https://www.bankofengland.co.uk"
       },
       "spot": {
-        "value": 1.27819,
-        "as_of": "2026-12-29",
+        "value": 1.26989,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": 0.007,
-        "1m": -2.588,
-        "ytd": -5.077,
+        "1d": -0.649,
+        "1m": -2.678,
+        "ytd": -5.693,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 1.34838],
         ["2025-12-30", 1.34952],
         ["2025-12-31", 1.34655],
         ["2026-01-02", 1.3443],
@@ -1335,7 +1336,8 @@
         ["2026-12-23", 1.2762],
         ["2026-12-24", 1.2775],
         ["2026-12-28", 1.2781],
-        ["2026-12-29", 1.27819]
+        ["2026-12-29", 1.27819],
+        ["2026-12-30", 1.26989]
       ],
       "history_prior": [
         ["2025-11-20", 1.30618],
@@ -1362,14 +1364,15 @@
         ["2025-12-19", 1.33699],
         ["2025-12-22", 1.34351],
         ["2025-12-23", 1.35021],
-        ["2025-12-24", 1.35033]
+        ["2025-12-24", 1.35033],
+        ["2025-12-29", 1.34838]
       ],
       "year_end_quotes": {
         "2025": 1.34655
       },
       "policy_rate": {
         "value": 4,
-        "as_of": "2026-12-24",
+        "as_of": "2026-12-29",
         "source": "Bank of England database (Bank Rate, IUDBEDR)",
         "source_url": "https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp",
         "stale": false,
@@ -1413,13 +1416,13 @@
       },
       "real_rate": {
         "value": 0.42,
-        "as_of": "2026-12-24",
+        "as_of": "2026-12-29",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-11)",
         "stale": false
       },
       "carry_vs_usd": {
         "value": -0.125,
-        "as_of": "2026-12-24",
+        "as_of": "2026-12-29",
         "source": "calc: policy_rate − US policy_rate",
         "stale": false
       },
@@ -1427,18 +1430,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 1.27859,
-          "points": 3.955
+          "outright": 1.27028,
+          "points": 3.929
         },
         "12m": {
           "days": 365,
-          "outright": 1.27975,
-          "points": 15.568
+          "outright": 1.27144,
+          "points": 15.467
         }
       },
       "gdp_growth": {
@@ -1479,24 +1482,23 @@
         "url": "https://www.snb.ch/en"
       },
       "spot": {
-        "value": 0.866817,
-        "as_of": "2026-12-29",
+        "value": 0.869114,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": -0.195,
-        "1m": -3.587,
-        "ytd": -8.553,
+        "1d": -0.264,
+        "1m": -3.328,
+        "ytd": -8.794,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 0.789818],
         ["2025-12-30", 0.790423],
         ["2025-12-31", 0.792681],
         ["2026-01-02", 0.793106],
@@ -1752,7 +1754,8 @@
         ["2026-12-23", 0.866173],
         ["2026-12-24", 0.864797],
         ["2026-12-28", 0.865131],
-        ["2026-12-29", 0.866817]
+        ["2026-12-29", 0.866817],
+        ["2026-12-30", 0.869114]
       ],
       "history_prior": [
         ["2025-11-20", 0.807191],
@@ -1779,7 +1782,8 @@
         ["2025-12-19", 0.795594],
         ["2025-12-22", 0.793189],
         ["2025-12-23", 0.787969],
-        ["2025-12-24", 0.787647]
+        ["2025-12-24", 0.787647],
+        ["2025-12-29", 0.789818]
       ],
       "year_end_quotes": {
         "2025": 0.792681
@@ -1843,18 +1847,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 0.857969,
-          "points": -88.478
+          "outright": 0.860243,
+          "points": -88.713
         },
         "12m": {
           "days": 365,
-          "outright": 0.83202,
-          "points": -347.975
+          "outright": 0.834224,
+          "points": -348.897
         }
       },
       "gdp_growth": {
@@ -1895,24 +1899,23 @@
         "url": "https://www.bankofcanada.ca"
       },
       "spot": {
-        "value": 1.43838,
-        "as_of": "2026-12-29",
+        "value": 1.44409,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": -0.238,
-        "1m": -0.966,
-        "ytd": -4.81,
+        "1d": -0.395,
+        "1m": -1.131,
+        "ytd": -5.187,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 1.36886],
         ["2025-12-30", 1.36974],
         ["2025-12-31", 1.36919],
         ["2026-01-02", 1.37335],
@@ -2168,7 +2171,8 @@
         ["2026-12-23", 1.4381],
         ["2026-12-24", 1.43637],
         ["2026-12-28", 1.43495],
-        ["2026-12-29", 1.43838]
+        ["2026-12-29", 1.43838],
+        ["2026-12-30", 1.44409]
       ],
       "history_prior": [
         ["2025-11-20", 1.40646],
@@ -2195,14 +2199,15 @@
         ["2025-12-19", 1.37935],
         ["2025-12-22", 1.37659],
         ["2025-12-23", 1.3701],
-        ["2025-12-24", 1.36829]
+        ["2025-12-24", 1.36829],
+        ["2025-12-29", 1.36886]
       ],
       "year_end_quotes": {
         "2025": 1.36919
       },
       "policy_rate": {
         "value": 2.75,
-        "as_of": "2026-12-28",
+        "as_of": "2026-12-29",
         "source": "Bank of Canada Valet API (target for the overnight rate, V39079)",
         "source_url": "https://www.bankofcanada.ca/rates/interest-rates/canadian-interest-rates/",
         "stale": false,
@@ -2247,13 +2252,13 @@
       },
       "real_rate": {
         "value": 0.39,
-        "as_of": "2026-12-28",
+        "as_of": "2026-12-29",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-11)",
         "stale": false
       },
       "carry_vs_usd": {
         "value": -1.375,
-        "as_of": "2026-12-28",
+        "as_of": "2026-12-29",
         "source": "calc: policy_rate − US policy_rate",
         "stale": false
       },
@@ -2261,18 +2266,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 1.43349,
-          "points": -48.94
+          "outright": 1.43918,
+          "points": -49.134
         },
         "12m": {
           "days": 365,
-          "outright": 1.41913,
-          "points": -192.474
+          "outright": 1.42477,
+          "points": -193.238
         }
       },
       "gdp_growth": {
@@ -2313,24 +2318,23 @@
         "url": "https://www.rba.gov.au"
       },
       "spot": {
-        "value": 0.650715,
-        "as_of": "2026-12-29",
+        "value": 0.647341,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": 0.097,
-        "1m": -2.419,
-        "ytd": -2.636,
+        "1d": -0.519,
+        "1m": -2.079,
+        "ytd": -3.141,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 0.669169],
         ["2025-12-30", 0.670183],
         ["2025-12-31", 0.668333],
         ["2026-01-02", 0.669465],
@@ -2586,7 +2590,8 @@
         ["2026-12-23", 0.649633],
         ["2026-12-24", 0.651657],
         ["2026-12-28", 0.650085],
-        ["2026-12-29", 0.650715]
+        ["2026-12-29", 0.650715],
+        ["2026-12-30", 0.647341]
       ],
       "history_prior": [
         ["2025-11-20", 0.647836],
@@ -2613,14 +2618,15 @@
         ["2025-12-19", 0.66024],
         ["2025-12-22", 0.664801],
         ["2025-12-23", 0.669393],
-        ["2025-12-24", 0.67021]
+        ["2025-12-24", 0.67021],
+        ["2025-12-29", 0.669169]
       ],
       "year_end_quotes": {
         "2025": 0.668333
       },
       "policy_rate": {
         "value": 4.85,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "Reserve Bank of Australia, table F1 (cash rate target)",
         "source_url": "https://www.rba.gov.au/statistics/cash-rate/",
         "stale": false,
@@ -2668,13 +2674,13 @@
       },
       "real_rate": {
         "value": 0.93,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-09)",
         "stale": false
       },
       "carry_vs_usd": {
         "value": 0.725,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: policy_rate − US policy_rate",
         "stale": false
       },
@@ -2682,18 +2688,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 0.64955,
-          "points": -11.653
+          "outright": 0.646182,
+          "points": -11.592
         },
         "12m": {
           "days": 365,
-          "outright": 0.646156,
-          "points": -45.59
+          "outright": 0.642806,
+          "points": -45.354
         }
       },
       "gdp_growth": {
@@ -2734,24 +2740,23 @@
         "url": "https://www.rbnz.govt.nz"
       },
       "spot": {
-        "value": 0.536642,
-        "as_of": "2026-12-29",
+        "value": 0.53496,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": -0.216,
-        "1m": -2.095,
-        "ytd": -6.921,
+        "1d": -0.313,
+        "1m": -1.444,
+        "ytd": -7.213,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 0.579747],
         ["2025-12-30", 0.579791],
         ["2025-12-31", 0.576545],
         ["2026-01-02", 0.576908],
@@ -3007,7 +3012,8 @@
         ["2026-12-23", 0.537392],
         ["2026-12-24", 0.538657],
         ["2026-12-28", 0.537802],
-        ["2026-12-29", 0.536642]
+        ["2026-12-29", 0.536642],
+        ["2026-12-30", 0.53496]
       ],
       "history_prior": [
         ["2025-11-20", 0.561438],
@@ -3034,7 +3040,8 @@
         ["2025-12-19", 0.573835],
         ["2025-12-22", 0.579056],
         ["2025-12-23", 0.583785],
-        ["2025-12-24", 0.583601]
+        ["2025-12-24", 0.583601],
+        ["2025-12-29", 0.579747]
       ],
       "year_end_quotes": {
         "2025": 0.576545
@@ -3101,18 +3108,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 0.53814,
-          "points": 14.981
+          "outright": 0.536453,
+          "points": 14.934
         },
         "12m": {
           "days": 365,
-          "outright": 0.542582,
-          "points": 59.404
+          "outright": 0.540882,
+          "points": 59.218
         }
       },
       "gdp_growth": {
@@ -3153,24 +3160,23 @@
         "url": "https://www.riksbank.se/en-gb/"
       },
       "spot": {
-        "value": 10.5402,
-        "as_of": "2026-12-29",
+        "value": 10.5997,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": -0.18,
-        "1m": -2.952,
-        "ytd": -12.622,
+        "1d": -0.561,
+        "1m": -2.73,
+        "ytd": -13.113,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 9.19259],
         ["2025-12-30", 9.20133],
         ["2025-12-31", 9.20979],
         ["2026-01-02", 9.22148],
@@ -3426,7 +3432,8 @@
         ["2026-12-23", 10.5109],
         ["2026-12-24", 10.5077],
         ["2026-12-28", 10.5212],
-        ["2026-12-29", 10.5402]
+        ["2026-12-29", 10.5402],
+        ["2026-12-30", 10.5997]
       ],
       "history_prior": [
         ["2025-11-20", 9.55315],
@@ -3453,14 +3460,15 @@
         ["2025-12-19", 9.31011],
         ["2025-12-22", 9.24308],
         ["2025-12-23", 9.18038],
-        ["2025-12-24", 9.1673]
+        ["2025-12-24", 9.1673],
+        ["2025-12-29", 9.19259]
       ],
       "year_end_quotes": {
         "2025": 9.20979
       },
       "policy_rate": {
         "value": 2,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "Sveriges Riksbank API (policy rate, SECBREPOEFF)",
         "source_url": "https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/",
         "stale": false,
@@ -3504,13 +3512,13 @@
       },
       "real_rate": {
         "value": 0.13,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-11)",
         "stale": false
       },
       "carry_vs_usd": {
         "value": -2.125,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: policy_rate − US policy_rate",
         "stale": false
       },
@@ -3518,18 +3526,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 10.4848,
-          "points": -554.233
+          "outright": 10.544,
+          "points": -557.361
         },
         "12m": {
           "days": 365,
-          "outright": 10.3222,
-          "points": -2179.738
+          "outright": 10.3805,
+          "points": -2192.042
         }
       },
       "gdp_growth": {
@@ -3570,24 +3578,23 @@
         "url": "https://www.norges-bank.no/en/"
       },
       "spot": {
-        "value": 9.98265,
-        "as_of": "2026-12-29",
+        "value": 10.0241,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": -0.278,
-        "1m": -2.313,
-        "ytd": 0.966,
+        "1d": -0.414,
+        "1m": -1.893,
+        "ytd": 0.549,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 10.0518],
         ["2025-12-30", 10.0587],
         ["2025-12-31", 10.0791],
         ["2026-01-02", 10.0661],
@@ -3843,7 +3850,8 @@
         ["2026-12-23", 9.95037],
         ["2026-12-24", 9.97101],
         ["2026-12-28", 9.95486],
-        ["2026-12-29", 9.98265]
+        ["2026-12-29", 9.98265],
+        ["2026-12-30", 10.0241]
       ],
       "history_prior": [
         ["2025-11-20", 10.1967],
@@ -3870,14 +3878,15 @@
         ["2025-12-19", 10.1733],
         ["2025-12-22", 10.1213],
         ["2025-12-23", 10.0535],
-        ["2025-12-24", 10.0144]
+        ["2025-12-24", 10.0144],
+        ["2025-12-29", 10.0518]
       ],
       "year_end_quotes": {
         "2025": 10.0791
       },
       "policy_rate": {
         "value": 4.5,
-        "as_of": "2026-12-28",
+        "as_of": "2026-12-29",
         "source": "Norges Bank data API (key policy rate)",
         "source_url": "https://www.norges-bank.no/en/topics/Monetary-policy/Policy-rate/",
         "stale": false,
@@ -3922,13 +3931,13 @@
       },
       "real_rate": {
         "value": 1.23,
-        "as_of": "2026-12-28",
+        "as_of": "2026-12-29",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-11)",
         "stale": false
       },
       "carry_vs_usd": {
         "value": 0.375,
-        "as_of": "2026-12-28",
+        "as_of": "2026-12-29",
         "source": "calc: policy_rate − US policy_rate",
         "stale": false
       },
@@ -3936,18 +3945,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 9.99191,
-          "points": 92.632
+          "outright": 10.0334,
+          "points": 93.017
         },
         "12m": {
           "days": 365,
-          "outright": 10.0191,
-          "points": 364.312
+          "outright": 10.0607,
+          "points": 365.825
         }
       },
       "gdp_growth": {
@@ -3988,24 +3997,23 @@
         "url": "https://www.bcb.gov.br/en"
       },
       "spot": {
-        "value": 5.68036,
-        "as_of": "2026-12-29",
+        "value": 5.67179,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": -0.046,
-        "1m": -3.203,
-        "ytd": -3.566,
+        "1d": 0.151,
+        "1m": -1.983,
+        "ytd": -3.42,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 5.57071],
         ["2025-12-30", 5.52258],
         ["2025-12-31", 5.47779],
         ["2026-01-02", 5.43836],
@@ -4261,7 +4269,8 @@
         ["2026-12-23", 5.65199],
         ["2026-12-24", 5.64918],
         ["2026-12-28", 5.67772],
-        ["2026-12-29", 5.68036]
+        ["2026-12-29", 5.68036],
+        ["2026-12-30", 5.67179]
       ],
       "history_prior": [
         ["2025-11-20", 5.33108],
@@ -4288,7 +4297,8 @@
         ["2025-12-19", 5.52954],
         ["2025-12-22", 5.52942],
         ["2025-12-23", 5.58722],
-        ["2025-12-24", 5.521]
+        ["2025-12-24", 5.521],
+        ["2025-12-29", 5.57071]
       ],
       "year_end_quotes": {
         "2025": 5.47779
@@ -4357,18 +4367,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 5.81565,
-          "points": 1352.885
+          "outright": 5.80687,
+          "points": 1350.844
         },
         "12m": {
           "days": 365,
-          "outright": 6.21244,
-          "points": 5320.752
+          "outright": 6.20306,
+          "points": 5312.725
         }
       },
       "gdp_growth": {
@@ -4409,24 +4419,23 @@
         "url": "https://www.banxico.org.mx"
       },
       "spot": {
-        "value": 19.8971,
-        "as_of": "2026-12-29",
+        "value": 19.9287,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": 0.305,
-        "1m": -1.935,
-        "ytd": -9.671,
+        "1d": -0.159,
+        "1m": -1.155,
+        "ytd": -9.814,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 17.9328],
         ["2025-12-30", 17.9644],
         ["2025-12-31", 17.9728],
         ["2026-01-02", 17.9399],
@@ -4682,7 +4691,8 @@
         ["2026-12-23", 20.0453],
         ["2026-12-24", 19.9364],
         ["2026-12-28", 19.9578],
-        ["2026-12-29", 19.8971]
+        ["2026-12-29", 19.8971],
+        ["2026-12-30", 19.9287]
       ],
       "history_prior": [
         ["2025-11-20", 18.3713],
@@ -4709,7 +4719,8 @@
         ["2025-12-19", 18.015],
         ["2025-12-22", 18.0024],
         ["2025-12-23", 17.9441],
-        ["2025-12-24", 17.9024]
+        ["2025-12-24", 17.9024],
+        ["2025-12-29", 17.9328]
       ],
       "year_end_quotes": {
         "2025": 17.9728
@@ -4776,18 +4787,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 20.0017,
-          "points": 1046.244
+          "outright": 20.0335,
+          "points": 1047.906
         },
         "12m": {
           "days": 365,
-          "outright": 20.3086,
-          "points": 4114.766
+          "outright": 20.3408,
+          "points": 4121.301
         }
       },
       "gdp_growth": {
@@ -5633,18 +5644,18 @@
         "url": "https://www.bcrp.gob.pe/en"
       },
       "spot": {
-        "value": 3.4986,
-        "as_of": "2026-12-28",
+        "value": 3.5051,
+        "as_of": "2026-12-29",
         "source": "BCRP interbank USD/PEN, sell (PD04638PD)",
         "source_url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04638PD/html",
         "stale": false
       },
       "moves_pct": {
-        "1d": -0.197,
-        "1m": -1.1,
-        "ytd": -3.859,
+        "1d": -0.185,
+        "1m": -1.284,
+        "ytd": -4.037,
         "from": {
-          "1d": "2026-12-24",
+          "1d": "2026-12-28",
           "1m": "2026-11-27",
           "ytd": "2025-12-31"
         }
@@ -5895,7 +5906,8 @@
         ["2026-12-22", 3.4901],
         ["2026-12-23", 3.4956],
         ["2026-12-24", 3.4917],
-        ["2026-12-28", 3.4986]
+        ["2026-12-28", 3.4986],
+        ["2026-12-29", 3.5051]
       ],
       "history_prior": [
         ["2025-11-20", 3.3811],
@@ -5985,18 +5997,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-28",
+        "as_of": "2026-12-29",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 3.50185,
-          "points": 32.465
+          "outright": 3.50835,
+          "points": 32.525
         },
         "12m": {
           "days": 365,
-          "outright": 3.51137,
-          "points": 127.68
+          "outright": 3.51789,
+          "points": 127.917
         }
       },
       "gdp_growth": {
@@ -6037,24 +6049,23 @@
         "url": "https://www.resbank.co.za"
       },
       "spot": {
-        "value": 17.8846,
-        "as_of": "2026-12-29",
+        "value": 17.9399,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": -0.111,
-        "1m": -3.068,
-        "ytd": -7.473,
+        "1d": -0.308,
+        "1m": -2.725,
+        "ytd": -7.759,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 16.6556],
         ["2025-12-30", 16.6344],
         ["2025-12-31", 16.548],
         ["2026-01-02", 16.514],
@@ -6310,7 +6321,8 @@
         ["2026-12-23", 17.7864],
         ["2026-12-24", 17.7504],
         ["2026-12-28", 17.8648],
-        ["2026-12-29", 17.8846]
+        ["2026-12-29", 17.8846],
+        ["2026-12-30", 17.9399]
       ],
       "history_prior": [
         ["2025-11-20", 17.2388],
@@ -6337,7 +6349,8 @@
         ["2025-12-19", 16.7764],
         ["2025-12-22", 16.6993],
         ["2025-12-23", 16.6345],
-        ["2025-12-24", 16.6362]
+        ["2025-12-24", 16.6362],
+        ["2025-12-29", 16.6556]
       ],
       "year_end_quotes": {
         "2025": 16.548
@@ -6403,18 +6416,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 18.0229,
-          "points": 1382.972
+          "outright": 18.0786,
+          "points": 1387.249
         },
         "12m": {
           "days": 365,
-          "outright": 18.4285,
-          "points": 5439.083
+          "outright": 18.4855,
+          "points": 5455.901
         }
       },
       "gdp_growth": {
@@ -6455,24 +6468,23 @@
         "url": "https://www.tcmb.gov.tr"
       },
       "spot": {
-        "value": 51.6773,
-        "as_of": "2026-12-29",
+        "value": 51.7023,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": -0.057,
-        "1m": -1.723,
-        "ytd": -16.859,
+        "1d": -0.048,
+        "1m": -1.721,
+        "ytd": -16.899,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 42.9355],
         ["2025-12-30", 42.9231],
         ["2025-12-31", 42.9649],
         ["2026-01-02", 43.0281],
@@ -6728,7 +6740,8 @@
         ["2026-12-23", 51.4632],
         ["2026-12-24", 51.604],
         ["2026-12-28", 51.648],
-        ["2026-12-29", 51.6773]
+        ["2026-12-29", 51.6773],
+        ["2026-12-30", 51.7023]
       ],
       "history_prior": [
         ["2025-11-20", 42.3702],
@@ -6755,7 +6768,8 @@
         ["2025-12-19", 42.8092],
         ["2025-12-22", 42.8093],
         ["2025-12-23", 42.8299],
-        ["2025-12-24", 42.8499]
+        ["2025-12-24", 42.8499],
+        ["2025-12-29", 42.9355]
       ],
       "year_end_quotes": {
         "2025": 42.9649
@@ -6821,18 +6835,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 55.7533,
-          "points": 40760.011
+          "outright": 55.7803,
+          "points": 40779.729
         },
         "12m": {
           "days": 365,
-          "outright": 67.7078,
-          "points": 160304.778
+          "outright": 67.7405,
+          "points": 160382.328
         }
       },
       "gdp_growth": {
@@ -6873,24 +6887,23 @@
         "url": "https://nbp.pl/en/"
       },
       "spot": {
-        "value": 4.15963,
-        "as_of": "2026-12-29",
+        "value": 4.18939,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": 0.04,
-        "1m": -1.973,
-        "ytd": -13.638,
+        "1d": -0.71,
+        "1m": -1.97,
+        "ytd": -14.251,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 3.59468],
         ["2025-12-30", 3.59471],
         ["2025-12-31", 3.59234],
         ["2026-01-02", 3.59381],
@@ -7146,7 +7159,8 @@
         ["2026-12-23", 4.15106],
         ["2026-12-24", 4.13679],
         ["2026-12-28", 4.16128],
-        ["2026-12-29", 4.15963]
+        ["2026-12-29", 4.15963],
+        ["2026-12-30", 4.18939]
       ],
       "history_prior": [
         ["2025-11-20", 3.67553],
@@ -7173,7 +7187,8 @@
         ["2025-12-19", 3.59503],
         ["2025-12-22", 3.58774],
         ["2025-12-23", 3.5907],
-        ["2025-12-24", 3.5747]
+        ["2025-12-24", 3.5747],
+        ["2025-12-29", 3.59468]
       ],
       "year_end_quotes": {
         "2025": 3.59234
@@ -7238,18 +7253,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 4.15577,
-          "points": -38.598
+          "outright": 4.1855,
+          "points": -38.875
         },
         "12m": {
           "days": 365,
-          "outright": 4.14445,
-          "points": -151.804
+          "outright": 4.1741,
+          "points": -152.89
         }
       },
       "gdp_growth": {
@@ -7290,24 +7305,23 @@
         "url": "https://www.mnb.hu/web/en"
       },
       "spot": {
-        "value": 342.666,
-        "as_of": "2026-12-29",
+        "value": 343.003,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": -0.004,
-        "1m": -1.526,
-        "ytd": -4.342,
+        "1d": -0.098,
+        "1m": -1.075,
+        "ytd": -4.436,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 329.339],
         ["2025-12-30", 328.273],
         ["2025-12-31", 327.787],
         ["2026-01-02", 327.259],
@@ -7563,7 +7577,8 @@
         ["2026-12-23", 343.538],
         ["2026-12-24", 341.823],
         ["2026-12-28", 342.652],
-        ["2026-12-29", 342.666]
+        ["2026-12-29", 342.666],
+        ["2026-12-30", 343.003]
       ],
       "history_prior": [
         ["2025-11-20", 332.204],
@@ -7590,7 +7605,8 @@
         ["2025-12-19", 330.26],
         ["2025-12-22", 330.251],
         ["2025-12-23", 331.775],
-        ["2025-12-24", 330.474]
+        ["2025-12-24", 330.474],
+        ["2025-12-29", 329.339]
       ],
       "year_end_quotes": {
         "2025": 327.787
@@ -7658,18 +7674,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.01,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 343.832,
-          "points": 116.589
+          "outright": 344.17,
+          "points": 116.704
         },
         "12m": {
           "days": 365,
-          "outright": 347.251,
-          "points": 458.533
+          "outright": 347.593,
+          "points": 458.984
         }
       },
       "gdp_growth": {
@@ -7710,24 +7726,23 @@
         "url": "https://www.cnb.cz/en/"
       },
       "spot": {
-        "value": 23.0201,
-        "as_of": "2026-12-29",
+        "value": 23.1094,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": -0.246,
-        "1m": -3.125,
-        "ytd": -10.395,
+        "1d": -0.386,
+        "1m": -3.044,
+        "ytd": -10.741,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 20.6366],
         ["2025-12-30", 20.6303],
         ["2025-12-31", 20.6272],
         ["2026-01-02", 20.6271],
@@ -7983,7 +7998,8 @@
         ["2026-12-23", 22.9163],
         ["2026-12-24", 22.9014],
         ["2026-12-28", 22.9634],
-        ["2026-12-29", 23.0201]
+        ["2026-12-29", 23.0201],
+        ["2026-12-30", 23.1094]
       ],
       "history_prior": [
         ["2025-11-20", 20.9997],
@@ -8010,7 +8026,8 @@
         ["2025-12-19", 20.7676],
         ["2025-12-22", 20.7067],
         ["2025-12-23", 20.6355],
-        ["2025-12-24", 20.5913]
+        ["2025-12-24", 20.5913],
+        ["2025-12-29", 20.6366]
       ],
       "year_end_quotes": {
         "2025": 20.6272
@@ -8076,18 +8093,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 23.013,
-          "points": -7.12
+          "outright": 23.1023,
+          "points": -7.148
         },
         "12m": {
           "days": 365,
-          "outright": 22.9921,
-          "points": -28.004
+          "outright": 23.0813,
+          "points": -28.112
         }
       },
       "gdp_growth": {
@@ -8128,24 +8145,23 @@
         "url": "https://www.boi.org.il/en/"
       },
       "spot": {
-        "value": 3.31955,
-        "as_of": "2026-12-29",
+        "value": 3.32273,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": 0.161,
-        "1m": -0.306,
-        "ytd": -3.932,
+        "1d": -0.096,
+        "1m": -0.356,
+        "ytd": -4.024,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 3.19607],
         ["2025-12-30", 3.18406],
         ["2025-12-31", 3.18902],
         ["2026-01-02", 3.17499],
@@ -8401,7 +8417,8 @@
         ["2026-12-23", 3.30858],
         ["2026-12-24", 3.30276],
         ["2026-12-28", 3.3249],
-        ["2026-12-29", 3.31955]
+        ["2026-12-29", 3.31955],
+        ["2026-12-30", 3.32273]
       ],
       "history_prior": [
         ["2025-11-20", 3.25682],
@@ -8428,7 +8445,8 @@
         ["2025-12-19", 3.21354],
         ["2025-12-22", 3.20289],
         ["2025-12-23", 3.19778],
-        ["2025-12-24", 3.18266]
+        ["2025-12-24", 3.18266],
+        ["2025-12-29", 3.19607]
       ],
       "year_end_quotes": {
         "2025": 3.18902
@@ -8496,18 +8514,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 3.31236,
-          "points": -71.874
+          "outright": 3.31554,
+          "points": -71.943
         },
         "12m": {
           "days": 365,
-          "outright": 3.29128,
-          "points": -282.673
+          "outright": 3.29444,
+          "points": -282.943
         }
       },
       "gdp_growth": {
@@ -8549,24 +8567,23 @@
         "url": "https://www.pbc.gov.cn/en/3688006/index.html"
       },
       "spot": {
-        "value": 6.67258,
-        "as_of": "2026-12-29",
+        "value": 6.66207,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": 0.157,
-        "1m": -0.273,
-        "ytd": 4.922,
+        "1d": 0.158,
+        "1m": -0.144,
+        "ytd": 5.088,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 7.00646],
         ["2025-12-30", 6.99294],
         ["2025-12-31", 7.00102],
         ["2026-01-02", 6.99369],
@@ -8822,7 +8839,8 @@
         ["2026-12-23", 6.70303],
         ["2026-12-24", 6.6791],
         ["2026-12-28", 6.68306],
-        ["2026-12-29", 6.67258]
+        ["2026-12-29", 6.67258],
+        ["2026-12-30", 6.66207]
       ],
       "history_prior": [
         ["2025-11-20", 7.11377],
@@ -8849,7 +8867,8 @@
         ["2025-12-19", 7.04107],
         ["2025-12-22", 7.03704],
         ["2025-12-23", 7.02808],
-        ["2025-12-24", 7.01442]
+        ["2025-12-24", 7.01442],
+        ["2025-12-29", 7.00646]
       ],
       "year_end_quotes": {
         "2025": 7.00102
@@ -8910,18 +8929,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 6.654,
-          "points": -185.751
+          "outright": 6.64352,
+          "points": -185.458
         },
         "12m": {
           "days": 365,
-          "outright": 6.59953,
-          "points": -730.538
+          "outright": 6.58913,
+          "points": -729.387
         }
       },
       "gdp_growth": {
@@ -8962,24 +8981,23 @@
         "url": "https://www.rbi.org.in"
       },
       "spot": {
-        "value": 93.5725,
-        "as_of": "2026-12-29",
+        "value": 93.6798,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": -0.082,
-        "1m": -0.608,
-        "ytd": -3.957,
+        "1d": -0.115,
+        "1m": -1.465,
+        "ytd": -4.067,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 89.8997],
         ["2025-12-30", 89.8018],
         ["2025-12-31", 89.8694],
         ["2026-01-02", 90.1962],
@@ -9235,7 +9253,8 @@
         ["2026-12-23", 92.8498],
         ["2026-12-24", 92.8943],
         ["2026-12-28", 93.4958],
-        ["2026-12-29", 93.5725]
+        ["2026-12-29", 93.5725],
+        ["2026-12-30", 93.6798]
       ],
       "history_prior": [
         ["2025-11-20", 88.7129],
@@ -9262,7 +9281,8 @@
         ["2025-12-19", 89.6977],
         ["2025-12-22", 89.6467],
         ["2025-12-23", 89.5536],
-        ["2025-12-24", 89.7391]
+        ["2025-12-24", 89.7391],
+        ["2025-12-29", 89.8997]
       ],
       "year_end_quotes": {
         "2025": 89.8694
@@ -9327,19 +9347,19 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.01,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": true,
         "stale_reason": "uses a stale input: decision on 2026-12-04 may not be reflected yet in BIS central bank policy rates (data as of 2026-10-19)",
         "3m": {
           "days": 90,
-          "outright": 93.8909,
-          "points": 31.837
+          "outright": 93.9985,
+          "points": 31.874
         },
         "12m": {
           "days": 365,
-          "outright": 94.8246,
-          "points": 125.212
+          "outright": 94.9334,
+          "points": 125.356
         }
       },
       "gdp_growth": {
@@ -9380,24 +9400,23 @@
         "url": "https://www.bi.go.id/en/"
       },
       "spot": {
-        "value": 18471.6,
-        "as_of": "2026-12-29",
+        "value": 18500.3,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": -0.128,
-        "1m": -0.506,
-        "ytd": -9.506,
+        "1d": -0.155,
+        "1m": -0.573,
+        "ytd": -9.647,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 16771.1],
         ["2025-12-30", 16765.3],
         ["2025-12-31", 16715.6],
         ["2026-01-02", 16716.2],
@@ -9653,7 +9672,8 @@
         ["2026-12-23", 18425.7],
         ["2026-12-24", 18428.9],
         ["2026-12-28", 18448],
-        ["2026-12-29", 18471.6]
+        ["2026-12-29", 18471.6],
+        ["2026-12-30", 18500.3]
       ],
       "history_prior": [
         ["2025-11-20", 16748.9],
@@ -9680,7 +9700,8 @@
         ["2025-12-19", 16735.5],
         ["2025-12-22", 16776],
         ["2025-12-23", 16786.9],
-        ["2025-12-24", 16747.5]
+        ["2025-12-24", 16747.5],
+        ["2025-12-29", 16771.1]
       ],
       "year_end_quotes": {
         "2025": 16715.6
@@ -9749,18 +9770,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 1,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 18568.7,
-          "points": 97.129
+          "outright": 18597.6,
+          "points": 97.28
         },
         "12m": {
           "days": 365,
-          "outright": 18853.6,
-          "points": 381.997
+          "outright": 18882.9,
+          "points": 382.59
         }
       },
       "gdp_growth": {
@@ -9801,24 +9822,23 @@
         "url": "https://www.bok.or.kr/eng/"
       },
       "spot": {
-        "value": 1331.27,
-        "as_of": "2026-12-29",
+        "value": 1333.4,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": 0.611,
-        "1m": 0.273,
-        "ytd": 8.483,
+        "1d": -0.16,
+        "1m": -0.188,
+        "ytd": 8.31,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 1437.15],
         ["2025-12-30", 1443.95],
         ["2025-12-31", 1444.2],
         ["2026-01-02", 1444.87],
@@ -10074,7 +10094,8 @@
         ["2026-12-23", 1338.7],
         ["2026-12-24", 1334.75],
         ["2026-12-28", 1339.4],
-        ["2026-12-29", 1331.27]
+        ["2026-12-29", 1331.27],
+        ["2026-12-30", 1333.4]
       ],
       "history_prior": [
         ["2025-11-20", 1469.35],
@@ -10101,7 +10122,8 @@
         ["2025-12-19", 1478.72],
         ["2025-12-22", 1480.39],
         ["2025-12-23", 1480.88],
-        ["2025-12-24", 1448.24]
+        ["2025-12-24", 1448.24],
+        ["2025-12-29", 1437.15]
       ],
       "year_end_quotes": {
         "2025": 1444.2
@@ -10168,18 +10190,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 1,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 1328.39,
-          "points": -2.882
+          "outright": 1330.51,
+          "points": -2.887
         },
         "12m": {
           "days": 365,
-          "outright": 1319.93,
-          "points": -11.336
+          "outright": 1322.05,
+          "points": -11.354
         }
       },
       "gdp_growth": {
@@ -10631,24 +10653,23 @@
         "url": "https://www.bsp.gov.ph"
       },
       "spot": {
-        "value": 64.2591,
-        "as_of": "2026-12-29",
+        "value": 64.3342,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": 0.3,
-        "1m": -0.825,
-        "ytd": -8.262,
+        "1d": -0.117,
+        "1m": -0.906,
+        "ytd": -8.369,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 58.8645],
         ["2025-12-30", 58.8296],
         ["2025-12-31", 58.9498],
         ["2026-01-02", 58.8474],
@@ -10904,7 +10925,8 @@
         ["2026-12-23", 64.2358],
         ["2026-12-24", 64.1047],
         ["2026-12-28", 64.4516],
-        ["2026-12-29", 64.2591]
+        ["2026-12-29", 64.2591],
+        ["2026-12-30", 64.3342]
       ],
       "history_prior": [
         ["2025-11-20", 59.0481],
@@ -10931,7 +10953,8 @@
         ["2025-12-19", 58.6971],
         ["2025-12-22", 58.7169],
         ["2025-12-23", 58.824],
-        ["2025-12-24", 58.7673]
+        ["2025-12-24", 58.7673],
+        ["2025-12-29", 58.8645]
       ],
       "year_end_quotes": {
         "2025": 58.9498
@@ -11001,18 +11024,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 64.5175,
-          "points": 258.388
+          "outright": 64.5929,
+          "points": 258.69
         },
         "12m": {
           "days": 365,
-          "outright": 65.2753,
-          "points": 1016.212
+          "outright": 65.3516,
+          "points": 1017.4
         }
       },
       "gdp_growth": {
@@ -11053,24 +11076,23 @@
         "url": "https://www.bot.or.th/en/home.html"
       },
       "spot": {
-        "value": 33.9749,
-        "as_of": "2026-12-29",
+        "value": 34.0049,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": 0.193,
-        "1m": -0.132,
-        "ytd": -6.77,
+        "1d": -0.088,
+        "1m": -0.324,
+        "ytd": -6.852,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 31.4397],
         ["2025-12-30", 31.4153],
         ["2025-12-31", 31.6749],
         ["2026-01-02", 31.3898],
@@ -11326,7 +11348,8 @@
         ["2026-12-23", 34.0401],
         ["2026-12-24", 33.9102],
         ["2026-12-28", 34.0405],
-        ["2026-12-29", 33.9749]
+        ["2026-12-29", 33.9749],
+        ["2026-12-30", 34.0049]
       ],
       "history_prior": [
         ["2025-11-20", 32.4249],
@@ -11353,7 +11376,8 @@
         ["2025-12-19", 31.46],
         ["2025-12-22", 31.1503],
         ["2025-12-23", 31.1098],
-        ["2025-12-24", 31.0452]
+        ["2025-12-24", 31.0452],
+        ["2025-12-29", 31.4397]
       ],
       "year_end_quotes": {
         "2025": 31.6749
@@ -11418,19 +11442,19 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.01,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": true,
         "stale_reason": "uses a stale input: decision on 2026-12-23 may not be reflected yet in BIS central bank policy rates (data as of 2026-12-17)",
         "3m": {
           "days": 90,
-          "outright": 33.7122,
-          "points": -26.272
+          "outright": 33.7419,
+          "points": -26.295
         },
         "12m": {
           "days": 365,
-          "outright": 32.9417,
-          "points": -103.325
+          "outright": 32.9707,
+          "points": -103.416
         }
       },
       "gdp_growth": {
@@ -11471,24 +11495,23 @@
         "url": "https://www.bnm.gov.my"
       },
       "spot": {
-        "value": 4.15954,
-        "as_of": "2026-12-29",
+        "value": 4.1675,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": 0.19,
-        "1m": -0.891,
-        "ytd": -2.44,
+        "1d": -0.191,
+        "1m": -1.019,
+        "ytd": -2.627,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 4.06],
         ["2025-12-30", 4.04704],
         ["2025-12-31", 4.05804],
         ["2026-01-02", 4.05401],
@@ -11744,7 +11767,8 @@
         ["2026-12-23", 4.16998],
         ["2026-12-24", 4.15905],
         ["2026-12-28", 4.16746],
-        ["2026-12-29", 4.15954]
+        ["2026-12-29", 4.15954],
+        ["2026-12-30", 4.1675]
       ],
       "history_prior": [
         ["2025-11-20", 4.15651],
@@ -11771,7 +11795,8 @@
         ["2025-12-19", 4.07702],
         ["2025-12-22", 4.07799],
         ["2025-12-23", 4.06397],
-        ["2025-12-24", 4.04496]
+        ["2025-12-24", 4.04496],
+        ["2025-12-29", 4.06]
       ],
       "year_end_quotes": {
         "2025": 4.05804
@@ -11837,18 +11862,18 @@
         "basis": "theoretical",
         "day_count": "ACT/360",
         "pip": 0.0001,
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "source": "calc: spot × (1 + i_quote·t)/(1 + i_base·t), policy rates, t = days/360",
         "stale": false,
         "3m": {
           "days": 90,
-          "outright": 4.14539,
-          "points": -141.525
+          "outright": 4.15332,
+          "points": -141.796
         },
         "12m": {
           "days": 365,
-          "outright": 4.10388,
-          "points": -556.602
+          "outright": 4.11173,
+          "points": -557.667
         }
       },
       "gdp_growth": {
@@ -11889,24 +11914,23 @@
         "url": "https://www.mas.gov.sg"
       },
       "spot": {
-        "value": 1.30032,
-        "as_of": "2026-12-29",
+        "value": 1.30226,
+        "as_of": "2026-12-30",
         "source": "ECB euro reference rates (cross via EUR/USD)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/EXR",
         "stale": false
       },
       "moves_pct": {
-        "1d": 0.061,
-        "1m": -0.811,
-        "ytd": -1.137,
+        "1d": -0.149,
+        "1m": -0.816,
+        "ytd": -1.285,
         "from": {
-          "1d": "2026-12-28",
-          "1m": "2026-11-27",
+          "1d": "2026-12-29",
+          "1m": "2026-11-30",
           "ytd": "2025-12-31"
         }
       },
       "history_1y": [
-        ["2025-12-29", 1.28523],
         ["2025-12-30", 1.28392],
         ["2025-12-31", 1.28553],
         ["2026-01-02", 1.28632],
@@ -12162,7 +12186,8 @@
         ["2026-12-23", 1.30118],
         ["2026-12-24", 1.29911],
         ["2026-12-28", 1.30111],
-        ["2026-12-29", 1.30032]
+        ["2026-12-29", 1.30032],
+        ["2026-12-30", 1.30226]
       ],
       "history_prior": [
         ["2025-11-20", 1.30754],
@@ -12189,7 +12214,8 @@
         ["2025-12-19", 1.29295],
         ["2025-12-22", 1.28991],
         ["2025-12-23", 1.28568],
-        ["2025-12-24", 1.28404]
+        ["2025-12-24", 1.28404],
+        ["2025-12-29", 1.28523]
       ],
       "year_end_quotes": {
         "2025": 1.28553
