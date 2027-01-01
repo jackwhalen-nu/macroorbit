@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2027-01-01T03:47:27Z",
+  "generated_at_utc": "2027-01-01T22:51:50Z",
   "as_of_date": "2027-01-01",
   "base": "USD",
   "sources": [
@@ -99,7 +99,7 @@
       "year_end_quotes": {},
       "policy_rate": {
         "value": 4.125,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "source": "FRED: FOMC target range (DFEDTARU/DFEDTARL), midpoint",
         "source_url": "https://fred.stlouisfed.org/series/DFEDTARU",
         "stale": false,
@@ -144,13 +144,13 @@
       },
       "real_rate": {
         "value": 0.445,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-11)",
         "stale": false
       },
       "carry_vs_usd": {
         "value": 0,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "source": "calc: policy_rate − US policy_rate",
         "stale": false
       },
@@ -3895,7 +3895,7 @@
       },
       "policy_rate": {
         "value": 4.5,
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-31",
         "source": "Norges Bank data API (key policy rate)",
         "source_url": "https://www.norges-bank.no/en/topics/Monetary-policy/Policy-rate/",
         "stale": false,
@@ -3940,13 +3940,13 @@
       },
       "real_rate": {
         "value": 1.23,
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-31",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-11)",
         "stale": false
       },
       "carry_vs_usd": {
         "value": 0.375,
-        "as_of": "2026-12-30",
+        "as_of": "2026-12-31",
         "source": "calc: policy_rate − US policy_rate",
         "stale": false
       },
@@ -4315,9 +4315,9 @@
       },
       "policy_rate": {
         "value": 13.75,
-        "as_of": "2026-12-21",
-        "source": "BIS central bank policy rates",
-        "source_url": "https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.BR",
+        "as_of": "2027-01-01",
+        "source": "Banco Central do Brasil SGS (Selic target, series 432)",
+        "source_url": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements",
         "stale": false,
         "rate_name": "Selic target",
         "last_change": {
@@ -4363,13 +4363,13 @@
       },
       "real_rate": {
         "value": 8.93,
-        "as_of": "2026-12-21",
+        "as_of": "2027-01-01",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-11)",
         "stale": false
       },
       "carry_vs_usd": {
         "value": 9.625,
-        "as_of": "2026-12-21",
+        "as_of": "2027-01-01",
         "source": "calc: policy_rate − US policy_rate",
         "stale": false
       },
