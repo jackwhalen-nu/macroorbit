@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-31T22:46:03Z",
-  "as_of_date": "2026-12-31",
+  "generated_at_utc": "2027-01-01T00:58:53Z",
+  "as_of_date": "2027-01-01",
   "base": "USD",
   "sources": [
     {
@@ -116,7 +116,7 @@
         },
         "next_meeting": "2027-01-27",
         "history_1y": [
-          ["2025-12-31", 3.625],
+          ["2026-01-01", 3.625],
           ["2026-09-17", 3.875],
           ["2026-12-10", 4.125]
         ]
@@ -168,14 +168,14 @@
       },
       "gdp_growth": {
         "value": 2.3,
-        "as_of": "2025",
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/USA",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": -3.8,
-        "as_of": "2025",
+        "value": -3.9,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/USA",
         "stale": false
@@ -500,7 +500,6 @@
         ["2026-12-31", 1.0585]
       ],
       "history_prior": [
-        ["2025-11-20", 1.1514],
         ["2025-11-21", 1.152],
         ["2025-11-24", 1.1544],
         ["2025-11-25", 1.1551],
@@ -529,11 +528,12 @@
         ["2025-12-30", 1.1757]
       ],
       "year_end_quotes": {
-        "2025": 1.175
+        "2025": 1.175,
+        "2026": 1.0585
       },
       "policy_rate": {
         "value": 2.75,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "source": "ECB data portal (deposit facility rate)",
         "source_url": "https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV",
         "stale": false,
@@ -550,7 +550,7 @@
         },
         "next_meeting": "2027-02-04",
         "history_1y": [
-          ["2025-12-31", 2],
+          ["2026-01-01", 2],
           ["2026-06-17", 2.25],
           ["2026-09-16", 2.5],
           ["2026-12-23", 2.75]
@@ -579,13 +579,13 @@
       },
       "real_rate": {
         "value": -0.9,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-11)",
         "stale": false
       },
       "carry_vs_usd": {
         "value": -1.375,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "source": "calc: policy_rate − US policy_rate",
         "stale": false
       },
@@ -608,15 +608,15 @@
         }
       },
       "gdp_growth": {
-        "value": 1.2,
-        "as_of": "2025",
+        "value": 1.1,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/EURO",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": 1.7,
-        "as_of": "2025",
+        "value": 1.2,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/EURO",
         "stale": false
@@ -921,7 +921,6 @@
         ["2026-12-31", 162.598]
       ],
       "history_prior": [
-        ["2025-11-20", 157.608],
         ["2025-11-21", 156.736],
         ["2025-11-24", 156.982],
         ["2025-11-25", 156.194],
@@ -950,7 +949,8 @@
         ["2025-12-30", 156.06]
       ],
       "year_end_quotes": {
-        "2025": 156.672
+        "2025": 156.672,
+        "2026": 162.598
       },
       "policy_rate": {
         "value": 1.5,
@@ -971,7 +971,7 @@
         },
         "next_meeting": "2027-01-22",
         "history_1y": [
-          ["2025-12-31", 0.75],
+          ["2026-01-01", 0.75],
           ["2026-06-17", 1],
           ["2026-09-24", 1.25],
           ["2026-12-21", 1.5]
@@ -1029,15 +1029,15 @@
         }
       },
       "gdp_growth": {
-        "value": 1.2,
-        "as_of": "2025",
+        "value": 0.7,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/JPN",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": 4.9,
-        "as_of": "2025",
+        "value": 4.6,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/JPN",
         "stale": false
@@ -1342,7 +1342,6 @@
         ["2026-12-31", 1.27071]
       ],
       "history_prior": [
-        ["2025-11-20", 1.30618],
         ["2025-11-21", 1.30865],
         ["2025-11-24", 1.31122],
         ["2025-11-25", 1.31441],
@@ -1371,7 +1370,8 @@
         ["2025-12-30", 1.34952]
       ],
       "year_end_quotes": {
-        "2025": 1.34655
+        "2025": 1.34655,
+        "2026": 1.27071
       },
       "policy_rate": {
         "value": 4,
@@ -1392,7 +1392,7 @@
         },
         "next_meeting": "2027-02-04",
         "history_1y": [
-          ["2025-12-31", 3.75],
+          ["2026-01-01", 3.75],
           ["2026-11-05", 4]
         ]
       },
@@ -1448,15 +1448,15 @@
         }
       },
       "gdp_growth": {
-        "value": 1.2,
-        "as_of": "2025",
+        "value": 1.3,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/GBR",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": -3,
-        "as_of": "2025",
+        "value": -3.3,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/GBR",
         "stale": false
@@ -1761,7 +1761,6 @@
         ["2026-12-31", 0.870005]
       ],
       "history_prior": [
-        ["2025-11-20", 0.807191],
         ["2025-11-21", 0.806337],
         ["2025-11-24", 0.807692],
         ["2025-11-25", 0.809021],
@@ -1790,7 +1789,8 @@
         ["2025-12-30", 0.790423]
       ],
       "year_end_quotes": {
-        "2025": 0.792681
+        "2025": 0.792681,
+        "2026": 0.870005
       },
       "policy_rate": {
         "value": 0,
@@ -1811,7 +1811,7 @@
         },
         "next_meeting": "2027-03-18",
         "history_1y": [
-          ["2025-12-31", 0]
+          ["2026-01-01", 0]
         ]
       },
       "cpi_yoy": {
@@ -1866,15 +1866,15 @@
         }
       },
       "gdp_growth": {
-        "value": 1.6,
-        "as_of": "2025",
+        "value": 1.9,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/CHE",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": 5.6,
-        "as_of": "2025",
+        "value": 6.2,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/CHE",
         "stale": false
@@ -2179,7 +2179,6 @@
         ["2026-12-31", 1.44336]
       ],
       "history_prior": [
-        ["2025-11-20", 1.40646],
         ["2025-11-21", 1.40851],
         ["2025-11-24", 1.41017],
         ["2025-11-25", 1.41122],
@@ -2208,7 +2207,8 @@
         ["2025-12-30", 1.36974]
       ],
       "year_end_quotes": {
-        "2025": 1.36919
+        "2025": 1.36919,
+        "2026": 1.44336
       },
       "policy_rate": {
         "value": 2.75,
@@ -2229,7 +2229,7 @@
         },
         "next_meeting": "2027-01-27",
         "history_1y": [
-          ["2025-12-31", 2.25],
+          ["2026-01-01", 2.25],
           ["2026-10-29", 2.5],
           ["2026-12-10", 2.75]
         ]
@@ -2286,15 +2286,15 @@
         }
       },
       "gdp_growth": {
-        "value": 1.9,
-        "as_of": "2025",
+        "value": 1.1,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/CAN",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": -0.9,
-        "as_of": "2025",
+        "value": -0.1,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/CAN",
         "stale": false
@@ -2599,7 +2599,6 @@
         ["2026-12-31", 0.648193]
       ],
       "history_prior": [
-        ["2025-11-20", 0.647836],
         ["2025-11-21", 0.644546],
         ["2025-11-24", 0.645711],
         ["2025-11-25", 0.646137],
@@ -2628,7 +2627,8 @@
         ["2025-12-30", 0.670183]
       ],
       "year_end_quotes": {
-        "2025": 0.668333
+        "2025": 0.668333,
+        "2026": 0.648193
       },
       "policy_rate": {
         "value": 4.85,
@@ -2649,7 +2649,7 @@
         },
         "next_meeting": "2027-02-09",
         "history_1y": [
-          ["2025-12-31", 3.6],
+          ["2026-01-01", 3.6],
           ["2026-02-04", 3.85],
           ["2026-03-18", 4.1],
           ["2026-05-06", 4.35],
@@ -2709,15 +2709,15 @@
         }
       },
       "gdp_growth": {
-        "value": 2,
-        "as_of": "2025",
+        "value": 1.9,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/AUS",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": -2.6,
-        "as_of": "2025",
+        "value": -3.1,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/AUS",
         "stale": false
@@ -3022,7 +3022,6 @@
         ["2026-12-31", 0.533948]
       ],
       "history_prior": [
-        ["2025-11-20", 0.561438],
         ["2025-11-21", 0.560312],
         ["2025-11-24", 0.562272],
         ["2025-11-25", 0.560645],
@@ -3051,7 +3050,8 @@
         ["2025-12-30", 0.579791]
       ],
       "year_end_quotes": {
-        "2025": 0.576545
+        "2025": 0.576545,
+        "2026": 0.533948
       },
       "policy_rate": {
         "value": 3,
@@ -3072,7 +3072,7 @@
         },
         "next_meeting": "2027-02-10",
         "history_1y": [
-          ["2025-12-31", 2.25],
+          ["2026-01-01", 2.25],
           ["2026-07-09", 2.5],
           ["2026-09-03", 2.75],
           ["2026-12-10", 3]
@@ -3130,15 +3130,15 @@
         }
       },
       "gdp_growth": {
-        "value": 0.3,
-        "as_of": "2025",
+        "value": 2,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/NZL",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": -3,
-        "as_of": "2025",
+        "value": -3.4,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/NZL",
         "stale": false
@@ -3443,7 +3443,6 @@
         ["2026-12-31", 10.607]
       ],
       "history_prior": [
-        ["2025-11-20", 9.55315],
         ["2025-11-21", 9.57118],
         ["2025-11-24", 9.53396],
         ["2025-11-25", 9.56454],
@@ -3472,7 +3471,8 @@
         ["2025-12-30", 9.20133]
       ],
       "year_end_quotes": {
-        "2025": 9.20979
+        "2025": 9.20979,
+        "2026": 10.607
       },
       "policy_rate": {
         "value": 2,
@@ -3493,7 +3493,7 @@
         },
         "next_meeting": "2027-02-03",
         "history_1y": [
-          ["2025-12-31", 1.75],
+          ["2026-01-01", 1.75],
           ["2026-11-11", 2]
         ]
       },
@@ -3549,15 +3549,15 @@
         }
       },
       "gdp_growth": {
-        "value": 1.4,
-        "as_of": "2025",
+        "value": 2.5,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/SWE",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": 6.7,
-        "as_of": "2025",
+        "value": 7.3,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/SWE",
         "stale": false
@@ -3862,7 +3862,6 @@
         ["2026-12-31", 10.0076]
       ],
       "history_prior": [
-        ["2025-11-20", 10.1967],
         ["2025-11-21", 10.2378],
         ["2025-11-24", 10.217],
         ["2025-11-25", 10.2571],
@@ -3891,7 +3890,8 @@
         ["2025-12-30", 10.0587]
       ],
       "year_end_quotes": {
-        "2025": 10.0791
+        "2025": 10.0791,
+        "2026": 10.0076
       },
       "policy_rate": {
         "value": 4.5,
@@ -3912,7 +3912,7 @@
         },
         "next_meeting": "2027-01-21",
         "history_1y": [
-          ["2025-12-31", 4],
+          ["2026-01-01", 4],
           ["2026-05-08", 4.25],
           ["2026-09-25", 4.5]
         ]
@@ -3969,15 +3969,15 @@
         }
       },
       "gdp_growth": {
-        "value": 1.1,
-        "as_of": "2025",
+        "value": 1.5,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/NOR",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": 14.2,
-        "as_of": "2025",
+        "value": 20.7,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/NOR",
         "stale": false
@@ -4282,7 +4282,6 @@
         ["2026-12-31", 5.71771]
       ],
       "history_prior": [
-        ["2025-11-20", 5.33108],
         ["2025-11-21", 5.37144],
         ["2025-11-24", 5.38262],
         ["2025-11-25", 5.36551],
@@ -4311,11 +4310,12 @@
         ["2025-12-30", 5.52258]
       ],
       "year_end_quotes": {
-        "2025": 5.47779
+        "2025": 5.47779,
+        "2026": 5.71771
       },
       "policy_rate": {
         "value": 13.75,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "source": "Banco Central do Brasil SGS (Selic target, series 432)",
         "source_url": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements",
         "stale": false,
@@ -4332,7 +4332,7 @@
         },
         "next_meeting": "2027-01-27",
         "history_1y": [
-          ["2025-12-31", 15],
+          ["2026-01-01", 15],
           ["2026-03-19", 14.75],
           ["2026-04-30", 14.5],
           ["2026-06-18", 14.25],
@@ -4363,13 +4363,13 @@
       },
       "real_rate": {
         "value": 8.93,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-11)",
         "stale": false
       },
       "carry_vs_usd": {
         "value": 9.625,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "source": "calc: policy_rate − US policy_rate",
         "stale": false
       },
@@ -4392,15 +4392,15 @@
         }
       },
       "gdp_growth": {
-        "value": 2.3,
-        "as_of": "2025",
+        "value": 2.2,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/BRA",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": -2.9,
-        "as_of": "2025",
+        "value": -2.4,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/BRA",
         "stale": false
@@ -4705,7 +4705,6 @@
         ["2026-12-31", 20.0301]
       ],
       "history_prior": [
-        ["2025-11-20", 18.3713],
         ["2025-11-21", 18.4515],
         ["2025-11-24", 18.3986],
         ["2025-11-25", 18.4471],
@@ -4734,7 +4733,8 @@
         ["2025-12-30", 17.9644]
       ],
       "year_end_quotes": {
-        "2025": 17.9728
+        "2025": 17.9728,
+        "2026": 20.0301
       },
       "policy_rate": {
         "value": 6.25,
@@ -4755,7 +4755,7 @@
         },
         "next_meeting": "2027-02-11",
         "history_1y": [
-          ["2025-12-31", 7],
+          ["2026-01-01", 7],
           ["2026-03-27", 6.75],
           ["2026-05-08", 6.5],
           ["2026-11-06", 6.25]
@@ -4813,15 +4813,15 @@
         }
       },
       "gdp_growth": {
-        "value": 0.5,
-        "as_of": "2025",
+        "value": 1.5,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/MEX",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": -0.5,
-        "as_of": "2025",
+        "value": -0.3,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/MEX",
         "stale": false
@@ -5119,7 +5119,6 @@
         ["2026-12-21", 1013.92]
       ],
       "history_prior": [
-        ["2025-11-20", 931.36],
         ["2025-11-21", 929],
         ["2025-11-24", 937.36],
         ["2025-11-25", 939.57],
@@ -5142,7 +5141,8 @@
         ["2025-12-19", 914.99]
       ],
       "year_end_quotes": {
-        "2025": 911.18
+        "2025": 911.18,
+        "2026": 1013.92
       },
       "policy_rate": {
         "value": 4.75,
@@ -5163,7 +5163,7 @@
         },
         "next_meeting": "2027-01-26",
         "history_1y": [
-          ["2025-12-31", 4.5],
+          ["2026-01-01", 4.5],
           ["2026-12-16", 4.75]
         ]
       },
@@ -5219,15 +5219,15 @@
         }
       },
       "gdp_growth": {
-        "value": 2.5,
-        "as_of": "2025",
+        "value": 0.6,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/CHL",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": -1.2,
-        "as_of": "2025",
+        "value": -0.3,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/CHL",
         "stale": false
@@ -5510,7 +5510,6 @@
         ["2026-12-31", 3466.66]
       ],
       "history_prior": [
-        ["2025-11-20", 3716.73],
         ["2025-11-21", 3741.27],
         ["2025-11-22", 3808.77],
         ["2025-11-25", 3804.09],
@@ -5538,7 +5537,8 @@
         ["2025-12-30", 3706.97]
       ],
       "year_end_quotes": {
-        "2025": 3757.08
+        "2025": 3757.08,
+        "2026": 3466.66
       },
       "policy_rate": {
         "value": 12.5,
@@ -5559,7 +5559,7 @@
         },
         "next_meeting": "2027-01-29",
         "history_1y": [
-          ["2025-12-31", 9.25],
+          ["2026-01-01", 9.25],
           ["2026-02-02", 10.25],
           ["2026-04-01", 11.25],
           ["2026-07-01", 12],
@@ -5619,15 +5619,15 @@
         }
       },
       "gdp_growth": {
-        "value": 2.6,
-        "as_of": "2025",
+        "value": 2.2,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/COL",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": -2.4,
-        "as_of": "2025",
+        "value": -2.6,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/COL",
         "stale": false
@@ -5922,7 +5922,6 @@
         ["2026-12-30", 3.5017]
       ],
       "history_prior": [
-        ["2025-11-20", 3.3811],
         ["2025-11-21", 3.3893],
         ["2025-11-24", 3.3853],
         ["2025-11-25", 3.3772],
@@ -5948,7 +5947,8 @@
         ["2025-12-29", 3.367]
       ],
       "year_end_quotes": {
-        "2025": 3.3636
+        "2025": 3.3636,
+        "2026": 3.5017
       },
       "policy_rate": {
         "value": 4.5,
@@ -5969,7 +5969,7 @@
         },
         "next_meeting": null,
         "history_1y": [
-          ["2025-12-31", 4.25],
+          ["2026-01-01", 4.25],
           ["2026-11-13", 4.5]
         ]
       },
@@ -6025,15 +6025,15 @@
         }
       },
       "gdp_growth": {
-        "value": 3.4,
-        "as_of": "2025",
+        "value": 3,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/PER",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": 3.5,
-        "as_of": "2025",
+        "value": 4,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/PER",
         "stale": false
@@ -6338,7 +6338,6 @@
         ["2026-12-31", 18.0761]
       ],
       "history_prior": [
-        ["2025-11-20", 17.2388],
         ["2025-11-21", 17.3585],
         ["2025-11-24", 17.2801],
         ["2025-11-25", 17.2176],
@@ -6367,7 +6366,8 @@
         ["2025-12-30", 16.6344]
       ],
       "year_end_quotes": {
-        "2025": 16.548
+        "2025": 16.548,
+        "2026": 18.0761
       },
       "policy_rate": {
         "value": 7.25,
@@ -6388,7 +6388,7 @@
         },
         "next_meeting": "2027-01-28",
         "history_1y": [
-          ["2025-12-31", 6.75],
+          ["2026-01-01", 6.75],
           ["2026-05-29", 7],
           ["2026-09-25", 7.25]
         ]
@@ -6445,15 +6445,15 @@
         }
       },
       "gdp_growth": {
-        "value": 1.1,
-        "as_of": "2025",
+        "value": 1,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/ZAF",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": -0.5,
-        "as_of": "2025",
+        "value": -0.7,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/ZAF",
         "stale": false
@@ -6758,7 +6758,6 @@
         ["2026-12-31", 51.8376]
       ],
       "history_prior": [
-        ["2025-11-20", 42.3702],
         ["2025-11-21", 42.4445],
         ["2025-11-24", 42.3473],
         ["2025-11-25", 42.4268],
@@ -6787,7 +6786,8 @@
         ["2025-12-30", 42.9231]
       ],
       "year_end_quotes": {
-        "2025": 42.9649
+        "2025": 42.9649,
+        "2026": 51.8376
       },
       "policy_rate": {
         "value": 36,
@@ -6808,7 +6808,7 @@
         },
         "next_meeting": "2027-01-21",
         "history_1y": [
-          ["2025-12-31", 38],
+          ["2026-01-01", 38],
           ["2026-01-23", 37],
           ["2026-10-23", 36]
         ]
@@ -6865,15 +6865,15 @@
         }
       },
       "gdp_growth": {
-        "value": 3.7,
-        "as_of": "2025",
+        "value": 2.7,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/TUR",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": -1.9,
-        "as_of": "2025",
+        "value": -2.9,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/TUR",
         "stale": false
@@ -7178,7 +7178,6 @@
         ["2026-12-31", 4.20057]
       ],
       "history_prior": [
-        ["2025-11-20", 3.67553],
         ["2025-11-21", 3.68472],
         ["2025-11-24", 3.6645],
         ["2025-11-25", 3.65579],
@@ -7207,11 +7206,12 @@
         ["2025-12-30", 3.59471]
       ],
       "year_end_quotes": {
-        "2025": 3.59234
+        "2025": 3.59234,
+        "2026": 4.20057
       },
       "policy_rate": {
         "value": 3.75,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "source": "Narodowy Bank Polski (reference rate)",
         "source_url": "https://nbp.pl/en/monetary-policy/mpc-decisions/basic-interest-rates/",
         "stale": false,
@@ -7228,7 +7228,7 @@
         },
         "next_meeting": "2027-01-13",
         "history_1y": [
-          ["2025-12-31", 4],
+          ["2026-01-01", 4],
           ["2026-03-05", 3.75]
         ]
       },
@@ -7255,13 +7255,13 @@
       },
       "real_rate": {
         "value": 0.65,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-11)",
         "stale": false
       },
       "carry_vs_usd": {
         "value": -0.375,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "source": "calc: policy_rate − US policy_rate",
         "stale": false
       },
@@ -7284,15 +7284,15 @@
         }
       },
       "gdp_growth": {
-        "value": 3.7,
-        "as_of": "2025",
+        "value": 3.4,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/POL",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": -1,
-        "as_of": "2025",
+        "value": -1.9,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/POL",
         "stale": false
@@ -7597,7 +7597,6 @@
         ["2026-12-31", 344.308]
       ],
       "history_prior": [
-        ["2025-11-20", 332.204],
         ["2025-11-21", 332.839],
         ["2025-11-24", 331.367],
         ["2025-11-25", 330.326],
@@ -7626,7 +7625,8 @@
         ["2025-12-30", 328.273]
       ],
       "year_end_quotes": {
-        "2025": 327.787
+        "2025": 327.787,
+        "2026": 344.308
       },
       "policy_rate": {
         "value": 5.5,
@@ -7647,7 +7647,7 @@
         },
         "next_meeting": "2027-02-16",
         "history_1y": [
-          ["2025-12-31", 6.5],
+          ["2026-01-01", 6.5],
           ["2026-02-25", 6.25],
           ["2026-06-24", 6],
           ["2026-07-22", 5.75],
@@ -7706,15 +7706,15 @@
         }
       },
       "gdp_growth": {
-        "value": 0.5,
-        "as_of": "2025",
+        "value": 1.9,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/HUN",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": 1.7,
-        "as_of": "2025",
+        "value": -0.5,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/HUN",
         "stale": false
@@ -8019,7 +8019,6 @@
         ["2026-12-31", 23.1497]
       ],
       "history_prior": [
-        ["2025-11-20", 20.9997],
         ["2025-11-21", 21.0373],
         ["2025-11-24", 20.9364],
         ["2025-11-25", 20.8926],
@@ -8048,7 +8047,8 @@
         ["2025-12-30", 20.6303]
       ],
       "year_end_quotes": {
-        "2025": 20.6272
+        "2025": 20.6272,
+        "2026": 23.1497
       },
       "policy_rate": {
         "value": 4,
@@ -8069,7 +8069,7 @@
         },
         "next_meeting": "2027-02-04",
         "history_1y": [
-          ["2025-12-31", 3.5],
+          ["2026-01-01", 3.5],
           ["2026-06-19", 3.75],
           ["2026-11-06", 4]
         ]
@@ -8126,15 +8126,15 @@
         }
       },
       "gdp_growth": {
-        "value": 2.6,
-        "as_of": "2025",
+        "value": 1.8,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/CZE",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": 0.7,
-        "as_of": "2025",
+        "value": -1.9,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/CZE",
         "stale": false
@@ -8439,7 +8439,6 @@
         ["2026-12-31", 3.37799]
       ],
       "history_prior": [
-        ["2025-11-20", 3.25682],
         ["2025-11-21", 3.28264],
         ["2025-11-24", 3.27564],
         ["2025-11-25", 3.27279],
@@ -8468,7 +8467,8 @@
         ["2025-12-30", 3.18406]
       ],
       "year_end_quotes": {
-        "2025": 3.18902
+        "2025": 3.18902,
+        "2026": 3.37799
       },
       "policy_rate": {
         "value": 3.25,
@@ -8489,7 +8489,7 @@
         },
         "next_meeting": "2027-01-04",
         "history_1y": [
-          ["2025-12-31", 4.25],
+          ["2026-01-01", 4.25],
           ["2026-01-08", 4],
           ["2026-05-28", 3.75],
           ["2026-07-09", 3.5],
@@ -8548,15 +8548,15 @@
         }
       },
       "gdp_growth": {
-        "value": 3.5,
-        "as_of": "2025",
+        "value": 4.5,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/ISR",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": 2.1,
-        "as_of": "2025",
+        "value": 1.1,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/ISR",
         "stale": false
@@ -8862,7 +8862,6 @@
         ["2026-12-31", 6.66651]
       ],
       "history_prior": [
-        ["2025-11-20", 7.11377],
         ["2025-11-21", 7.10981],
         ["2025-11-24", 7.08879],
         ["2025-11-25", 7.08553],
@@ -8891,7 +8890,8 @@
         ["2025-12-30", 6.99294]
       ],
       "year_end_quotes": {
-        "2025": 7.00102
+        "2025": 7.00102,
+        "2026": 6.66651
       },
       "policy_rate": {
         "value": 3,
@@ -8909,7 +8909,7 @@
         "last_decision": null,
         "next_meeting": null,
         "history_1y": [
-          ["2025-12-31", 3]
+          ["2026-01-01", 3]
         ]
       },
       "cpi_yoy": {
@@ -8964,15 +8964,15 @@
         }
       },
       "gdp_growth": {
-        "value": 5,
-        "as_of": "2025",
+        "value": 4.5,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/CHN",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": 3.7,
-        "as_of": "2025",
+        "value": 4,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/CHN",
         "stale": false
@@ -9277,7 +9277,6 @@
         ["2026-12-31", 93.5326]
       ],
       "history_prior": [
-        ["2025-11-20", 88.7129],
         ["2025-11-21", 89.6378],
         ["2025-11-24", 89.1493],
         ["2025-11-25", 89.1995],
@@ -9306,7 +9305,8 @@
         ["2025-12-30", 89.8018]
       ],
       "year_end_quotes": {
-        "2025": 89.8694
+        "2025": 89.8694,
+        "2026": 93.5326
       },
       "policy_rate": {
         "value": 5.5,
@@ -9325,7 +9325,7 @@
         "last_decision": null,
         "next_meeting": "2027-02-05",
         "history_1y": [
-          ["2025-12-31", 5.25],
+          ["2026-01-01", 5.25],
           ["2026-10-07", 5.5]
         ]
       },
@@ -9384,15 +9384,15 @@
         }
       },
       "gdp_growth": {
-        "value": 7.8,
-        "as_of": "2025",
+        "value": 7,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/IND",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": -0.7,
-        "as_of": "2025",
+        "value": -1.5,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/IND",
         "stale": false
@@ -9697,7 +9697,6 @@
         ["2026-12-31", 18522]
       ],
       "history_prior": [
-        ["2025-11-20", 16748.9],
         ["2025-11-21", 16717.8],
         ["2025-11-24", 16633],
         ["2025-11-25", 16609.2],
@@ -9726,7 +9725,8 @@
         ["2025-12-30", 16765.3]
       ],
       "year_end_quotes": {
-        "2025": 16715.6
+        "2025": 16715.6,
+        "2026": 18522
       },
       "policy_rate": {
         "value": 6.25,
@@ -9747,7 +9747,7 @@
         },
         "next_meeting": "2027-01-20",
         "history_1y": [
-          ["2025-12-31", 4.75],
+          ["2026-01-01", 4.75],
           ["2026-05-20", 5.25],
           ["2026-06-09", 5.5],
           ["2026-06-18", 5.75],
@@ -9808,14 +9808,14 @@
       },
       "gdp_growth": {
         "value": 5.1,
-        "as_of": "2025",
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/IDN",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": -0.1,
-        "as_of": "2025",
+        "value": -1.6,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/IDN",
         "stale": false
@@ -10120,7 +10120,6 @@
         ["2026-12-31", 1328.35]
       ],
       "history_prior": [
-        ["2025-11-20", 1469.35],
         ["2025-11-21", 1474.29],
         ["2025-11-24", 1473.27],
         ["2025-11-25", 1464.88],
@@ -10149,7 +10148,8 @@
         ["2025-12-30", 1443.95]
       ],
       "year_end_quotes": {
-        "2025": 1444.2
+        "2025": 1444.2,
+        "2026": 1328.35
       },
       "policy_rate": {
         "value": 3.25,
@@ -10170,7 +10170,7 @@
         },
         "next_meeting": "2027-01-14",
         "history_1y": [
-          ["2025-12-31", 2.5],
+          ["2026-01-01", 2.5],
           ["2026-07-16", 2.75],
           ["2026-08-27", 3],
           ["2026-11-26", 3.25]
@@ -10228,15 +10228,15 @@
         }
       },
       "gdp_growth": {
-        "value": 1.1,
-        "as_of": "2025",
+        "value": 3.3,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/KOR",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": 6.5,
-        "as_of": "2025",
+        "value": 18.8,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/KOR",
         "stale": false
@@ -10535,7 +10535,6 @@
         ["2026-12-24", 33.04]
       ],
       "history_prior": [
-        ["2025-11-20", 31.23],
         ["2025-11-21", 31.41],
         ["2025-11-24", 31.43],
         ["2025-11-25", 31.44],
@@ -10560,7 +10559,8 @@
         ["2025-12-23", 31.44]
       ],
       "year_end_quotes": {
-        "2025": 31.37
+        "2025": 31.37,
+        "2026": 33.04
       },
       "policy_rate": {
         "value": 2.125,
@@ -10581,7 +10581,7 @@
         },
         "next_meeting": "2027-03-18",
         "history_1y": [
-          ["2025-12-31", 2],
+          ["2026-01-01", 2],
           ["2026-12-18", 2.125]
         ]
       },
@@ -10639,15 +10639,15 @@
         }
       },
       "gdp_growth": {
-        "value": 8.8,
-        "as_of": "2025",
+        "value": 10.7,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/TWN",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": 20,
-        "as_of": "2025",
+        "value": 22,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/TWN",
         "stale": false
@@ -10952,7 +10952,6 @@
         ["2026-12-31", 64.2749]
       ],
       "history_prior": [
-        ["2025-11-20", 59.0481],
         ["2025-11-21", 58.8689],
         ["2025-11-24", 58.7353],
         ["2025-11-25", 58.8469],
@@ -10981,7 +10980,8 @@
         ["2025-12-30", 58.8296]
       ],
       "year_end_quotes": {
-        "2025": 58.9498
+        "2025": 58.9498,
+        "2026": 64.2749
       },
       "policy_rate": {
         "value": 5.75,
@@ -11002,7 +11002,7 @@
         },
         "next_meeting": null,
         "history_1y": [
-          ["2025-12-31", 4.5],
+          ["2026-01-01", 4.5],
           ["2026-02-20", 4.25],
           ["2026-04-24", 4.5],
           ["2026-06-19", 4.75],
@@ -11063,15 +11063,15 @@
         }
       },
       "gdp_growth": {
-        "value": 4.4,
-        "as_of": "2025",
+        "value": 3.4,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/PHL",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": -3.3,
-        "as_of": "2025",
+        "value": -4.8,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/PHL",
         "stale": false
@@ -11376,7 +11376,6 @@
         ["2026-12-31", 34.0897]
       ],
       "history_prior": [
-        ["2025-11-20", 32.4249],
         ["2025-11-21", 32.4497],
         ["2025-11-24", 32.4021],
         ["2025-11-25", 32.2847],
@@ -11405,7 +11404,8 @@
         ["2025-12-30", 31.4153]
       ],
       "year_end_quotes": {
-        "2025": 31.6749
+        "2025": 31.6749,
+        "2026": 34.0897
       },
       "policy_rate": {
         "value": 1,
@@ -11424,7 +11424,7 @@
         "last_decision": null,
         "next_meeting": "2027-03-03",
         "history_1y": [
-          ["2025-12-31", 1.25],
+          ["2026-01-01", 1.25],
           ["2026-02-25", 1]
         ]
       },
@@ -11483,15 +11483,15 @@
         }
       },
       "gdp_growth": {
-        "value": 2.4,
-        "as_of": "2025",
+        "value": 2.1,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/THA",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": 3,
-        "as_of": "2025",
+        "value": -1.2,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/THA",
         "stale": false
@@ -11796,7 +11796,6 @@
         ["2026-12-31", 4.17997]
       ],
       "history_prior": [
-        ["2025-11-20", 4.15651],
         ["2025-11-21", 4.14896],
         ["2025-11-24", 4.13288],
         ["2025-11-25", 4.13453],
@@ -11825,11 +11824,12 @@
         ["2025-12-30", 4.04704]
       ],
       "year_end_quotes": {
-        "2025": 4.05804
+        "2025": 4.05804,
+        "2026": 4.17997
       },
       "policy_rate": {
         "value": 2.75,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "source": "Bank Negara Malaysia OpenAPI (Overnight Policy Rate)",
         "source_url": "https://www.bnm.gov.my/monetary-stability/opr-decisions",
         "stale": false,
@@ -11846,7 +11846,7 @@
         },
         "next_meeting": "2027-01-21",
         "history_1y": [
-          ["2025-12-31", 2.75]
+          ["2026-01-01", 2.75]
         ]
       },
       "cpi_yoy": {
@@ -11874,13 +11874,13 @@
       },
       "real_rate": {
         "value": 0.9,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "source": "calc: policy_rate − cpi_yoy (CPI as of 2026-11)",
         "stale": false
       },
       "carry_vs_usd": {
         "value": -1.375,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "source": "calc: policy_rate − US policy_rate",
         "stale": false
       },
@@ -11904,14 +11904,14 @@
       },
       "gdp_growth": {
         "value": 5.2,
-        "as_of": "2025",
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/MYS",
         "stale": false
       },
       "current_account_pct_gdp": {
-        "value": 1.6,
-        "as_of": "2025",
+        "value": 2.1,
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/MYS",
         "stale": false
@@ -12216,7 +12216,6 @@
         ["2026-12-31", 1.30316]
       ],
       "history_prior": [
-        ["2025-11-20", 1.30754],
         ["2025-11-21", 1.30773],
         ["2025-11-24", 1.30163],
         ["2025-11-25", 1.30188],
@@ -12245,7 +12244,8 @@
         ["2025-12-30", 1.28392]
       ],
       "year_end_quotes": {
-        "2025": 1.28553
+        "2025": 1.28553,
+        "2026": 1.30316
       },
       "policy_rate": {
         "value": null,
@@ -12313,14 +12313,14 @@
       },
       "gdp_growth": {
         "value": 5,
-        "as_of": "2025",
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (NGDP_RPCH); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/SGP",
         "stale": false
       },
       "current_account_pct_gdp": {
         "value": 16.7,
-        "as_of": "2025",
+        "as_of": "2026",
         "source": "IMF World Economic Outlook (BCA_NGDPD); recent years may be IMF estimates",
         "source_url": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/SGP",
         "stale": false
